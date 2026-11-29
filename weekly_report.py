@@ -10,8 +10,11 @@ import datetime
 import json
 import os
 
-import psycopg2
-import psycopg2.extras
+try:
+    import psycopg2
+    import psycopg2.extras
+except ImportError:  # 部署环境未安装 PG 驱动时降级：仅周报接口报错，不影响主应用
+    psycopg2 = None
 
 TZ8 = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -35,6 +38,11 @@ _load_env()
 
 
 def _connect():
+    if psycopg2 is None:
+        raise RuntimeError("psycopg2 未安装，无法连接运营库 PostgreSQL")
+    missing = [k for k in ("PGHOST", "PGUSER", "PGPASSWORD", "PGDATABASE") if not os.environ.get(k, "").strip()]
+    if missing:
+        raise RuntimeError(f"运营库未配置: 缺少环境变量 {', '.join(missing)}")
     return psycopg2.connect(
         host=os.environ["PGHOST"].strip(),
         port=int(os.environ.get("PGPORT", "5432") or 5432),

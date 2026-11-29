@@ -21,10 +21,12 @@ RUN useradd -m -u 1001 appuser
 COPY --from=deps /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
 COPY --from=deps /usr/local/bin /usr/local/bin
 COPY --chown=appuser:appuser . .
-RUN python -m py_compile app.py db.py auth.py migrate_db.py && mkdir -p /app/data/files && chown -R appuser:appuser /app/data
+# 启动前校验所有入口模块可编译，避免依赖缺失导致 worker 启动失败
+RUN python -m py_compile app.py db.py auth.py migrate_db.py weekly_report.py && mkdir -p /app/data/files && chown -R appuser:appuser /app/data
 
-# 所有凭证（DB_* / APP_PASSWORD / WEREAD_API_KEY / AI_API_KEY 等）都由运行环境注入，不写进镜像。
+# 所有凭证（DB_* / PG* / APP_PASSWORD / WEREAD_API_KEY / AI_API_KEY 等）都由运行环境注入，不写进镜像。
 # 缺 WEREAD_API_KEY 时「书影音 → 书籍」会提示未配置，不会白屏。
+# 缺 PG* 时运营库周报接口提示未配置，不影响主应用启动。
 ENV PORT=8000 \
     WORKTAB_DATA_DIR=/app/data \
     GUNICORN_WORKERS=1 \
