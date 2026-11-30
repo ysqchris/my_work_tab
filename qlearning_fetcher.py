@@ -133,6 +133,67 @@ def fetch_lives(size=DEFAULT_SIZE, keyword=""):
     return [_normalize(c) for c in courses]
 
 
+def _normalize_course(course):
+    """映射 searchQlCourse 返回的直播课程（actType=5）为工作台直播结构。"""
+    href = course.get("href") or ""
+    item_id = str(course.get("itemId") or "")
+    live_id = ""
+    if "liveId=" in href:
+        live_id = href.split("liveId=", 1)[1].split("&", 1)[0]
+    stable_id = live_id[:12] or item_id[:12] or __import__("hashlib").md5(href.encode()).hexdigest()[:12]
+    raw_title = course.get("title") or ""
+    import re
+    title = re.sub(r"<[^>]+>", "", raw_title)
+    tags = course.get("tags") or ""
+    if isinstance(tags, str):
+        tags = [t.strip() for t in tags.split(",") if t.strip()]
+    return {
+        "id": stable_id,
+        "href": href,
+        "title": title,
+        "author": course.get("author") or "",
+        "startTime": course.get("startTime") or "",
+        "endTime": course.get("endTime") or "",
+        "tags": tags,
+        "cover": course.get("thumbnailUrl") or "",
+        "views": course.get("playTotalCount"),
+        "status": course.get("status"),
+        "source": "qlearning",
+    }
+
+
+def fetch_recent_lives(days=14, keywords=None):
+    """通过课程搜索抓取近 N 天的直播（actType=5），覆盖回放列表尚未收录的新直播。"""
+    if not get_token():
+        raise RuntimeError("未配置 TAI_IT_TOKEN，无法抓取学堂直播")
+    keywords = keywords or ["AI", "Agent", "直播", "课堂", "效能", "技术", "实践"]
+    import datetime
+    tz = datetime.timezone(datetime.timedelta(hours=8))
+    now = datetime.datetime.now(tz)
+    start = (now - datetime.timedelta(days=days)).strftime("%Y-%m-%d 00:00:00")
+    end = now.strftime("%Y-%m-%d 23:59:59")
+    session = _QLSession()
+    session.ensure()
+    merged = {}
+    for kw in keywords:
+        try:
+            result = _call_tool("searchQlCourse", {
+                "keyword": kw, "currentPage": 1, "pageSize": 50,
+                "startTimeStart": start, "startTimeEnd": end,
+            }, session.sid)
+            courses = (result.get("structuredContent") or {}).get("courses") or []
+            for c in courses:
+                if c.get("actType") != 5:
+                    continue
+                item = _normalize_course(c)
+                if not item["startTime"]:
+                    continue
+                merged[item["id"]] = item
+        except Exception as exc:
+            print(f"[qlearning] 关键词 {kw} 搜索失败: {exc}", flush=True)
+    return list(merged.values())
+
+
 if __name__ == "__main__":
     lives = fetch_lives()
     print(f"抓到 {len(lives)} 条直播回看：")

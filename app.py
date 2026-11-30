@@ -4021,8 +4021,6 @@ def _ops_scheduler_loop():
 
 
 def _start_ops_scheduler():
-    if cloud_proxy.enabled():
-        return
     if not beacon_fetcher.get_token():
         print("[ops] 未配置 TAI_IT_TOKEN，跳过灯塔运营数据抓取（公网部署无法访问内网灯塔）", flush=True)
         return
@@ -4055,7 +4053,20 @@ _QL_TZ = datetime.timezone(datetime.timedelta(hours=8))
 
 def _qlearning_fetch_once():
     """抓一次直播回看列表并按 startTime 分天写入本地 qlearning_lives。"""
-    items = qlearning_fetcher.fetch_lives(size=100)
+    items = []
+    try:
+        items = qlearning_fetcher.fetch_recent_lives(days=14)
+    except Exception as e:
+        print(f"[qlearning] 近期直播抓取失败: {e}", flush=True)
+    try:
+        replay = qlearning_fetcher.fetch_lives(size=100)
+    except Exception as e:
+        print(f"[qlearning] 回放列表抓取失败: {e}", flush=True)
+        replay = []
+    merged = {str(it.get("id") or it.get("href")): it for it in replay}
+    for it in items:
+        merged[str(it.get("id") or it.get("href"))] = it
+    items = list(merged.values())
     if not items:
         print("[qlearning] 抓取结果为空，跳过写入", flush=True)
         return False
