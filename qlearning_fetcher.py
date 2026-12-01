@@ -163,34 +163,35 @@ def _normalize_course(course):
 
 
 def fetch_recent_lives(days=14, keywords=None):
-    """通过课程搜索抓取近 N 天的直播（actType=5），覆盖回放列表尚未收录的新直播。"""
+    """按时间范围抓取近 N 天的直播/活动（actType 4=预告/直播中, 5=回放），覆盖回放列表尚未收录的新直播。"""
     if not get_token():
         raise RuntimeError("未配置 TAI_IT_TOKEN，无法抓取学堂直播")
-    keywords = keywords or ["AI", "Agent", "直播", "课堂", "效能", "技术", "实践"]
     import datetime
     tz = datetime.timezone(datetime.timedelta(hours=8))
     now = datetime.datetime.now(tz)
-    start = (now - datetime.timedelta(days=days)).strftime("%Y-%m-%d 00:00:00")
-    end = now.strftime("%Y-%m-%d 23:59:59")
+    start_date = (now - datetime.timedelta(days=days)).strftime("%Y-%m-%d 00:00:00")
+    end_date = (now + datetime.timedelta(days=1)).strftime("%Y-%m-%d 23:59:59")
     session = _QLSession()
     session.ensure()
     merged = {}
-    for kw in keywords:
+    # 空关键词按时间范围取全量，避免关键词遗漏；再按关键词补充可能未命中的场次
+    search_words = [""] + (keywords or ["AI", "Agent", "直播", "专家", "课程", "实践", "技术", "圆桌"])
+    for kw in search_words:
         try:
             result = _call_tool("searchQlCourse", {
-                "keyword": kw, "currentPage": 1, "pageSize": 50,
-                "startTimeStart": start, "startTimeEnd": end,
+                "keyword": kw, "currentPage": 1, "pageSize": 100,
+                "startTimeStart": start_date, "startTimeEnd": end_date,
             }, session.sid)
             courses = (result.get("structuredContent") or {}).get("courses") or []
             for c in courses:
-                if c.get("actType") != 5:
+                if c.get("actType") not in (4, 5):
                     continue
                 item = _normalize_course(c)
                 if not item["startTime"]:
                     continue
                 merged[item["id"]] = item
         except Exception as exc:
-            print(f"[qlearning] 关键词 {kw} 搜索失败: {exc}", flush=True)
+            print(f"[qlearning] 课程搜索 {kw or '全量'} 失败: {exc}", flush=True)
     return list(merged.values())
 
 
