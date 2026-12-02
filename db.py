@@ -332,3 +332,13 @@ def try_acquire_daily_lock(name, day, ttl_seconds=3600):
                 return True
             except pymysql.err.IntegrityError:
                 return False
+
+
+def release_daily_lock(name, day):
+    """释放当日任务锁，用于抓取无结果时允许后续时段/重启重试。"""
+    with _conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM daily_locks WHERE name=%s AND day=%s",
+                (name, day),
+            )

@@ -4179,8 +4179,21 @@ def _km_in_window(item, start, end):
 def _km_fetch_once(slot_hour=9):
     start, end, day = _km_slot_window(slot_hour)
     # 三个窗口都在 24 小时内：9:00 覆盖前一日 17 点至今（16h），
-    # 14:00/17:00 只取当天。取近 24 小时热榜 period=1，候选数拉满 30。
-    raw = km_fetcher.fetch_raw_hot(period=1, limit=30)
+    # 14:00/17:00 只取当天。优先按创建时间直查（热榜有滞后），热榜作为补充。
+    raw = km_fetcher.fetch_articles_by_time(start, end, limit=100)
+    try:
+        hot = km_fetcher.fetch_raw_hot(period=1, limit=30)
+    except Exception as e:
+        print(f"[km] 热榜补充抓取失败: {e}", flush=True)
+        hot = []
+    seen = set()
+    for it in raw:
+        seen.add(str(it.get("url") or it.get("id") or it.get("title") or ""))
+    for it in hot:
+        key = str(it.get("url") or it.get("id") or it.get("title") or "")
+        if key and key not in seen:
+            raw.append(it)
+            seen.add(key)
     items = [it for it in raw if _km_in_window(it, start, end)]
     print(f"[km] {slot_hour}:00 窗口 {start:%m-%d %H:%M}~{end:%m-%d %H:%M}，"
           f"候选 {len(raw)} 篇，命中 {len(items)} 篇", flush=True)
@@ -4254,8 +4267,12 @@ def _km_scheduler_loop():
         time.sleep(max(delay, 1))
         try:
             slot_hour = int(label)
-            if db.try_acquire_daily_lock(f"km_hot:{label}", _now()[:10]):
-                _km_fetch_once(slot_hour)
+            lock_name = f"km_hot:{label}"
+            day_key = _now()[:10]
+            if db.try_acquire_daily_lock(lock_name, day_key):
+                if not _km_fetch_once(slot_hour):
+                    db.release_daily_lock(lock_name, day_key)
+                    print(f"[km] {label} 时段无新文章，已释放锁待后续重试", flush=True)
             else:
                 print(f"[km] {label} 时段今日已抓取，跳过", flush=True)
         except Exception as e:
@@ -4275,8 +4292,12 @@ def _start_km_scheduler():
                                               hour, minute,
                                               tzinfo=datetime.timezone(datetime.timedelta(hours=8)))
                 # 只补偿已过且当天还没抓过的时段
-                if slot_time <= now and db.try_acquire_daily_lock(f"km_hot:{label}", now.date().isoformat()):
-                    _km_fetch_once(hour)
+                day_key = now.date().isoformat()
+                lock_name = f"km_hot:{label}"
+                if slot_time <= now and db.try_acquire_daily_lock(lock_name, day_key):
+                    if not _km_fetch_once(hour):
+                        db.release_daily_lock(lock_name, day_key)
+                        print(f"[km] 补偿 {label} 时段无新文章，已释放锁", flush=True)
         except Exception as e:
             print(f"[km] 启动补偿抓取失败: {e}", flush=True)
 

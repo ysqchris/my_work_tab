@@ -145,14 +145,8 @@ def _article_id(url, title=""):
     return hashlib.md5(source.encode()).hexdigest()[:12]
 
 
-def fetch_raw_hot(period=2, limit=30):
-    """抓取 KM 热榜原始候选（不做筛选）。"""
-    if not get_token():
-        print("[km] 未配置 TAI_IT_TOKEN，跳过抓取", flush=True)
-        return []
-    session = _initialize()
-    text = _call_tool("hot-articles", {"period": period, "limit": limit},
-                      session=session)
+def _parse_article_text(text):
+    """把 list-articles / hot-articles 的文本输出解析为文章列表。"""
     # 一篇 KM 文章的文本可能因导语换行而占多行：按「- 标题:」分段，
     # 段内所有行合并成一条再解析字段，避免 URL 落在后续行上被拆成两篇。
     blocks = []
@@ -201,6 +195,31 @@ def fetch_raw_hot(period=2, limit=30):
             "summary": f.get("导语", ""),
         })
     return articles
+
+
+def fetch_raw_hot(period=2, limit=30):
+    """抓取 KM 热榜原始候选（热榜接口有滞后，作为补充）。"""
+    if not get_token():
+        print("[km] 未配置 TAI_IT_TOKEN，跳过抓取", flush=True)
+        return []
+    session = _initialize()
+    text = _call_tool("hot-articles", {"period": period, "limit": limit},
+                      session=session)
+    return _parse_article_text(text)
+
+
+def fetch_articles_by_time(start, end, limit=100):
+    """按创建时间范围抓取文章（list-articles，RFC3339），覆盖热榜尚未收录的新稿。"""
+    if not get_token():
+        print("[km] 未配置 TAI_IT_TOKEN，跳过抓取", flush=True)
+        return []
+    session = _initialize()
+    fmt = lambda dt: dt.astimezone(datetime.timezone(datetime.timedelta(hours=8))).isoformat()
+    text = _call_tool("list-articles", {
+        "created_after": fmt(start), "created_before": fmt(end),
+        "limit": min(max(int(limit), 1), 100), "sort": "created", "is_asc": False,
+    }, session=session)
+    return _parse_article_text(text)
 
 
 # AI 打分规则：来自用户明确的 KM 好文筛选偏好（2026-11-27）。
