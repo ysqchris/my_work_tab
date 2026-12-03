@@ -1139,6 +1139,22 @@ def _refresh_creator_video_sources(creators, force=False):
 @app.route("/api/creators/videos", methods=["GET"])
 def get_creator_videos():
     """聚合所有关注博主的最新投稿。
+
+    架构（2026-12-03 按用户确认修正）：B 站等外网视频由轻量云唯一抓取并存储，
+    With 侧只从云端 /api/creators/videos 读取并透传，不再本地抓取或落库。
+    """
+    if cloud_proxy.enabled():
+        path = "/api/creators/videos" + ("?refresh=1" if request.args.get("refresh") == "1" else "")
+        for attempt in range(2):
+            try:
+                cloud = cloud_proxy._request(path, timeout=45)
+                if isinstance(cloud, dict) and isinstance(cloud.get("items"), list):
+                    return jsonify(cloud)
+            except Exception as exc:
+                app.logger.warning("[videos] 云端读取失败(第%d次): %s", attempt + 1, exc)
+        # 云端不可用时不回退本地抓取：按架构 With 侧不抓外网数据。
+        return jsonify({"items": [], "bilibili_error": "云端视频数据暂时不可用，请稍后再试。", "errors": {}})
+    """聚合所有关注博主的最新投稿（本地回退逻辑）。
     落盘存储历史视频，每次刷新增量追加新视频（按 url 去重），历史不丢。
     返回：活跃订阅的 B 站视频及其他平台视频，按发布时间倒序。
     指定博主 ID 时仍可查询其已保存的视频历史。
@@ -1234,6 +1250,12 @@ def backfill_creator_history():
     """
     body = request.get_json(force=True, silent=True) or {}
     cid = body.get("creator_id")
+    if cloud_proxy.enabled():
+        try:
+            cloud = cloud_proxy._request("/api/creators/backfill", method="POST", body=body)
+            return jsonify(cloud if cloud is not None else {"started": True})
+        except Exception as exc:
+            app.logger.warning("[creators] 云端回填失败: %s", exc)
     try:
         max_items = max(1, min(int(body.get("max_items", 200)), 500))
     except (TypeError, ValueError):
