@@ -4852,6 +4852,40 @@ def _tool_videos(args):
     return json.dumps({"count": len(rows), "items": rows}, ensure_ascii=False)
 
 
+def _tool_add_radar_product(args):
+    """AI 助手写入工具：把新产品加入鹰眼列表（查重 + 字段校验）。"""
+    name = str(args.get("name") or "").strip()
+    ptype = str(args.get("type") or "").strip()
+    if not name:
+        return json.dumps({"ok": False, "error": "缺少产品名 name"}, ensure_ascii=False)
+    if not ptype:
+        return json.dumps({"ok": False, "error": "缺少产品分类 type"}, ensure_ascii=False)
+    _migrate_if_needed()
+    data = _normalize_products(read_json("products", {"products": []}))
+    products = data.setdefault("products", [])
+    lowered = name.casefold()
+    for existing in products:
+        if str(existing.get("name") or "").casefold() == lowered:
+            return json.dumps({"ok": False, "error": "鹰眼中已存在该产品：" + existing["name"]}, ensure_ascii=False)
+    keywords = args.get("keywords") or []
+    if isinstance(keywords, str):
+        keywords = [k.strip() for k in keywords.replace("|", ",").split(",") if k.strip()]
+    prod = {
+        "id": uuid.uuid4().hex[:10],
+        "name": name,
+        "company": str(args.get("company") or "").strip(),
+        "type": ptype,
+        "source": str(args.get("source") or "web").strip() or "web",
+        "keywords": [str(k).strip() for k in keywords if str(k).strip()],
+        "official_url": str(args.get("official_url") or "").strip(),
+        "note": str(args.get("note") or "").strip(),
+    }
+    products.append(prod)
+    with _lock_for("products"):
+        write_json("products", data)
+    touch_meta()
+    return json.dumps({"ok": True, "message": "已加入鹰眼", "product": prod}, ensure_ascii=False)
+
 _TOOLS = [
     {"type": "function", "function": {"name": "query_todos", "description": "查询待办事项", "parameters": {"type": "object", "properties": {"status": {"type": "string", "enum": ["all", "pending", "done"], "description": "状态：all全部/pending未完成/done已完成"}}, "required": ["status"]}}},
     {"type": "function", "function": {"name": "query_notes", "description": "搜索/查看笔记", "parameters": {"type": "object", "properties": {"keyword": {"type": "string", "description": "关键词，留空则返回全部"}}, "required": []}}},
@@ -4865,6 +4899,7 @@ _TOOLS = [
     {"type": "function", "function": {"name": "query_km", "description": "查询 KM 好文（内网精选文章）", "parameters": {"type": "object", "properties": {"keyword": {"type": "string", "description": "关键词，留空则返回最新"}, "limit": {"type": "integer", "description": "条数"}}, "required": ["limit"]}}},
     {"type": "function", "function": {"name": "query_courses", "description": "查询学堂直播（内网课程）", "parameters": {"type": "object", "properties": {"keyword": {"type": "string", "description": "关键词"}, "limit": {"type": "integer", "description": "条数"}}, "required": ["limit"]}}},
     {"type": "function", "function": {"name": "query_ops", "description": "查询 IMate 运营数据概览（内网灯塔数据，DAU/用户数等）", "parameters": {"type": "object", "properties": {}}}},
+    {"type": "function", "function": {"name": "add_radar_product", "description": "把新产品加入鹰眼竞品列表（写入操作）。需要 name 和 type，可选 company/source/keywords/official_url/note；若产品已存在会返回失败。", "parameters": {"type": "object", "properties": {"name": {"type": "string", "description": "产品名称，必填"}, "type": {"type": "string", "description": "产品分类，必填，如 协同办公 / 多Agent协作 / 项目协作 / 腾讯内部"}, "company": {"type": "string", "description": "公司/厂商"}, "source": {"type": "string", "description": "来源，默认 web"}, "keywords": {"type": "array", "items": {"type": "string"}, "description": "搜索关键词列表"}, "official_url": {"type": "string", "description": "官网或更新日志地址"}, "note": {"type": "string", "description": "备注"}}, "required": ["name", "type"]}}},
 ]
 
 _TOOL_FNS = {
@@ -4880,10 +4915,11 @@ _TOOL_FNS = {
     "query_km": _tool_km,
     "query_courses": _tool_courses,
     "query_ops": _tool_ops,
+    "add_radar_product": _tool_add_radar_product,
 }
 
 _SYSTEM_PROMPT = (
-    "你是用户个人工作台里的 AI 助手。你可以通过调用工具查询用户的各类数据：外网数据（待办、笔记、知识库、新闻、书签、书影音、豆瓣热榜、视频订阅）和内网数据（鹰眼竞品动态、KM 好文、学堂直播、IMate 运营数据）。"
+    "你是用户个人工作台里的 AI 助手。你可以通过调用工具查询用户的各类数据：外网数据（待办、笔记、知识库、新闻、书签、书影音、豆瓣热榜、视频订阅）和内网数据（鹰眼竞品动态、KM 好文、学堂直播、IMate 运营数据）。你还可以写入鹰眼竞品列表：当用户要求把某个产品加入鹰眼时，调用 add_radar_product 工具，调用后把结果（成功或失败原因）如实告诉用户。"
     "当用户的问题涉及这些数据时，请务必先调用对应工具获取数据，再基于真实数据回答。"
     "回答用简洁自然的中文，直接给出结果，不要啰嗦、不要编造工具返回之外的信息。"
 )
