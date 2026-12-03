@@ -231,6 +231,12 @@ def make_crud(resource):
     def create_item():
         body = request.get_json(force=True, silent=True) or {}
         item = dict(body)
+        if R == "products_updates":
+            ignored = set((read_json("radar_ignored", {"names": []}).get("names") or []))
+            ignored.update(str(n) for n in ignored)
+            pname = str(item.get("product") or "")
+            if pname and pname in ignored:
+                return jsonify({"skipped": True, "reason": "产品已被忽略"}), 200
         item["id"] = item.get("id") or uuid.uuid4().hex[:12]
         item["created_at"] = _now()
         if "date" not in item and "date_collected" not in item:
@@ -2571,6 +2577,24 @@ def delete_product(prod_id):
         touch_meta()
         return jsonify({"ok": True})
     return jsonify({"error": "not found"}), 404
+
+@app.route("/api/radar_ignored", methods=["GET", "POST"])
+def radar_ignored():
+    """鹰眼忽略/已删除产品名单：后端持久化，避免本地存储丢失导致产品"删了又回来"。"""
+    if request.method == "POST":
+        body = request.get_json(force=True, silent=True) or {}
+        names = body.get("names")
+        if names is None:
+            return jsonify({"error": "names 不能为空"}), 400
+        if isinstance(names, str):
+            names = [names]
+        names = sorted(set(str(n).strip() for n in names if str(n).strip()))
+        with _lock_for("radar_ignored"):
+            write_json("radar_ignored", {"names": names})
+        return jsonify({"ok": True, "names": names})
+    doc = read_json("radar_ignored", {"names": []})
+    return jsonify({"names": doc.get("names", []) if isinstance(doc, dict) else []})
+
 
 @app.route("/api/types", methods=["GET"])
 def list_types():
