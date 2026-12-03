@@ -1,4 +1,4 @@
-"""KM 好文抓取模块：直连 KM MCP，拉取文章热榜 Top N。
+"""KM 好文抓取模块：按时间和热榜拉取候选，AI 两阶段每日精选五篇。
 
 协议：streamable-http + JSON-RPC 2.0，鉴权 Authorization: Bearer <TAI_IT_TOKEN>
 （与 beacon_fetcher.py、qlearning_fetcher.py 同一枚太湖个人令牌）。
@@ -222,31 +222,6 @@ def fetch_articles_by_time(start, end, limit=100):
     return _parse_article_text(text)
 
 
-# AI 打分规则：来自用户明确的 KM 好文筛选偏好（2026-11-27）。
-AI_SCORE_SYSTEM = """你在替一位做 imate / MA 数字同事（Agent 协作产品）的用户，从 KM 每日文章噪音里筛出值得读的几篇。
-你不是搬运热榜，是私人信息过滤器。严格按下面三档口味判断：
-
-【必选核心】Agent 协作方向的产品与落地案例（最优先）
-- 命中主题：Agent / 智能体 / Multi-Agent / 数字同事 / MCP / AI 工作流 / Agent 工程 / 大模型应用
-- 加分项：实战案例（有落地场景、有数据效果，比如"告警 Agent 体系"这类）；KM 头条 / KM 推荐 / 高阅读高收藏
-【顺带保留】AI 新技术、新产品分享
-- 多模态、推理模型、编程助手、AI 产品新形态等
-- 但门槛是"硬核且浅显易懂"：有场景、有例子、有结论、讲人话；满屏术语公式源码的直接不要
-【一律排除】
-- 纯新闻资讯、活动通知、有奖征集、招聘
-- 纯产品宣传公告（没干货的那种）
-- 纯论文/学术推导、读起来吃力的
-
-输出 JSON 对象：{"items":[...]}，数组里每个候选都要有一项（包括要排除的），字段：
-  id: 候选项里给的 id（必须原样返回，严禁写错或张冠李戴）
-  keep: 是否值得保留（true/false）
-  score: 0-100 的整数。100=今日最值得读（核心主题+实战案例/对标价值）；90+核心主题+头条推荐；80-89 核心主题或顺带保留里的优质项；70-79 顺带保留且浅显；<70 或排除项给低分
-  priority: 是否重点推荐（布尔，通常 score>=90 才为 true）
-  reason: 一句话中文理由，必须针对该 id 对应文章的标题和内容来写，严禁把别的文章的理由写到这里
-严格要求：逐条独立判断，reason 里必须体现该文章自身的标题主题；不要套用同一段话给多篇文章。
-只输出 JSON 对象，不要 Markdown 代码块，不要其它文字。"""
-
-
 def _call_ai(messages, max_tokens=3000, timeout=90):
     """调用 OpenAI 兼容 chat/completions；失败抛异常。"""
     if not AI_API_KEY:
@@ -270,90 +245,145 @@ def _call_ai(messages, max_tokens=3000, timeout=90):
     return data["choices"][0]["message"]["content"]
 
 
-def _ai_score(articles):
-    """用 AI 给候选打分，返回 (保留的文章列表, 打分明细)。失败时降级全量保留。"""
-    if not articles:
-        return [], {}
-    if not AI_API_KEY:
-        print("[km] 未配置 AI_API_KEY，跳过 AI 打分，保留原始热榜", flush=True)
-        return articles, {}
-    candidates = [{
-        "id": a["id"], "title": a["title"], "summary": a.get("summary", "")[:200],
-        "tags": a.get("tags", []), "headline": a.get("headline", False),
-        "recommended": a.get("recommended", False),
-        "read_count": a.get("read_count", 0), "hot": a.get("hot", 0),
-    } for a in articles]
-    try:
-        content = _call_ai([
-            {"role": "system", "content": AI_SCORE_SYSTEM},
+KM_DAILY_LIMIT = 5
+KM_MIN_SCORE = 70
+KM_BATCH_SIZE = 8
+KM_CURATION_VERSION = 2
+
+AI_FILTER_SYSTEM = """你是 imate / MA 数字同事用户的私人信息过滤器。先判断文章是否有资格入围，不打分，不按热度选。
+核心：Agent/多智能体协作、数字同事、MCP、AI 工作流、Agent 工程和大模型应用的产品或落地案例。
+次选：AI 新技术、新产品、编程助手、多模态、推理模型，必须硬核且浅显易懂，有场景、例子、结论。
+排除：纯新闻、活动通知、有奖征集、招聘、无干货宣传、纯论文/学术推导、满篇源码公式、与用户方向无关的内容。
+不能只因标题含 AI/Agent 就入围；正文包含互动抽奖不代表它是纯活动，判断主体内容。
+只根据提供的标题、标签、导语判断，不得编造读过正文；证据不足以确认实质内容时不入围。
+逐条返回 JSON {"items":[{"id":"原样的候选id","eligible":true或false,"reason":"针对该文章的具体资格判断"}]}。
+每个候选恰好返回一项，无其它文本。"""
+
+AI_RANK_SYSTEM = """你正在给已经通过资格过滤的 KM 文章评估阅读优先级，不再筛选无关候选。
+用户做 imate / MA 数字同事（Agent 协作产品）。评分优先考虑与工作的相关性、真实落地方法、可借鉴性，其次考虑易读性。
+Agent 协作产品和落地案例最优先，AI 技术和产品干货次之。热度/头条只能作为辅助，不能代替相关性。
+90-100：直接相关且有明确落地/可借鉴方法；80-89：相关且有实质参考；70-79：次选方向但易读有价值；低于70：不值得推荐。
+不得给缺导语的文章编造实践效果，也不要凑高分。理由必须对应本篇。
+返回 JSON {"items":[{"id":"原id","score":0到100的整数,"reason":"具体推荐理由"}]}。
+每个候选恰好返回一项，无其它文本。"""
+
+
+def _ai_batch(articles, system, stage):
+    from concurrent.futures import ThreadPoolExecutor
+    results = {}
+    batches = [articles[offset:offset + KM_BATCH_SIZE]
+               for offset in range(0, len(articles), KM_BATCH_SIZE)]
+    def request(batch):
+        candidates = [{key: item.get(key) for key in (
+            "id", "title", "summary", "tags", "headline", "recommended",
+            "read_count", "hot")} for item in batch]
+        return _call_ai([
+            {"role": "system", "content": system},
             {"role": "user", "content": json.dumps(candidates, ensure_ascii=False)},
-        ])
+        ], max_tokens=6000)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        contents = list(pool.map(request, batches))
+    for batch, content in zip(batches, contents):
         obj = json.loads(content)
-        scores = obj.get("items", obj) if isinstance(obj, dict) else obj
-        by_id = {str(s.get("id")): s for s in scores if isinstance(s, dict)}
-    except Exception as e:
-        print(f"[km] AI 打分失败，保留原始热榜: {e}", flush=True)
-        return articles, {}
+        rows = obj.get("items") if isinstance(obj, dict) else None
+        if not isinstance(rows, list):
+            raise ValueError(f"{stage}: 缺少 items 数组")
+        expected = {str(item["id"]) for item in batch}
+        received = set()
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError(f"{stage}: 无效记录")
+            aid = str(row.get("id"))
+            if aid not in expected or aid in received:
+                raise ValueError(f"{stage}: ID 错配或重复")
+            reason = row.get("reason")
+            if not isinstance(reason, str) or not reason.strip():
+                raise ValueError(f"{stage}: 缺少具体理由")
+            if stage == "filter" and type(row.get("eligible")) is not bool:
+                raise ValueError("filter: eligible 必须为布尔值")
+            if stage == "rank" and (type(row.get("score")) is not int or
+                                    not 0 <= row["score"] <= 100):
+                raise ValueError("rank: score 必须为 0-100 整数")
+            received.add(aid)
+            results[aid] = row
+        if received != expected:
+            raise ValueError(f"{stage}: 返回不完整")
+    return results
 
-    # 校验理由串味：从标题提取英文专名/数字型号等强特征（如 MetaInsight、APEC、
-    # Hy3D、CodeBuddy），若理由里出现另一篇文章独有的强特征，判定为张冠李戴，
-    # 丢弃该理由，避免误导用户。中文通用词（如"多模态检索"）不参与判定，防误伤。
-    def _title_features(title):
-        feats = set()
-        for tok in re.findall(r"[A-Za-z][A-Za-z0-9]{2,}|\d+[A-Za-z]{1,4}\d*", title or ""):
-            if len(tok) >= 3:
-                feats.add(tok.lower())
-        return feats
 
-    all_features = {a["id"]: _title_features(a["title"]) for a in articles}
-    own_features = {}
-    for aid, feats in all_features.items():
-        for f in feats:
-            own_features.setdefault(f, set()).add(aid)
-
-    picked = []
-    for a in articles:
-        s = by_id.get(str(a["id"]))
-        if not s or not s.get("keep"):
-            continue
-        score = s.get("score")
-        score = int(score) if isinstance(score, (int, float)) else 0
-        reason = str(s.get("reason") or "").strip()
-        reason_lower = reason.lower()
-        contaminated = False
-        for feat, owners in own_features.items():
-            if a["id"] in owners:
+def _ai_score(articles):
+    """先资格过滤，再对入围文章评分，最多选五篇；失败绝不放行候选。"""
+    unique = {str(a["id"]): dict(a) for a in articles}
+    articles = list(unique.values())
+    stat = {"total": len(articles), "eligible": 0, "kept": 0, "ok": False}
+    if not articles:
+        return [], {**stat, "ok": True}
+    try:
+        qualified = _ai_batch(articles, AI_FILTER_SYSTEM, "filter")
+        eligible = [a for a in articles if qualified[str(a["id"])]["eligible"]]
+        stat["eligible"] = len(eligible)
+        ranked = _ai_batch(eligible, AI_RANK_SYSTEM, "rank")
+        picked = []
+        for article in eligible:
+            rank = ranked[str(article["id"])]
+            if rank["score"] < KM_MIN_SCORE:
                 continue
-            if feat in reason_lower and len(owners) == 1:
-                contaminated = True
-                break
-        if contaminated:
-            print(f"[km] 理由串味，重新生成单篇理由: {a['title'][:30]}", flush=True)
-            try:
-                solo = _call_ai([
-                    {"role": "system", "content": "你是为 imate/MA 数字同事用户服务的文章推荐助手。只输出一句话中文理由，说明这篇文章为什么值得读或不值得读，必须针对该标题本身，不要提到任何其它文章。不要 JSON，不要 Markdown。"},
-                    {"role": "user", "content": f"标题：{a['title']}\n标签：{a.get('tags', [])}\n导语：{a.get('summary', '')[:150]}"},
-                ], max_tokens=200)
-                reason = str(solo or "").strip().strip('"').replace("\n", " ")[:160]
-                if reason.startswith("{"):
-                    try:
-                        wrapper = json.loads(reason)
-                        if isinstance(wrapper, dict):
-                            reason = str(next(iter(wrapper.values()))).strip()
-                    except (ValueError, TypeError):
-                        pass
-                reason = reason[:120]
-            except Exception as e:
-                print(f"[km] 单篇理由生成失败: {e}", flush=True)
-                reason = ""
-        a["recommendation"] = {
-            "score": max(0, min(100, score)),
-            "priority": bool(s.get("priority")),
-            "reason": reason[:120],
-        }
-        picked.append(a)
-    picked.sort(key=lambda x: -(x.get("recommendation", {}).get("score") or 0))
-    return picked, {"total": len(articles), "kept": len(picked)}
+            article["recommendation"] = {
+                "score": rank["score"], "priority": rank["score"] >= 90,
+                "reason": rank["reason"].strip()[:160],
+                "filter_reason": qualified[str(article["id"])]["reason"].strip()[:160],
+                "curation_version": KM_CURATION_VERSION,
+            }
+            picked.append(article)
+        picked.sort(key=lambda a: (-a["recommendation"]["score"], str(a["id"])))
+        picked = picked[:KM_DAILY_LIMIT]
+        return picked, {**stat, "ok": True, "kept": len(picked)}
+    except Exception as exc:
+        print(f"[km] 两阶段精选失败 ({type(exc).__name__})，候选待重试，保留上次精选", flush=True)
+        return [], stat
+
+
+def curate_saved_days(store, incoming, updated_at, target_days=None):
+    """候选单独归档，跨时段累计比较；所有目标日期成功后才替换精选。"""
+    selected_doc = store.db_read_json("km_hot", {})
+    selected_days = selected_doc.get("days", {})
+    def archive(doc):
+        days = dict(doc.get("days", {}))
+        # 迁移旧版未筛选快照作为候选，不丢失后续重试所需资料。
+        for day, items in selected_days.items():
+            merged = {str(a["id"]): a for a in days.get(day, [])}
+            for article in items:
+                merged.setdefault(str(article["id"]), article)
+            days[day] = list(merged.values())
+        for article in incoming:
+            day = str(article.get("date") or updated_at[:10])[:10]
+            merged = {str(a["id"]): a for a in days.get(day, [])}
+            merged[str(article["id"])] = article
+            days[day] = list(merged.values())
+        return {**doc, "days": days, "updated_at": updated_at}
+    candidate_doc = store.update_json_doc("km_candidates", archive)
+    if candidate_doc is None:
+        raise RuntimeError("KM 候选保存失败")
+    candidate_days = candidate_doc["days"]
+    targets = set(target_days if target_days is not None else
+                  [str(a.get("date") or updated_at[:10])[:10] for a in incoming])
+    editions = {}
+    stats = {}
+    for day in sorted(targets):
+        picked, stat = _ai_score(candidate_days.get(day, []))
+        stats[day] = stat
+        if not stat["ok"]:
+            return False, stats
+        editions[day] = [{**a, "fetched_at": a.get("fetched_at") or updated_at,
+                          "curated_at": updated_at} for a in picked]
+    def publish(doc):
+        days = dict(doc.get("days", {}))
+        days.update(editions)
+        return {**doc, "days": days, "items": days.get(updated_at[:10], []),
+                "updated_at": updated_at, "curation_version": KM_CURATION_VERSION}
+    if store.update_json_doc("km_hot", publish) is None:
+        raise RuntimeError("KM 精选发布失败")
+    return True, stats
 
 
 def fetch_hot(period=2, limit=30, curate=True):

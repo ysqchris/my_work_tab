@@ -689,43 +689,25 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
   }
 }
 
-<style>
-.bm-remind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 20px}
-.bm-remind-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;overflow:hidden;transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}
-.bm-remind-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,29,33,.07);border-color:#cfd4d9}
-.bm-remind-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:.85}
-.bm-remind-km::before{background:linear-gradient(90deg,#5b7cd6,#8aa4e8)}
-.bm-remind-live::before{background:linear-gradient(90deg,#d5574a,#e8825a)}
-.bm-remind-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.bm-remind-title{display:flex;align-items:center;gap:8px;min-width:0}
-.bm-remind-title b{font-size:14px;font-weight:750;letter-spacing:-.01em;white-space:nowrap}
-.bm-remind-icon{flex:0 0 auto;width:23px;height:23px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
-.bm-remind-icon.km{background:linear-gradient(135deg,#5b7cd6,#3d5cb5)}
-.bm-remind-icon.live{background:linear-gradient(135deg,#d5574a,#e8825a)}
-.bm-remind-count{font-size:11px;font-weight:700;color:var(--green);background:#eef0f2;border-radius:9px;padding:1px 7px;white-space:nowrap}
-.bm-remind-more{flex:0 0 auto;border:0;background:transparent;color:var(--worktable-muted);font:inherit;font-size:12px;cursor:pointer;padding:4px 2px;transition:color .15s}
-.bm-remind-more:hover{color:var(--green)}
-.bm-remind-body{display:flex;flex-direction:column;gap:1px;min-height:30px;max-height:168px;overflow-y:auto;scrollbar-width:thin}
-.bm-remind-body::-webkit-scrollbar{width:3px}
-.bm-remind-body::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
-.bm-remind-item{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:8px;text-decoration:none;color:var(--text);font-size:12.5px;transition:background .15s;min-width:0}
-.bm-remind-item:hover{background:var(--soft)}
-.bm-remind-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%}
-.bm-remind-dot.km{background:#5b7cd6}
-.bm-remind-dot.soon{background:#e0a458}
-.bm-remind-dot.live{background:#d5574a;box-shadow:0 0 0 0 rgba(213,87,74,.5);animation:bm-pulse 1.8s infinite}
-@keyframes bm-pulse{0%{box-shadow:0 0 0 0 rgba(213,87,74,.5)}70%{box-shadow:0 0 0 7px rgba(213,87,74,0)}100%{box-shadow:0 0 0 0 rgba(213,87,74,0)}}
-.bm-remind-item-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.bm-remind-score{flex:0 0 auto;font-size:11px;font-weight:800;color:#fff;background:var(--green);border-radius:6px;padding:1px 6px}
-.bm-remind-prio{flex:0 0 auto;font-size:10px;font-weight:700;color:#c47a12;background:#fff7e8;border:1px solid #f0c36a;border-radius:6px;padding:0 5px}
-.bm-remind-time{flex:0 0 auto;font-size:11px;color:var(--worktable-muted);font-variant-numeric:tabular-nums}
-.bm-remind-status{flex:0 0 auto;font-size:10px;font-weight:700;border-radius:6px;padding:2px 6px;white-space:nowrap}
-.bm-remind-status.live{color:#fff;background:#d5574a;animation:bm-breathe 2s ease-in-out infinite}
-.bm-remind-status.soon{color:#a5671b;background:#fff1dc}
-@keyframes bm-breathe{0%,100%{opacity:1}50%{opacity:.65}}
-.bm-remind-empty{color:var(--worktable-muted);font-size:12px;padding:12px 6px;text-align:center}
-@media(max-width:900px){.bm-remind{grid-template-columns:1fr}}
-</style>
+ .bm-remind{display:flex;align-items:center;gap:24px;max-width:1080px;margin:0 auto 24px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:12px;color:#737982}
+.bm-remind-channel{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.bm-remind-channel+.bm-remind-channel{border-left:1px solid var(--line);padding-left:24px}
+.bm-remind-label{font-weight:600;white-space:nowrap;color:#616975}
+.bm-remind-carousel{flex:1;min-width:0;position:relative;height:20px;overflow:hidden}
+.bm-remind-track{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.bm-remind-slide{height:20px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm-remind-slide a{color:#555e68;text-decoration:none;transition:color .15s}.bm-remind-slide a:hover{color:var(--text)}
+.bm-remind-progress{position:absolute;bottom:0;left:0;height:2px;width:0;background:#a9b4c4;border-radius:2px;opacity:.7}
+.bm-remind-dot{width:5px;height:5px;border-radius:50%;background:#8a96a7;flex:none}.bm-remind-dot.live{background:#d5574a}
+.bm-remind-trigger{border:0;background:#eceef1;border-radius:5px;padding:3px 7px;color:#606874;font-size:11px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.bm-remind-trigger:hover{background:#e0e4e9;color:var(--text)}
+.bm-remind-popover{inset:auto;margin:0;padding:18px;width:min(420px,calc(100vw - 32px));border:1px solid #e4e7eb;border-radius:12px;background:white;color:var(--text);box-shadow:0 12px 40px rgba(25,35,50,.12)}
+.bm-remind-popover:popover-open{animation:bm-remind-enter .16s ease-out}
+.bm-remind-pophead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px}.bm-remind-more{border:0;background:none;color:#737982;font-size:12px;cursor:pointer}
+.bm-remind-body{max-height:330px;overflow:auto}.bm-remind-item{display:flex;align-items:center;gap:8px;padding:10px 6px;border-radius:7px;text-decoration:none;color:inherit;font-size:12px;transition:background .15s}.bm-remind-item:hover{background:#f5f6f8}.bm-remind-item-title{flex:1;min-width:0;line-height:1.6}.bm-remind-score,.bm-remind-prio,.bm-remind-time,.bm-remind-status{font-size:10px;white-space:nowrap;color:#78818b}.bm-remind-score{color:#596e91}.bm-remind-status.live{color:#c85146}.bm-remind-empty{padding:12px 0;font-size:12px;color:#8a919b}
+@keyframes bm-remind-enter{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.bm-remind{flex-direction:column;align-items:stretch;gap:10px}.bm-remind-channel+.bm-remind-channel{border:0;padding-left:0}}
+@media(prefers-reduced-motion:reduce){.bm-remind-track,.bm-remind-popover:popover-open{transition:none;animation:none}}
 </style><link rel="stylesheet" href="/static/bookmarks.css?v=7"><link rel="stylesheet" href="/static/work-followup.css?v=30"><link rel="stylesheet" href="/static/workbench-views.css?v=21"><link rel="stylesheet" href="/static/ai-news.css?v=22"></head><body><div class="app"><header class="top"><div class="brand-mini" title="工作台"><div class="mark"><img src="/static/apple-touch-icon.png?v=2" alt=""></div></div><nav class="pillnav" aria-label="主导航"><button type="button" class="pill" data-view="bookmarks" onclick="showView('bookmarks',this)">书签导航</button><button type="button" class="pill" data-view="home" onclick="showView('home',this)">工作台</button><button type="button" class="pill" data-view="news" onclick="showView('news',this)">资讯</button><button type="button" class="pill" data-view="radar" onclick="showView('radar',this)">鹰眼</button><button type="button" class="pill" data-view="media" onclick="showView('media',this)">书影音</button><button type="button" class="pill" data-view="creators" onclick="showView('creators',this)">视频</button><button type="button" class="pill" data-view="notes" onclick="showView('notes',this)">笔记</button><button type="button" class="pill" data-view="knowledge" onclick="showView('knowledge',this)">知识库</button></nav><div class="top-right"><span id="topDate">周三，8 月 5 日</span> <span class="avatar">C</span></div></header><main><div class="page">
 <section id="home" class="view">
 <section class="followup" aria-labelledby="followupTitle">
@@ -828,7 +810,7 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
   </svg>
   <input id="bmGoogleInput" name="q" type="search" aria-label="Google 搜索" placeholder="在 Google 中搜索" autocomplete="off" enterkeyhint="search" required>
   <button type="submit" class="bm-google-btn">搜索</button>
-</form></div><div class="bm-remind" id="bmRemind"><div class="bm-remind-card bm-remind-km"><div class="bm-remind-head"><div class="bm-remind-title"><span class="bm-remind-icon km">K</span><b>刚抓的 KM 好文</b><span class="bm-remind-count" id="bmRemindKmCount"></span></div><button type="button" class="bm-remind-more" onclick="goFollowupTab('followupKmTab')">全部 →</button></div><div class="bm-remind-body" id="bmRemindKmList"></div></div><div class="bm-remind-card bm-remind-live"><div class="bm-remind-head"><div class="bm-remind-title"><span class="bm-remind-icon live">◆</span><b>学堂直播提醒</b><span class="bm-remind-count" id="bmRemindLiveCount"></span></div><button type="button" class="bm-remind-more" onclick="goFollowupTab('followupLivesTab')">全部 →</button></div><div class="bm-remind-body" id="bmRemindLiveList"></div></div></div><div class="bm-layout"><div class="bm-main"><div class="bm-section"><div class="bm-section-head"><h2>常用</h2><button type="button" class="btn ghost bm-add-toggle" id="bmAddToggleBtn" onclick="toggleBmQuick()">＋ 添加书签</button><div class="bm-quick" id="bmQuick"><div class="bm-quick-row"><div class="bm-kind-toggle" id="bmKindToggle"><button type="button" data-kind="frequent" onclick="setBmAddKind('frequent')">常用</button><button type="button" class="active" data-kind="memo" onclick="setBmAddKind('memo')">备忘</button></div><input id="bmQuickUrl" placeholder="粘贴链接，回车收藏…" onkeydown="if(event.key==='Enter')quickAddBookmark()"></div><div id="bmQuickStatus" class="bm-status"></div></div></div><div id="bmFrequentGroups"></div><div class="bm-new-group-row"><button type="button" class="btn ghost bm-new-group-btn" onclick="openNewGroupModal('frequent')">＋ 新建分组</button></div></div><div class="bm-section"><div class="bm-section-head"><h2>备忘</h2></div><div id="bmMemoGroups"></div>
+</form></div><div class="bm-remind" id="bmRemind" aria-label="内容更新提醒"><div class="bm-remind-channel"><span class="bm-remind-dot" id="bmRemindKmDot"></span><span class="bm-remind-label">KM 好文</span><div class="bm-remind-carousel" data-carousel="Km" aria-live="off"><div class="bm-remind-track" id="bmRemindKmTrack"></div><span class="bm-remind-progress"></span></div><button type="button" class="bm-remind-trigger" id="bmRemindKmCount" popovertarget="bmRemindKmPopover" aria-label="展开KM 好文提醒">查看</button><div class="bm-remind-popover" id="bmRemindKmPopover" popover><div class="bm-remind-pophead"><b>KM 好文</b><button type="button" class="bm-remind-more" onclick="document.getElementById('bmRemindKmPopover').hidePopover();goFollowupTab('followupKmTab')">查看全部 →</button></div><div class="bm-remind-body" id="bmRemindKmList"></div></div></div><div class="bm-remind-channel"><span class="bm-remind-dot" id="bmRemindLiveDot"></span><span class="bm-remind-label">学堂</span><div class="bm-remind-carousel" data-carousel="Live" aria-live="off"><div class="bm-remind-track" id="bmRemindLiveTrack"></div><span class="bm-remind-progress"></span></div><button type="button" class="bm-remind-trigger" id="bmRemindLiveCount" popovertarget="bmRemindLivePopover" aria-label="展开学堂提醒">查看</button><div class="bm-remind-popover" id="bmRemindLivePopover" popover><div class="bm-remind-pophead"><b>学堂</b><button type="button" class="bm-remind-more" onclick="document.getElementById('bmRemindLivePopover').hidePopover();goFollowupTab('followupLivesTab')">查看全部 →</button></div><div class="bm-remind-body" id="bmRemindLiveList"></div></div></div></div><div class="bm-layout"><div class="bm-main"><div class="bm-section"><div class="bm-section-head"><h2>常用</h2><button type="button" class="btn ghost bm-add-toggle" id="bmAddToggleBtn" onclick="toggleBmQuick()">＋ 添加书签</button><div class="bm-quick" id="bmQuick"><div class="bm-quick-row"><div class="bm-kind-toggle" id="bmKindToggle"><button type="button" data-kind="frequent" onclick="setBmAddKind('frequent')">常用</button><button type="button" class="active" data-kind="memo" onclick="setBmAddKind('memo')">备忘</button></div><input id="bmQuickUrl" placeholder="粘贴链接，回车收藏…" onkeydown="if(event.key==='Enter')quickAddBookmark()"></div><div id="bmQuickStatus" class="bm-status"></div></div></div><div id="bmFrequentGroups"></div><div class="bm-new-group-row"><button type="button" class="btn ghost bm-new-group-btn" onclick="openNewGroupModal('frequent')">＋ 新建分组</button></div></div><div class="bm-section"><div class="bm-section-head"><h2>备忘</h2></div><div id="bmMemoGroups"></div>
 <div id="bmActions" class="bm-actions" popover aria-label="书签操作">
   <button type="button" data-action="edit" autofocus>编辑名称</button>
   <button type="button" data-action="group">移到分组</button>
@@ -1131,6 +1113,77 @@ function goFollowupTab(tabId){
   if(tab)selectFollowupTab(tab);
 }
 
+const bmCarousels={Km:{list:[],index:0,elapsed:0,last:0,signature:null},Live:{list:[],index:0,elapsed:0,last:0,signature:null}};
+const BM_SLIDE_MS=10000;
+function renderBmCarousel(kind){
+  const state=bmCarousels[kind],track=$('bmRemind'+kind+'Track');
+  if(!track)return;
+  const slides=state.list.length>1?[...state.list,state.list[0]]:state.list;
+  track.style.transition='none';
+  track.innerHTML=slides.length?slides.map((item,index)=>{
+    const clone=index===state.list.length;
+    return `<div class="bm-remind-slide"${clone?' aria-hidden="true"':''}><a href="${esc(item.href||'#')}" target="_blank" rel="noopener noreferrer"${clone?' tabindex="-1"':''} title="${esc(item.title||'')}">${esc(item.title||'')}</a></div>`;
+  }).join(''):'<div class="bm-remind-slide">暂无更新</div>';
+  state.index=0;state.elapsed=0;state.last=performance.now();
+  track.style.transform='translateY(0)';
+  bmCarouselProgress(kind);
+}
+function bmCarouselStep(kind){
+  const state=bmCarousels[kind],track=$('bmRemind'+kind+'Track');
+  if(!state||!track||state.list.length<2)return;
+  state.index=state.index>=state.list.length?0:state.index;
+  track.style.transition='';
+  state.index++;
+  track.style.transform=`translateY(${-state.index*20}px)`;
+}
+function bmCarouselProgress(kind){
+  const state=bmCarousels[kind];
+  const bar=document.querySelector(`[data-carousel="${kind}"] .bm-remind-progress`);
+  if(bar){bar.style.transition='none';bar.style.width=state.list.length>1?`${Math.min(100,state.elapsed/BM_SLIDE_MS*100)}%`:'0'}
+}
+function updateBmRemindCarousel(kind,items){
+  const state=bmCarousels[kind],signature=JSON.stringify(items);
+  if(state.signature===signature)return;
+  state.signature=signature;state.list=items;
+  renderBmCarousel(kind);
+}
+document.addEventListener('transitionend',event=>{
+  const track=event.target;
+  if(!track?.classList?.contains('bm-remind-track')||event.propertyName!=='transform')return;
+  const holder=track.closest?.('[data-carousel]');
+  if(!holder)return;
+  const kind=holder.dataset.carousel,state=bmCarousels[kind];
+  if(!state)return;
+  if(state.index>=state.list.length){
+    track.style.transition='none';track.style.transform='translateY(0)';state.index=0;
+  }
+});
+setInterval(()=>{
+  const now=performance.now();
+  for(const [kind,state] of Object.entries(bmCarousels)){
+    const box=document.querySelector(`[data-carousel="${kind}"]`);
+    const paused=!box||document.hidden||!$('bookmarks')?.classList.contains('active')||box.matches(':hover')||box.contains(document.activeElement);
+    const delta=state.last?Math.max(0,now-state.last):0;state.last=now;
+    if(paused||state.list.length<2)continue;
+    state.elapsed+=Math.min(delta,500);
+    if(state.elapsed>=BM_SLIDE_MS){
+      const track=$('bmRemind'+kind+'Track');
+      if(track&&state.index>=state.list.length){track.style.transition='none';track.style.transform='translateY(0)';state.index=0;}
+      state.elapsed=0;bmCarouselStep(kind);
+    }
+    bmCarouselProgress(kind);
+  }
+},100);
+document.addEventListener('toggle',event=>{
+  const panel=event.target;
+  if(!panel.classList?.contains('bm-remind-popover')||event.newState!=='open')return;
+  const trigger=document.querySelector('[popovertarget="'+panel.id+'"]');
+  const rect=trigger.getBoundingClientRect();
+  panel.style.left=Math.max(16,Math.min(rect.right-panel.offsetWidth,window.innerWidth-panel.offsetWidth-16))+'px';
+  panel.style.top=Math.max(16,Math.min(rect.bottom+10,window.innerHeight-panel.offsetHeight-16))+'px';
+},true);
+setInterval(()=>{if($('bookmarks')?.classList.contains('active'))renderBmRemind()},60000);
+
 function renderBmRemind(){
   const kmBox=$('bmRemindKmList'),liveBox=$('bmRemindLiveList');
   if(!kmBox||!liveBox)return;
@@ -1138,7 +1191,7 @@ function renderBmRemind(){
   const localDay=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 
   const kmDays=Array.isArray(data.kmHot)?data.kmHot.slice():[];
-  const recent=kmDays.filter(day=>day&&day.date&&day.date>=localDay).concat(kmDays.filter(day=>day&&day.date&&day.date<localDay).slice(0,1));
+  const recent=kmDays.filter(day=>day?.items?.length).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,1);
   let kmItems=[];
   recent.forEach(day=>{ (day.items||[]).forEach(article=>kmItems.push({...article,_date:day.date})); });
   const scoreOf=a=>{const r=a.recommendation||{};const v=Number(r.score);return Number.isFinite(v)?v:(r.priority?90:0)};
@@ -1148,8 +1201,10 @@ function renderBmRemind(){
     if(pa!==pb)return pb-pa;
     return scoreOf(b)-scoreOf(a);
   });
-  kmItems=kmItems.slice(0,5);
-  $('bmRemindKmCount').textContent=kmItems.length?`${kmItems.length} 篇`:'';
+  const kmTotal=kmItems.length;
+  kmItems=kmItems.slice(0,10);
+  updateBmRemindCarousel('Km',kmItems.map(a=>({title:a.title||'未命名',href:a.url})));
+  $('bmRemindKmCount').textContent=kmItems.length?`${kmTotal} 篇 ›`:'';
   if(!kmItems.length){
     kmBox.innerHTML='<div class="bm-remind-empty">今天还没抓到 KM 好文</div>';
   }else{
@@ -1177,8 +1232,11 @@ function renderBmRemind(){
     if(rank(a._status)!==rank(b._status))return rank(a._status)-rank(b._status);
     return a._ts-b._ts;
   });
-  const shown=lives.slice(0,4);
-  $('bmRemindLiveCount').textContent=lives.length?`${lives.length} 场`:'';
+  const shown=lives.slice(0,10);
+  const first=shown[0];
+  updateBmRemindCarousel('Live',shown.map(ev=>({title:`${ev._status==='live'?'正在直播':'待开播'} · ${ev.title||'未命名'}`,href:ev.href})));
+  $('bmRemindLiveDot').classList.toggle('live',first?._status==='live');
+  $('bmRemindLiveCount').textContent=lives.length?`${lives.length} 场 ›`:'';
   if(!shown.length){
     liveBox.innerHTML='<div class="bm-remind-empty">当前没有正在直播或今日待开播的课</div>';
   }else{

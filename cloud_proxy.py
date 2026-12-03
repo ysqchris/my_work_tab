@@ -15,9 +15,10 @@ _TOKEN = (os.environ.get("CLOUD_API_TOKEN", "") or "").strip()
 
 # 操作类数据：读写都转发到云端。
 # 这些资源在云端使用同一套 /api/<name> CRUD 接口。
+# 注意：products（鹰眼竞品配置）和 products_updates 是内网数据，留在 With 本地，不在此名单。
 PROXY_NAMES = {
     "tasks", "notes", "bookmarks", "bookmark_groups", "knowledge",
-    "products", "inbox", "media", "creators",
+    "inbox", "media", "creators",
     }
 
 # 云端抓取的数据：本服务不抓取，读取时转发云端接口。

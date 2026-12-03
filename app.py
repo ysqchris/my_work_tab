@@ -2652,8 +2652,21 @@ def _dedupe_days(days, key):
 def _resource_response(name, *, live=False):
     document = db.db_read_json(name, {})
     days = _resource_history(document, live=live)
+    if live:
+        days = {day: qlearning_fetcher.dedupe_lives(items) for day, items in days.items()}
+        latest = qlearning_fetcher.dedupe_lives(document.get("items", []))
+    else:
+        days = {day: sorted(
+            [item for item in items
+             if isinstance(item.get("recommendation"), dict)
+             and item["recommendation"].get("curation_version") == km_fetcher.KM_CURATION_VERSION
+             and type(item["recommendation"].get("score")) is int
+             and km_fetcher.KM_MIN_SCORE <= item["recommendation"]["score"] <= 100],
+            key=lambda item: -item["recommendation"]["score"]
+        )[:km_fetcher.KM_DAILY_LIMIT] for day, items in days.items()}
+        latest = days.get(str(document.get("updated_at", ""))[:10], [])
     return {
-        "items": document.get("items", []),
+        "items": latest,
         "updated_at": document.get("updated_at", ""),
         "days": [{"date": day, "items": days[day]}
                  for day in sorted(days, reverse=True) if days[day]],
@@ -2683,6 +2696,9 @@ def _live_order(item):
 
 
 def _sync_resources(name, *, live=False):
+    # 内网资源已改为服务自抓，拒绝遗留推送绕过统一抓取和筛选流程。
+    if name in ("km_hot", "qlearning_lives"):
+        return jsonify({"error": "此资源已由服务自抓，外部同步入口已停用"}), 410
     body = request.get_json(force=True, silent=True)
     items = body.get("items", []) if isinstance(body, dict) else None
     if not isinstance(items, list):
@@ -4051,8 +4067,20 @@ _start_ops_scheduler()
 _QL_TZ = datetime.timezone(datetime.timedelta(hours=8))
 
 
+def _run_resource_slot(lock_name, day_key, callback):
+    """失败（含异常）释放已获取的时段锁，允许后续启动补偿。"""
+    try:
+        ok = callback()
+    except Exception as exc:
+        print(f"[{lock_name}] 抓取失败 ({type(exc).__name__})", flush=True)
+        ok = False
+    if not ok:
+        db.release_daily_lock(lock_name, day_key)
+    return ok
+
+
 def _qlearning_fetch_once():
-    """抓一次直播回看列表并按 startTime 分天写入本地 qlearning_lives。"""
+    """活动和回放统一按同场业务键合并后归档。"""
     items = []
     try:
         items = qlearning_fetcher.fetch_recent_lives(days=14)
@@ -4063,10 +4091,7 @@ def _qlearning_fetch_once():
     except Exception as e:
         print(f"[qlearning] 回放列表抓取失败: {e}", flush=True)
         replay = []
-    merged = {str(it.get("id") or it.get("href")): it for it in replay}
-    for it in items:
-        merged[str(it.get("id") or it.get("href"))] = it
-    items = list(merged.values())
+    items = qlearning_fetcher.dedupe_lives(replay + items)
     if not items:
         print("[qlearning] 抓取结果为空，跳过写入", flush=True)
         return False
@@ -4081,12 +4106,10 @@ def _qlearning_fetch_once():
     def merge(document):
         existing_days = _resource_history(document, live=True)
         for day, batch in days.items():
-            merged = {str(it.get("id") or it.get("href")): it
-                      for it in existing_days.get(day, [])}
-            for item in batch:
-                merged[str(item.get("id") or item.get("href"))] = item
-            existing_days[day] = sorted(merged.values(),
-                                        key=lambda x: str(x.get("startTime") or ""))
+            existing_days[day] = qlearning_fetcher.dedupe_lives(
+                batch + existing_days.get(day, []))
+        existing_days = {day: qlearning_fetcher.dedupe_lives(batch)
+                         for day, batch in existing_days.items()}
         return {**document, "days": existing_days,
                 "updated_at": updated_at, "items": items}
 
@@ -4109,8 +4132,9 @@ def _qlearning_scheduler_loop():
     while True:
         time.sleep(_qlearning_next_delay_seconds())
         try:
-            if db.try_acquire_daily_lock("qlearning_lives", _now()[:10]):
-                _qlearning_fetch_once()
+            day_key = _now()[:10]
+            if db.try_acquire_daily_lock("qlearning_lives", day_key):
+                _run_resource_slot("qlearning_lives", day_key, _qlearning_fetch_once)
             else:
                 print("[qlearning] 今日已抓取，跳过", flush=True)
         except Exception as e:
@@ -4121,12 +4145,16 @@ def _start_qlearning_scheduler():
     if not qlearning_fetcher.get_token():
         print("[qlearning] 未配置 TAI_IT_TOKEN，跳过学堂直播抓取", flush=True)
         return
+    if not qlearning_fetcher.claim_scheduler("qlearning"):
+        print("[qlearning] 同工作区已有调度器，本进程不重复启动", flush=True)
+        return
 
     def _boot():
         try:
             updated = (read_json("qlearning_lives", {}).get("updated_at") or "")[:10]
-            if updated != _now()[:10] and db.try_acquire_daily_lock("qlearning_lives", _now()[:10]):
-                _qlearning_fetch_once()
+            day_key = _now()[:10]
+            if updated != day_key and db.try_acquire_daily_lock("qlearning_lives", day_key):
+                _run_resource_slot("qlearning_lives", day_key, _qlearning_fetch_once)
         except Exception as e:
             print(f"[qlearning] 启动抓取失败: {e}", flush=True)
 
@@ -4142,7 +4170,7 @@ _start_qlearning_scheduler()
 # ===================== KM 好文：直连 KM MCP 自抓（内网数据存 With 本地） =====================
 # 数据源：KM MCP hot-articles（TAI_IT_TOKEN 鉴权）。
 # 这是内网数据，不写轻量云：km_hot 不在 cloud_proxy 代理名单中，落 With 本地库。
-# 抓取结果按文章创建日期分天；同一 URL 视为同一篇，保留旧数据已有的 recommendation 打分。
+# 候选单独归档；按日期累计资格过滤和相关性评分，每日最多五篇，失败保留上次榜单。
 
 
 # 每天三个抓取时段（东八区）：早 9 点覆盖昨晚 17:00 至今早 9:00；
@@ -4199,51 +4227,16 @@ def _km_fetch_once(slot_hour=9):
           f"候选 {len(raw)} 篇，命中 {len(items)} 篇", flush=True)
     if not items:
         return False
-    picked, stat = km_fetcher._ai_score(items)
-    if stat:
-        print(f"[km] AI 精选：{stat['total']} 篇候选中保留 {stat['kept']} 篇", flush=True)
-    items = picked
-    if not items:
-        return False
-
     updated_at = _now()
-    days = {}
-    for item in items:
-        item["fetched_at"] = updated_at
-        item_day = _resource_day(item.get("date"), updated_at[:10])
-        days.setdefault(item_day, []).append(item)
-
-    def merge_key(item, existing):
-        """URL 优先；无 URL 时用标题兜底，防止新旧数据 URL 不一致导致重复。"""
-        url = str(item.get("url") or "").strip()
-        title = str(item.get("title") or "").strip()
-        if url:
-            return ("url", url)
-        if title:
-            return ("title", title)
-        return ("id", str(item.get("id") or ""))
-
-    def merge(document):
-        existing_days = _resource_history(document)
-        for item_day, batch in days.items():
-            merged = {}
-            for it in existing_days.get(item_day, []):
-                merged.setdefault(merge_key(it, None), it)
-            for item in batch:
-                item_key = merge_key(item, None)
-                old = merged.get(item_key)
-                if old and old.get("recommendation") and not item.get("recommendation"):
-                    item["recommendation"] = old["recommendation"]
-                # 有 URL 的新记录优先于无 URL 的旧记录
-                if old and not old.get("url") and item.get("url"):
-                    merged.pop(item_key, None)
-                merged[merge_key(item, old)] = item
-            existing_days[item_day] = sorted(merged.values(), key=_km_order)
-        return {**document, "days": existing_days, "updated_at": updated_at}
-
-    db.update_json_doc("km_hot", merge)
+    items = [{**item, "fetched_at": updated_at} for item in items]
+    ok, stats = km_fetcher.curate_saved_days(db, items, updated_at)
+    if not ok:
+        print("[km] 候选已保存，精选失败，未覆盖旧榜单", flush=True)
+        return False
     _invalidate_json_cache("km_hot")
-    print(f"[km] {slot_hour}:00 抓取完成，写入 {len(items)} 篇", flush=True)
+    for item_day, stat in stats.items():
+        print(f"[km] {item_day} 累计候选 {stat['total']} 篇，"
+              f"资格入围 {stat['eligible']} 篇，精选 {stat['kept']} 篇", flush=True)
     return True
 
 
@@ -4270,9 +4263,8 @@ def _km_scheduler_loop():
             lock_name = f"km_hot:{label}"
             day_key = _now()[:10]
             if db.try_acquire_daily_lock(lock_name, day_key):
-                if not _km_fetch_once(slot_hour):
-                    db.release_daily_lock(lock_name, day_key)
-                    print(f"[km] {label} 时段无新文章，已释放锁待后续重试", flush=True)
+                if not _run_resource_slot(lock_name, day_key, lambda: _km_fetch_once(slot_hour)):
+                    print(f"[km] {label} 时段未完成，已释放锁待后续重试", flush=True)
             else:
                 print(f"[km] {label} 时段今日已抓取，跳过", flush=True)
         except Exception as e:
@@ -4282,6 +4274,9 @@ def _km_scheduler_loop():
 def _start_km_scheduler():
     if not km_fetcher.get_token():
         print("[km] 未配置 TAI_IT_TOKEN，跳过 KM 热榜抓取", flush=True)
+        return
+    if not qlearning_fetcher.claim_scheduler("km"):
+        print("[km] 同工作区已有调度器，本进程不重复启动", flush=True)
         return
 
     def _boot():
@@ -4295,9 +4290,8 @@ def _start_km_scheduler():
                 day_key = now.date().isoformat()
                 lock_name = f"km_hot:{label}"
                 if slot_time <= now and db.try_acquire_daily_lock(lock_name, day_key):
-                    if not _km_fetch_once(hour):
-                        db.release_daily_lock(lock_name, day_key)
-                        print(f"[km] 补偿 {label} 时段无新文章，已释放锁", flush=True)
+                    if not _run_resource_slot(lock_name, day_key, lambda: _km_fetch_once(hour)):
+                        print(f"[km] 补偿 {label} 时段未完成，已释放锁", flush=True)
         except Exception as e:
             print(f"[km] 启动补偿抓取失败: {e}", flush=True)
 

@@ -39,6 +39,25 @@ def _load_env():
 _load_env()
 
 
+_SCHEDULER_LOCKS = {}
+
+
+def claim_scheduler(name):
+    """同一工作区的多端口/多 worker 只有一个内网资源调度器。"""
+    import fcntl
+    import hashlib
+    import tempfile
+    scope = hashlib.sha256(os.path.dirname(os.path.abspath(__file__)).encode()).hexdigest()[:16]
+    handle = open(os.path.join(tempfile.gettempdir(), f"worktable-{scope}-{name}.lock"), "a")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        handle.close()
+        return False
+    _SCHEDULER_LOCKS[name] = handle
+    return True
+
+
 def get_token():
     return os.environ.get("TAI_IT_TOKEN", "").strip()
 
@@ -118,6 +137,54 @@ def _normalize(course):
     }
 
 
+def live_key(item):
+    """同场课程的活动页和直播页共享业务键，不把不同日期的系列课合并。"""
+    import re
+    import html
+    import unicodedata
+    title = unicodedata.normalize("NFKC", html.unescape(item.get("title") or ""))
+    title = re.sub(r"<[^>]+>", "", title)
+    title = re.sub(r"\s+", "", title).casefold()
+    stamp = str(item.get("startTime") or "").strip()
+    try:
+        dt = datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=TZ8)
+        stamp = dt.astimezone(TZ8).isoformat()
+    except ValueError:
+        pass
+    if title and stamp:
+        return ("session", title, stamp)
+    return ("identity", str(item.get("href") or item.get("id") or title))
+
+
+def dedupe_lives(items):
+    from urllib.parse import parse_qs, urlparse
+    import html
+    merged = {}
+    for raw in items:
+        item = dict(raw)
+        item["href"] = html.unescape(item.get("href") or "")
+        key = live_key(item)
+        old = merged.get(key)
+        if old is None:
+            merged[key] = item
+            continue
+        old_live = bool(parse_qs(urlparse(old.get("href") or "").query).get("liveId"))
+        new_live = bool(parse_qs(urlparse(item["href"]).query).get("liveId"))
+        base, other = (item, old) if new_live and not old_live else (old, item)
+        result = dict(base)
+        for field in ("author", "cover", "endTime", "status"):
+            if result.get(field) in (None, ""):
+                result[field] = other.get(field)
+        result["tags"] = list(dict.fromkeys((old.get("tags") or []) + (item.get("tags") or [])))
+        result["alternate_hrefs"] = list(dict.fromkeys(
+            (old.get("alternate_hrefs") or []) + (item.get("alternate_hrefs") or []) +
+            [url for url in (old.get("href"), item.get("href")) if url]))
+        merged[key] = result
+    return sorted(merged.values(), key=lambda item: str(item.get("startTime") or ""))
+
+
 def fetch_lives(size=DEFAULT_SIZE, keyword=""):
     """拉取直播回看列表，映射为工作台 qlearning_lives 的 item 结构。"""
     if not get_token():
@@ -192,7 +259,7 @@ def fetch_recent_lives(days=14, keywords=None):
                 merged[item["id"]] = item
         except Exception as exc:
             print(f"[qlearning] 课程搜索 {kw or '全量'} 失败: {exc}", flush=True)
-    return list(merged.values())
+    return dedupe_lives(merged.values())
 
 
 if __name__ == "__main__":
