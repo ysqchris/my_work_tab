@@ -1145,13 +1145,12 @@ def get_creator_videos():
     """
     if cloud_proxy.enabled():
         path = "/api/creators/videos" + ("?refresh=1" if request.args.get("refresh") == "1" else "")
-        for attempt in range(2):
-            try:
-                cloud = cloud_proxy._request(path, timeout=45)
-                if isinstance(cloud, dict) and isinstance(cloud.get("items"), list):
-                    return jsonify(cloud)
-            except Exception as exc:
-                app.logger.warning("[videos] 云端读取失败(第%d次): %s", attempt + 1, exc)
+        try:
+            cloud = cloud_proxy._request(path, timeout=10)
+            if isinstance(cloud, dict) and isinstance(cloud.get("items"), list):
+                return jsonify(cloud)
+        except Exception as exc:
+            app.logger.warning("[videos] 云端读取失败: %s", exc)
         # 云端不可用时不回退本地抓取：按架构 With 侧不抓外网数据。
         return jsonify({"items": [], "bilibili_error": "云端视频数据暂时不可用，请稍后再试。", "errors": {}})
     """聚合所有关注博主的最新投稿（本地回退逻辑）。

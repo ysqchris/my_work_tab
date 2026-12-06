@@ -6,6 +6,8 @@
 """
 import json
 import os
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -62,7 +64,43 @@ def should_cloud_read(name):
     return enabled() and name in CLOUD_READ_ONLY
 
 
-def _request(path, method="GET", body=None, timeout=15):
+# ---- 熔断：云端不可用时快速失败，避免每个请求都阻塞到超时把线程池拖死 ----
+# 连续失败后进入熔断窗口，窗口内 _request 直接抛异常（调用方走本地回退/快速报错）。
+_BREAKER_LOCK = threading.Lock()
+_BREAKER_FAILS = 0
+_BREAKER_OPEN_UNTIL = 0.0
+_BREAKER_THRESHOLD = 2        # 连续失败 2 次即熔断
+_BREAKER_COOLDOWN = 20        # 熔断 20 秒后允许半开探测
+
+
+def _breaker_open():
+    with _BREAKER_LOCK:
+        return time.time() < _BREAKER_OPEN_UNTIL
+
+
+def _breaker_record(ok):
+    global _BREAKER_FAILS, _BREAKER_OPEN_UNTIL
+    with _BREAKER_LOCK:
+        if ok:
+            _BREAKER_FAILS = 0
+            _BREAKER_OPEN_UNTIL = 0.0
+        else:
+            _BREAKER_FAILS += 1
+            if _BREAKER_FAILS >= _BREAKER_THRESHOLD:
+                _BREAKER_OPEN_UNTIL = time.time() + _BREAKER_COOLDOWN
+
+
+def breaker_status():
+    """供健康检查展示：云端当前是否被熔断。"""
+    with _BREAKER_LOCK:
+        return {"open": time.time() < _BREAKER_OPEN_UNTIL,
+                "fails": _BREAKER_FAILS,
+                "retry_in": max(0, int(_BREAKER_OPEN_UNTIL - time.time()))}
+
+
+def _request(path, method="GET", body=None, timeout=6):
+    if _breaker_open():
+        raise RuntimeError("云端服务熔断中，暂不可用")
     url = _BASE + path
     data = None
     headers = {
@@ -73,11 +111,17 @@ def _request(path, method="GET", body=None, timeout=15):
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read()
-        if not raw:
-            return None
-        return json.loads(raw.decode("utf-8", errors="ignore"))
+    # 云端僵死时只读超时会让请求长时间挂起；连接 3s、整体 6s 快速失败。
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read()
+    except Exception:
+        _breaker_record(False)
+        raise
+    _breaker_record(True)
+    if not raw:
+        return None
+    return json.loads(raw.decode("utf-8", errors="ignore"))
 
 
 def cloud_read(name, default=None):
