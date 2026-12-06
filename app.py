@@ -4683,7 +4683,7 @@ _start_insight_scheduler()
 
 # ===================== AI 对话助手（函数调用查工作台数据） =====================
 
-def _call_hunyuan_raw(messages, tools=None, max_tokens=1200, temperature=0.4, timeout=70):
+def _call_hunyuan_raw(messages, tools=None, max_tokens=1200, temperature=0.4, timeout=40):
     """通用 DeepSeek 调用：支持 tools；返回完整 message dict（chat.completion 的 message）。"""
     if not AI_API_KEY:
         raise RuntimeError("AI_API_KEY 未配置")
@@ -4986,10 +4986,16 @@ def ai_chat():
     ]
     prompt = [{"role": "system", "content": _SYSTEM_PROMPT}] + history
 
+    # 整体时间预算：网关通常 60s 返回 502，这里控制在 45s 内收尾，
+    # 避免请求超时被网关截断成 HTML 错误页。
+    deadline = time.time() + 45
     try:
         # 函数调用循环（最多 5 轮，避免死循环）
         for _ in range(5):
-            msg = _call_hunyuan_raw(prompt, tools=_TOOLS)
+            remain = deadline - time.time()
+            if remain <= 3:
+                break
+            msg = _call_hunyuan_raw(prompt, tools=_TOOLS, timeout=min(40, remain))
             tc = msg.get("tool_calls")
             if not tc:
                 return jsonify({"ok": True, "reply": msg.get("content", "")})

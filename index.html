@@ -903,7 +903,7 @@ const mediaHotResults=new Map();
 const mediaHotPending=new Set();
 let mediaHotItems=[];
 const $=id=>document.getElementById(id);let data={tasks:[],notes:[],knowledge:[],updates:[],products:[],bookmarks:[],media:[],news:[],creators:[]},radarProductId='all',radarScope='all',knowledgeKind='all',bmAddKind='memo',wereadData=null,wrShelfShown=10,wrShelfStep=30,wrNotesData=null,wrOpenNoteId=null,creatorFilterId=null,platformFilter='',creatorSearch='',creatorVideos=[],creatorVideosUpdatedAt='',creatorVideosLoaded=false;
-const api=async(url,method='GET',body)=>{let r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error(await r.text());return r.json()};const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=async(url,method='GET',body)=>{let r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok){let t=await r.text();let msg=t;try{const j=JSON.parse(t);msg=j.error||j.message||t}catch(e){msg=/^\s*</.test(t)?(r.status===502?'服务暂时不可用（网关超时或后端未就绪），请稍后重试':('请求失败（HTTP '+r.status+'）')):t}throw Error(msg)}return r.json()};const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function formatSize(n){if(n==null)return '';if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(1)+' MB'}
 async function loadViewResource(resource,apply){
   const result=await api('/api/'+resource);
