@@ -20,17 +20,33 @@ _TOKEN = (os.environ.get("CLOUD_API_TOKEN", "") or "").strip()
 # 注意：products（鹰眼竞品配置）和 products_updates 是内网数据，留在 With 本地，不在此名单。
 PROXY_NAMES = {
     "tasks", "notes", "bookmarks", "bookmark_groups", "knowledge",
-    "inbox", "media", "creators",
+    "inbox", "media", "creators", "news",
     }
 
 # 云端抓取的数据：本服务不抓取，读取时转发云端接口。
 # 值是与 HTTP 接口名不同的资源名映射；None 表示接口名与资源名相同。
 CLOUD_READ_ONLY = {
-    "news": None,
     "ai_pulse": None,
     "aihot_weekly": "ai_pulse/weekly",
     "product_insights": None,  # 已下線，云端如无数据会返回空
 }
+
+# 资源名 -> 云端真实路径段。云端有部分资源用连字符命名（历史原因），
+# 与本地下划线资源名不一致，必须在此显式映射，否则会 404 退回本地旧数据。
+CLOUD_PATH_ALIAS = {
+    "bookmark_groups": "bookmark-groups",
+}
+
+# 整批覆盖式写入的资源：云端提供了专用覆盖接口，比逐条差异同步更快也更稳。
+# 值是该资源在云端的整批写入路径。
+CLOUD_BULK_WRITE = {
+    "news": "/api/news/sync",
+}
+
+
+def _path_seg(name):
+    """把本地资源名转成云端路径段。"""
+    return CLOUD_PATH_ALIAS.get(name, name)
 
 # 豆瓣热榜：云端按分类提供 /api/media/douban-hot?type=xxx，需逐类拉取后拼成整份。
 DOUBAN_TYPES = ("movie", "tv", "show", "music", "book")
@@ -98,7 +114,13 @@ def breaker_status():
                 "retry_in": max(0, int(_BREAKER_OPEN_UNTIL - time.time()))}
 
 
-def _request(path, method="GET", body=None, timeout=6):
+def _request(path, method="GET", body=None, timeout=6, breaker=True):
+    """调用云端接口。
+
+    breaker=False 用于"云端自身要跑很久"的请求（如强制刷新抓取）：
+    这类请求超时不代表云端挂了，不能计入熔断，否则一次正常的长任务
+    就会把后续所有快速请求一起熔断掉。
+    """
     if _breaker_open():
         raise RuntimeError("云端服务熔断中，暂不可用")
     url = _BASE + path
@@ -116,19 +138,33 @@ def _request(path, method="GET", body=None, timeout=6):
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             raw = resp.read()
     except Exception:
-        _breaker_record(False)
+        if breaker:
+            _breaker_record(False)
         raise
-    _breaker_record(True)
+    if breaker:
+        _breaker_record(True)
     if not raw:
         return None
     return json.loads(raw.decode("utf-8", errors="ignore"))
+
+
+def cloud_call(path, method="GET", body=None, timeout=30, default=None):
+    """直接调用云端任意接口，返回 (ok, data)。用于 With 侧只做转发、不本地抓取的场景。"""
+    if not enabled():
+        return False, default
+    try:
+        data = _request(path, method=method, body=body, timeout=timeout)
+        return True, data if data is not None else default
+    except Exception as exc:
+        print(f"[cloud_proxy] 调用 {path} 失败: {exc}", flush=True)
+        return False, default
 
 
 def cloud_read(name, default=None):
     """从云端读取资源；返回 (ok, data)。失败时返回 (False, default)。"""
     path_name = CLOUD_READ_ONLY.get(name)
     if path_name is None:
-        path_name = name
+        path_name = _path_seg(name)
     try:
         data = _request("/api/" + path_name)
         return True, data if data is not None else default
@@ -139,7 +175,7 @@ def cloud_read(name, default=None):
 
 def cloud_list(name, default=None):
     try:
-        data = _request("/api/" + name)
+        data = _request("/api/" + _path_seg(name))
         return True, data if data is not None else default
     except Exception as exc:
         print(f"[cloud_proxy] 读取 {name} 失败: {exc}", flush=True)
@@ -147,12 +183,21 @@ def cloud_list(name, default=None):
 
 
 def cloud_write(name, data, method="POST", path=None):
-    """把整份资源写回云端：按 id 做差异同步（新增 POST / 更新 PATCH / 删除 DELETE）。
+    """把整份资源写回云端：按 id 做差异同步（新增 POST / 更新 PATCH / 删除 DELETE），
+    有专用覆盖接口的资源（如 news）直接整批覆盖。
 
     云端只提供单条 CRUD，没有整份覆盖接口，所以这里不直接 POST 整份文档，
     否则会把整个文档当成一条 item 塞进 items 数组。
     """
-    target = path or ("/api/" + name)
+    bulk_path = CLOUD_BULK_WRITE.get(name)
+    if bulk_path:
+        try:
+            _request(bulk_path, method="POST", body=data, timeout=20)
+            return True
+        except Exception as exc:
+            print(f"[cloud_proxy] 写入 {name} 失败: {exc}", flush=True)
+            return False
+    target = path or ("/api/" + _path_seg(name))
     items = (data or {}).get("items")
     if not isinstance(items, list):
         try:
@@ -172,7 +217,13 @@ def cloud_write(name, data, method="POST", path=None):
                 if item != remote_by_id[iid]:
                     _request(f"{target}/{iid}", method="PATCH", body=item)
             else:
-                _request(target, method="POST", body=item)
+                created = _request(target, method="POST", body=item)
+                # 云端创建时会自行分配 id（忽略请求体的 id）。必须回填到本地条目，
+                # 否则下次同步认不出来，会不断重复 POST 出重复记录。
+                if isinstance(created, dict) and created.get("id"):
+                    new_id = str(created["id"])
+                    item["id"] = new_id
+                    local_ids.add(new_id)
         for iid in remote_by_id:
             if iid not in local_ids:
                 _request(f"{target}/{iid}", method="DELETE")

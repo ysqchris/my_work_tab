@@ -218,7 +218,7 @@ def make_crud(resource):
             with _lock_for(R):
                 if R == "creators":
                     # 同步可能已更新关注快照，只补全当前记录的缺失 ID。
-                    data = db.db_read_json(R, {"items": []})
+                    data = read_json(R, {"items": []})
                     for it in data["items"]:
                         if not it.get("id"):
                             it["id"] = uuid.uuid5(uuid.NAMESPACE_URL, str(it.get("url") or it.get("title") or uuid.uuid4().hex)).hex[:12]
@@ -248,7 +248,7 @@ def make_crud(resource):
                 "link"
             )
         with _lock_for(R):
-            data = (db.db_read_json if R == "creators" else read_json)(R, {"items": []})
+            data = read_json(R, {"items": []})
             if R == "creators" and item.get("platform") == "bilibili":
                 mid = _bili_creator_mid(item)
                 if mid not in _bili_follow_ids(data):
@@ -277,7 +277,7 @@ def make_crud(resource):
     def update_item(item_id):
         body = request.get_json(force=True, silent=True) or {}
         with _lock_for(R):
-            data = (db.db_read_json if R == "creators" else read_json)(R, {"items": []})
+            data = read_json(R, {"items": []})
             for i, it in enumerate(data["items"]):
                 if str(it.get("id")) == str(item_id):
                     it = {**it, **body}
@@ -294,7 +294,7 @@ def make_crud(resource):
     @app.route(f"/api/{R}/<item_id>", endpoint=f"delete_{R}", methods=["DELETE"])
     def delete_item(item_id):
         with _lock_for(R):
-            data = (db.db_read_json if R == "creators" else read_json)(R, {"items": []})
+            data = read_json(R, {"items": []})
             removed = [it for it in data["items"] if str(it.get("id")) == str(item_id)]
             if not removed:
                 return jsonify({"error": "not found"}), 404
@@ -709,6 +709,13 @@ def _active_creators(doc):
 
 @app.route("/api/creators/sync-bilibili", methods=["POST"])
 def sync_bilibili_creators():
+    # 云端模式下由云端抓取 B 站关注并落库，With 侧不做任何外网抓取。
+    if cloud_proxy.enabled():
+        ok, data = cloud_proxy.cloud_call("/api/creators/sync-bilibili", method="POST", body={})
+        if not ok:
+            return jsonify({"error": "云端同步 B 站关注失败，请稍后重试。"}), 502
+        _invalidate_json_cache("creators")
+        return jsonify(data or {}), 200
     if not _BILI_COOKIE:
         return jsonify({"error": "请先在服务端配置 BILI_COOKIE。"}), 400
     if not _bili_follow_sync_lock.acquire(blocking=False):
@@ -721,7 +728,7 @@ def sync_bilibili_creators():
         except (OSError, TypeError, AttributeError):
             return jsonify({"error": "无法完整读取 B 站关注名单，请稍后重试。"}), 502
         with _lock_for("creators"):
-            doc = db.db_read_json("creators", {"items": []})
+            doc = read_json("creators", {"items": []})
             creators = doc.get("items", [])
             known = {mid for creator in creators if (mid := _bili_creator_mid(creator))}
             previous = known & _bili_follow_ids(doc) if "bili_follow_ids" in doc else known
@@ -764,7 +771,7 @@ def _bili_user_videos(mid, limit=12, max_items=None):
     seen = set()
     while len(out) < target:
         # 后台队列或全量回填可能跨越一次同步，每次发请求前检查最新名单。
-        if str(mid) not in _bili_follow_ids(db.db_read_json("creators", {})):
+        if str(mid) not in _bili_follow_ids(read_json("creators", {})):
             break
         params = _bili_wbi_sign({"mid": mid, "pn": pn, "ps": per_page, "order": "pubdate"})
         url = "https://api.bilibili.com/x/space/wbi/arc/search?" + urllib.parse.urlencode(params)
@@ -1001,7 +1008,7 @@ def _refresh_bili_video_feed(following, force):
         try:
             videos = _read_bili_video_feed(following)
             with _lock_for("creators"):
-                doc = db.db_read_json("creators", {"items": []})
+                doc = read_json("creators", {"items": []})
                 creators = {}
                 for creator in _active_creators(doc):
                     mid = _bili_creator_mid(creator)
@@ -1136,21 +1143,72 @@ def _refresh_creator_video_sources(creators, force=False):
     return errors
 
 
+_cloud_video_refresh_lock = threading.Lock()
+_cloud_video_refresh_flag = False
+
+
+def _cloud_video_refresh_running():
+    with _cloud_video_refresh_lock:
+        return _cloud_video_refresh_flag
+
+
+def _trigger_cloud_video_refresh():
+    """后台触发云端强制刷新；同一时刻只允许一个在跑，重复点击直接复用。
+
+    云端刷新要跑十几秒，绝不能放在请求线程里同步等：
+    既会把页面卡住，也会让"正常的长任务"被误判成云端故障。
+    """
+    global _cloud_video_refresh_flag
+    with _cloud_video_refresh_lock:
+        if _cloud_video_refresh_flag:
+            return False
+        _cloud_video_refresh_flag = True
+
+    def _worker():
+        global _cloud_video_refresh_flag
+        try:
+            cloud_proxy._request("/api/creators/videos?refresh=1", timeout=120, breaker=False)
+        except Exception as exc:
+            app.logger.warning("[videos] 云端后台刷新失败: %s", exc)
+        finally:
+            with _cloud_video_refresh_lock:
+                _cloud_video_refresh_flag = False
+
+    threading.Thread(target=_worker, daemon=True, name="cloud-video-refresh").start()
+    return True
+
+
 @app.route("/api/creators/videos", methods=["GET"])
 def get_creator_videos():
     """聚合所有关注博主的最新投稿。
 
     架构（2026-12-03 按用户确认修正）：B 站等外网视频由轻量云唯一抓取并存储，
     With 侧只从云端 /api/creators/videos 读取并透传，不再本地抓取或落库。
+
+    刷新策略（2026-12-07 修正）：云端强制刷新要真的去外网抓一轮，实测 10s 以上，
+    以前 With 侧用 10s 超时同步等它，结果云端明明成功、With 却先超时并返回
+    "云端视频数据暂时不可用"，还把熔断打开连累后续正常读取。改为：
+    refresh=1 时在后台线程触发云端刷新，本次请求立即返回云端已有数据并置
+    refreshing=true，前端沿用既有轮询机制（每 2.5s）在刷新完成后自动取到新数据。
     """
     if cloud_proxy.enabled():
-        path = "/api/creators/videos" + ("?refresh=1" if request.args.get("refresh") == "1" else "")
+        force = request.args.get("refresh") == "1"
+        if force:
+            _trigger_cloud_video_refresh()
         try:
-            cloud = cloud_proxy._request(path, timeout=10)
+            # 常规读取只取云端已落库的数据，秒级返回；不计入熔断以兼容云端偶发慢查询。
+            cloud = cloud_proxy._request("/api/creators/videos", timeout=15, breaker=not force)
             if isinstance(cloud, dict) and isinstance(cloud.get("items"), list):
+                if force:
+                    cloud["refreshing"] = True if _cloud_video_refresh_running() else bool(cloud.get("refreshing"))
                 return jsonify(cloud)
         except Exception as exc:
             app.logger.warning("[videos] 云端读取失败: %s", exc)
+            return jsonify({
+                "items": [],
+                "bilibili_error": "云端视频数据暂时不可用（" + str(exc) + "），请稍后点刷新重试。",
+                "errors": {},
+            })
         # 云端不可用时不回退本地抓取：按架构 With 侧不抓外网数据。
         return jsonify({"items": [], "bilibili_error": "云端视频数据暂时不可用，请稍后再试。", "errors": {}})
     """聚合所有关注博主的最新投稿（本地回退逻辑）。
@@ -3906,6 +3964,157 @@ def refresh_ai_pulse():
     payload = {"groups": groups, "updated_at": _now()[:16]}
     write_json("ai_pulse", payload)
     return jsonify({"ok": True, "groups": groups, "updated_at": payload["updated_at"]})
+
+
+# ===================== 数据来源目录（页面"来源标记"的唯一可信定义） =====================
+# 页面每个模块顶部的"云端 / 本地"标记都从这里渲染，不在前端硬编码，
+# 避免代码里的存储路由改了、页面标记却停在旧说法的漂移问题。
+# 每个 part 的 origin 若显式给出则以此为准，否则按 cloud_proxy 的实际路由推导。
+DATA_SOURCE_MODULES = [
+    {
+        "key": "home", "label": "工作台",
+        "parts": [
+            {"key": "km_hot", "label": "KM 好文", "origin": "local", "owner": "With 本地 MySQL",
+             "desc": "内网 KM 抓取，只写本地 MySQL",
+             "hint": "没更新先查 With 侧 km_fetcher 三个定时窗口（9:00 / 14:00 / 17:00）"},
+            {"key": "qlearning_lives", "label": "学堂直播", "origin": "local", "owner": "With 本地 MySQL",
+             "desc": "腾讯学堂内网抓取，只写本地 MySQL",
+             "hint": "没更新查 With 侧学堂直播同步任务"},
+            {"key": "imate_ops", "label": "运营数据", "origin": "local", "owner": "With 本地 MySQL",
+             "desc": "灯塔 DataTalk 看板快照，由 With 侧抓取并落本地",
+             "hint": "看板数字不动，找 With 侧灯塔同步（beacon_fetcher）"},
+            {"key": "daily_brief", "label": "工作总结", "origin": "local", "owner": "With 本地 MySQL",
+             "desc": "内网工作总结，只在 With 侧生成与保存",
+             "hint": "工作总结属内网数据，永远不在云端排查"},
+            {"key": "tasks", "label": "待办", "resources": ["tasks"], "owner": "轻量云 MySQL",
+             "desc": "待办数据统一写云端主库，With 只做转发",
+             "hint": "待办异常找云端服务与云端 MySQL"},
+        ],
+    },
+    {
+        "key": "news", "label": "资讯",
+        "parts": [
+            {"key": "news", "label": "资讯", "resources": ["news", "ai_pulse"], "owner": "轻量云 MySQL",
+             "desc": "AI HOT 资讯由云端唯一抓取并存云端主库",
+             "hint": "资讯不动，找云端抓取任务；With 侧不抓外网资讯"},
+        ],
+    },
+    {
+        "key": "bookmarks", "label": "书签导航",
+        "parts": [
+            {"key": "bookmarks", "label": "书签与分组", "resources": ["bookmarks", "bookmark_groups"], "owner": "轻量云 MySQL",
+             "desc": "书签、分组、图标均以云端为主库，With 只转发读写",
+             "hint": "书签丢失或重复，找云端书签接口与云端主库"},
+            {"key": "remind", "label": "顶部提醒条", "resources": ["km_hot", "qlearning_lives"], "owner": "With 本地 MySQL",
+             "desc": "KM 好文 / 学堂提醒条读本地内网抓取结果",
+             "hint": "提醒条空白，找 With 侧 KM 与学堂抓取"},
+        ],
+    },
+    {
+        "key": "radar", "label": "鹰眼",
+        "parts": [
+            {"key": "radar", "label": "竞品动态", "resources": ["products", "products_updates", "radar_ignored"], "owner": "With 本地 MySQL",
+             "desc": "竞品配置、竞品动态、忽略名单都在内网抓取，只存本地",
+             "hint": "竞品动态不更新，找 With 侧 radar_fetcher，不要在云端找"},
+        ],
+    },
+    {
+        "key": "media", "label": "书影音",
+        "parts": [
+            {"key": "media", "label": "我的库", "resources": ["media"], "owner": "轻量云 MySQL",
+             "desc": "观影 / 读书记录统一写云端主库",
+             "hint": "记录异常找云端 media 接口与云端主库"},
+            {"key": "douban", "label": "豆瓣热榜", "origin": "cloud", "owner": "轻量云 MySQL",
+             "desc": "豆瓣热榜由云端抓取，With 按分类从云端拉取",
+             "hint": "热榜为空，找云端豆瓣抓取"},
+        ],
+    },
+    {
+        "key": "creators", "label": "视频订阅",
+        "parts": [
+            {"key": "creators", "label": "博主与投稿", "origin": "cloud", "owner": "轻量云 MySQL",
+             "desc": "B 站 / YouTube 由云端唯一抓取，With 只读不抓",
+             "hint": "新视频不更新且提示拉取失败，是云端 BILI_COOKIE 失效，需到云端处理"},
+        ],
+    },
+    {
+        "key": "notes", "label": "笔记",
+        "parts": [
+            {"key": "notes", "label": "笔记", "resources": ["notes"], "owner": "轻量云 MySQL",
+             "desc": "笔记统一写云端主库，含图片附件元数据",
+             "hint": "笔记异常找云端 notes 接口与云端主库"},
+        ],
+    },
+    {
+        "key": "knowledge", "label": "知识库",
+        "parts": [
+            {"key": "knowledge", "label": "知识库", "resources": ["knowledge"], "owner": "轻量云 MySQL",
+             "desc": "文档、链接、上传文件记录统一写云端主库",
+             "hint": "文档异常找云端 knowledge 接口与云端主库"},
+        ],
+    },
+]
+
+_ORIGIN_META = {
+    "cloud": {"label": "云端", "owner_default": "轻量云"},
+    "local": {"label": "本地", "owner_default": "With 本地"},
+}
+
+
+def _part_origin(part):
+    """零件来源：显式 origin 优先，否则按资源实际路由推导，最后默认 local。"""
+    explicit = part.get("origin")
+    if explicit in _ORIGIN_META:
+        return explicit
+    resources = part.get("resources") or []
+    if not resources:
+        return "local"
+    origins = set()
+    for name in resources:
+        if cloud_proxy.should_proxy(name) or cloud_proxy.should_cloud_read(name):
+            origins.add("cloud")
+        else:
+            origins.add("local")
+    return origins.pop() if len(origins) == 1 else "mixed"
+
+
+def _origin_summary(origins):
+    uniq = set(origins)
+    if not uniq:
+        return "local"
+    if len(uniq) == 1:
+        return uniq.pop()
+    return "mixed"
+
+
+@app.route("/api/data_sources", methods=["GET"])
+def get_data_sources():
+    """返回各数据模块的来源归属，供页面渲染"云端 / 本地"标记。"""
+    modules = []
+    for module in DATA_SOURCE_MODULES:
+        parts = []
+        for part in module.get("parts") or []:
+            origin = _part_origin(part)
+            parts.append({
+                "key": part.get("key"),
+                "label": part.get("label"),
+                "origin": origin,
+                "owner": part.get("owner") or _ORIGIN_META.get(origin, {}).get("owner_default", ""),
+                "desc": part.get("desc") or "",
+                "hint": part.get("hint") or "",
+            })
+        modules.append({
+            "key": module.get("key"),
+            "label": module.get("label"),
+            "origin": _origin_summary([p["origin"] for p in parts]),
+            "parts": parts,
+        })
+    return jsonify({
+        "cloud_enabled": cloud_proxy.enabled(),
+        "cloud_breaker": cloud_proxy.breaker_status(),
+        "modules": modules,
+        "updated_at": _now(),
+    })
 
 
 @app.route("/api/meta", methods=["GET"])

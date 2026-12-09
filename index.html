@@ -709,11 +709,11 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 @keyframes bm-remind-enter{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.bm-remind{flex-direction:column;align-items:stretch;gap:10px}.bm-remind-channel+.bm-remind-channel{border:0;padding-left:0}}
 @media(prefers-reduced-motion:reduce){.bm-remind-track,.bm-remind-popover:popover-open{transition:none;animation:none}}
-</style><link rel="stylesheet" href="/static/bookmarks.css?v=7"><link rel="stylesheet" href="/static/work-followup.css?v=30"><link rel="stylesheet" href="/static/workbench-views.css?v=21"><link rel="stylesheet" href="/static/ai-news.css?v=22"></head><body><div class="app"><header class="top"><div class="brand-mini" title="工作台"><div class="mark"><img src="/static/apple-touch-icon.png?v=2" alt=""></div></div><nav class="pillnav" aria-label="主导航"><button type="button" class="pill" data-view="bookmarks" onclick="showView('bookmarks',this)">书签导航</button><button type="button" class="pill" data-view="home" onclick="showView('home',this)">工作台</button><button type="button" class="pill" data-view="news" onclick="showView('news',this)">资讯</button><button type="button" class="pill" data-view="radar" onclick="showView('radar',this)">鹰眼</button><button type="button" class="pill" data-view="media" onclick="showView('media',this)">书影音</button><button type="button" class="pill" data-view="creators" onclick="showView('creators',this)">视频</button><button type="button" class="pill" data-view="notes" onclick="showView('notes',this)">笔记</button><button type="button" class="pill" data-view="knowledge" onclick="showView('knowledge',this)">知识库</button></nav><div class="top-right"><span id="topDate">周三，8 月 5 日</span> <span class="avatar">C</span></div></header><main><div class="page">
+</style><link rel="stylesheet" href="/static/data-source.css?v=1"><link rel="stylesheet" href="/static/bookmarks.css?v=7"><link rel="stylesheet" href="/static/work-followup.css?v=30"><link rel="stylesheet" href="/static/workbench-views.css?v=21"><link rel="stylesheet" href="/static/ai-news.css?v=22"></head><body><div class="app"><header class="top"><div class="brand-mini" title="工作台"><div class="mark"><img src="/static/apple-touch-icon.png?v=2" alt=""></div></div><nav class="pillnav" aria-label="主导航"><button type="button" class="pill" data-view="bookmarks" onclick="showView('bookmarks',this)">书签导航</button><button type="button" class="pill" data-view="home" onclick="showView('home',this)">工作台</button><button type="button" class="pill" data-view="news" onclick="showView('news',this)">资讯</button><button type="button" class="pill" data-view="radar" onclick="showView('radar',this)">鹰眼</button><button type="button" class="pill" data-view="media" onclick="showView('media',this)">书影音</button><button type="button" class="pill" data-view="creators" onclick="showView('creators',this)">视频</button><button type="button" class="pill" data-view="notes" onclick="showView('notes',this)">笔记</button><button type="button" class="pill" data-view="knowledge" onclick="showView('knowledge',this)">知识库</button></nav><div class="top-right"><span id="topDate">周三，8 月 5 日</span> <span class="avatar">C</span></div></header><main><div class="page">
 <section id="home" class="view">
 <section class="followup" aria-labelledby="followupTitle">
 <div class="workspace-pinned">
-<header class="followup-heading"><h2 id="followupTitle">工作跟进</h2></header>
+<header class="followup-heading"><h2 id="followupTitle">工作跟进</h2><span class="ds-badge ds-loading" data-source-module="home"></span></header>
 <div class="followup-tabs" role="tablist" aria-label="工作跟进栏目" onkeydown="handleFollowupTabKey(event)">
 <button type="button" role="tab" id="followupKmTab" aria-selected="true" aria-controls="miniKmPanel" onclick="selectFollowupTab(this)">KM 好文</button>
 <button type="button" role="tab" id="followupLivesTab" aria-selected="false" aria-controls="miniLivesPanel" tabindex="-1" onclick="selectFollowupTab(this)">学堂直播</button>
@@ -724,7 +724,7 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 </div>
 <div class="mini-panel" id="miniTodoPanel" role="tabpanel" aria-labelledby="followupTodoTab" hidden>
 <div class="followup-section-head">
-<div class="followup-title"><h3>待推进</h3><span class="followup-meta" id="miniTodoCount"></span></div>
+<div class="followup-title"><h3>待推进</h3><span class="ds-badge ds-loading" data-source-module="home" data-source-part="tasks"></span><span class="followup-meta" id="miniTodoCount"></span></div>
 <button type="button" class="btn primary followup-add" onclick="expandTodoCompose()">＋ 添加待办</button>
 </div>
 <div class="todo-compose" id="todoCompose"><input id="todoQuick" placeholder="写下一条待办，按 Enter 添加…" autocomplete="off" onfocus="expandTodoCompose()" onkeydown="todoQuickKey(event)"><div class="todo-compose-extra"><div class="field"><label>补充说明（可选，可粘贴图片）</label><div id="todoContent" class="richbox" contenteditable="true" data-placeholder="补充细节，或直接粘贴图片…" onpaste="handleTodoPaste(event)"></div></div><div class="field-row"><div class="field"><label>优先级</label><select id="todoPriority"><option>高</option><option selected>中</option><option>低</option></select></div><div class="field"><label>日期</label><input type="date" id="todoDate"></div></div><div class="todo-compose-actions"><button type="button" class="btn" onclick="collapseTodoCompose(true)">取消</button><button type="button" class="btn primary" onclick="submitTodoCompose()">添加</button></div></div></div>
@@ -734,7 +734,7 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 <div class="followup-side" id="followupBrief" role="tabpanel" aria-labelledby="followupBriefTab" hidden>
 <div class="mini-panel" id="miniBriefPanel">
 <div class="followup-section-head">
-<h3>最新工作总结</h3>
+<h3>最新工作总结</h3><span class="ds-badge ds-loading" data-source-module="home" data-source-part="daily_brief"></span>
 <p class="followup-meta" id="briefUpdated"></p>
 </div>
 <div id="briefBody"></div>
@@ -742,18 +742,18 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 </div>
 <div class="followup-resources">
 <div class="mini-panel" id="miniKmPanel" role="tabpanel" aria-labelledby="followupKmTab">
-<div class="mini-panel-head"><div class="mp-titles"><h3>KM 好文</h3><span class="sub" id="kmHotUpdated"></span></div><div class="followup-resource-actions"><a class="mp-go" href="https://km.woa.com/" target="_blank" rel="noopener" title="前往 KM 官网">官网<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div></div>
+<div class="mini-panel-head"><div class="mp-titles"><h3>KM 好文</h3><span class="sub" id="kmHotUpdated"></span></div><span class="ds-badge ds-loading" data-source-module="home" data-source-part="km_hot"></span><div class="followup-resource-actions"><a class="mp-go" href="https://km.woa.com/" target="_blank" rel="noopener" title="前往 KM 官网">官网<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div></div>
 <p class="followup-meta followup-feedback" id="kmHotFeedback" role="status"></p>
 <div class="mini-panel-body" id="kmHotList"></div>
 </div>
 <div class="mini-panel" id="miniLivesPanel" role="tabpanel" aria-labelledby="followupLivesTab" hidden>
-<div class="mini-panel-head"><div class="mp-titles"><h3>学堂直播</h3><span class="sub" id="homeLivesUpdated"></span></div><div class="followup-resource-actions"><a class="mp-go" href="https://learn.woa.com/" target="_blank" rel="noopener" title="前往腾讯学堂官网">官网<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div></div>
+<div class="mini-panel-head"><div class="mp-titles"><h3>学堂直播</h3><span class="sub" id="homeLivesUpdated"></span></div><span class="ds-badge ds-loading" data-source-module="home" data-source-part="qlearning_lives"></span><div class="followup-resource-actions"><a class="mp-go" href="https://learn.woa.com/" target="_blank" rel="noopener" title="前往腾讯学堂官网">官网<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div></div>
 <div class="mini-panel-body" id="homeLives"></div>
 </div>
 </div>
 <div class="ops-section" id="imateOpsSection" role="tabpanel" aria-labelledby="followupOpsTab" hidden>
 <div class="ops-head">
-<div class="ops-head-title"><span class="ops-brand-dot"></span><div class="ops-brand-txt"><b>IMate 运营数据</b><em>灯塔 DataTalk</em></div></div>
+<div class="ops-head-title"><span class="ops-brand-dot"></span><div class="ops-brand-txt"><b>IMate 运营数据</b><em>灯塔 DataTalk</em></div><span class="ds-badge ds-loading" data-source-module="home" data-source-part="imate_ops"></span></div>
 <div class="ops-head-actions">
 <div class="ops-seg" id="opsRangeSeg" role="group" aria-label="运营数据时间范围"><button type="button" data-range="1d" aria-pressed="false" onclick="setOpsRange('1d')">昨日</button><button type="button" data-range="7d" class="active" aria-pressed="true" onclick="setOpsRange('7d')">近 7 天</button><button type="button" data-range="30d" aria-pressed="false" onclick="setOpsRange('30d')">近 30 天</button></div>
 <button type="button" class="btn ghost ops-refresh" id="opsRefresh" onclick="syncImateOps()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>刷新</button>
@@ -771,7 +771,7 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 <div class="ops-charts" id="opsProjectCharts"></div>
 </div>
 <div class="ops-block weekly-block">
-<div class="ops-block-head"><div class="ops-block-head-left"><h3 class="ops-block-title">协作数据周报</h3><span class="ops-block-sub" id="weeklyPeriod">近一个完整自然周 · 运营库深挖</span></div><div class="weekly-head-actions"><button type="button" class="btn ghost ops-refresh" onclick="syncWeeklyReport()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>生成周报</button></div></div>
+<div class="ops-block-head"><div class="ops-block-head-left"><h3 class="ops-block-title">协作数据周报</h3><span class="ds-badge ds-loading" data-source-module="home" data-source-part="imate_ops"></span><span class="ops-block-sub" id="weeklyPeriod">近一个完整自然周 · 运营库深挖</span></div><div class="weekly-head-actions"><button type="button" class="btn ghost ops-refresh" onclick="syncWeeklyReport()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>生成周报</button></div></div>
 <div id="weeklyReportBody"><div class="ops-empty">周报加载中…</div></div>
 </div>
 </div>
@@ -780,7 +780,7 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 <section id="news" class="view">
 <div class="ai-news" id="pulseSection">
 <header class="ai-news-head workspace-pinned">
-<h1>资讯</h1>
+<h1>资讯</h1><span class="ds-badge ds-loading" data-source-module="news"></span>
 <div class="news-utilities">
 <span id="pulseUpdated" aria-live="polite"></span>
 <div class="ai-news-toolbar-actions" id="aiNewsTools">
@@ -802,9 +802,9 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 </div>
 </div>
 </section>
-<section id="knowledge" class="view"><div class="workspace-pinned"><header class="workspace-view-head"><h1>知识库</h1></header><div class="kb-head"><div class="filters" id="knowledgeFilters"></div><div class="hero-actions"><button class="btn" onclick="openKnowledgeLink()">＋ 添加链接</button><button class="btn" onclick="triggerKnowledgeUpload()">上传文件</button><button class="btn primary" onclick="openKnowledgeDoc()">＋ 写文档</button></div></div><div class="workspace-find"><input type="search" id="knowledgeSearch" aria-label="搜索知识库" placeholder="搜索标题、内容或来源" oninput="renderKnowledgeList()"><span id="knowledgeSearchCount" role="status"></span></div></div><p class="knowledge-upload-status" id="knowledgeUploadStatus" role="status" hidden></p><div class="knowledge-list" id="knowledgeList"></div><input type="file" id="knowledgeFileInput" multiple hidden onchange="uploadKnowledgeFiles(this)"></section>
+<section id="knowledge" class="view"><div class="workspace-pinned"><header class="workspace-view-head"><h1>知识库</h1><span class="ds-badge ds-loading" data-source-module="knowledge"></span></header><div class="kb-head"><div class="filters" id="knowledgeFilters"></div><div class="hero-actions"><button class="btn" onclick="openKnowledgeLink()">＋ 添加链接</button><button class="btn" onclick="triggerKnowledgeUpload()">上传文件</button><button class="btn primary" onclick="openKnowledgeDoc()">＋ 写文档</button></div></div><div class="workspace-find"><input type="search" id="knowledgeSearch" aria-label="搜索知识库" placeholder="搜索标题、内容或来源" oninput="renderKnowledgeList()"><span id="knowledgeSearchCount" role="status"></span></div></div><p class="knowledge-upload-status" id="knowledgeUploadStatus" role="status" hidden></p><div class="knowledge-list" id="knowledgeList"></div><input type="file" id="knowledgeFileInput" multiple hidden onchange="uploadKnowledgeFiles(this)"></section>
 <section id="bookmarks" class="view"><div class="bm-search-block"><div class="bm-topbar" id="bmTopbar">
- <span id="bmClock"></span><span class="bm-topbar-sep">·</span><span id="bmWeather"></span>
+ <span id="bmClock"></span><span class="bm-topbar-sep">·</span><span id="bmWeather"></span><span class="ds-badge ds-loading" data-source-module="bookmarks"></span>
 </div><form id="bmGoogleForm" role="search" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
   <svg class="bm-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
     <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>
@@ -819,7 +819,7 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
   <button type="button" data-action="delete">删除书签</button>
 </div><div class="bm-new-group-row"><button type="button" class="btn ghost bm-new-group-btn" onclick="openNewGroupModal('memo')">＋ 新建分组</button></div></div></div></div></section>
 <section id="media" class="view">
-<header class="workspace-view-head workspace-pinned"><h1>书影音</h1><button type="button" class="btn media-library-entry" aria-haspopup="dialog" aria-controls="media-library" onclick="openMediaLibrary()">我的库</button></header>
+<header class="workspace-view-head workspace-pinned"><h1>书影音</h1><span class="ds-badge ds-loading" data-source-module="media"></span><button type="button" class="btn media-library-entry" aria-haspopup="dialog" aria-controls="media-library" onclick="openMediaLibrary()">我的库</button></header>
 <div class="media-page-layout">
   <nav class="media-section-links" aria-label="书影音区块">
     <a href="#media-discover">豆瓣热门</a>
@@ -841,9 +841,9 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
   </div>
 </dialog>
 </section>
-<section id="creators" class="view"><div class="workspace-pinned"><header class="workspace-view-head"><h1>视频订阅</h1><button type="button" class="btn ghost" id="biliFollowSyncBtn" onclick="syncBiliFollowings()">同步 B 站关注</button></header><div id="biliFollowSyncStatus" class="view-load-status" role="status"></div><form class="vid-add-row workspace-follow-form" onsubmit="event.preventDefault();quickAddCreator()"><input id="creatorQuickUrl" type="url" aria-label="博主主页或频道链接" placeholder="粘贴 B 站博主主页或 YouTube 频道链接" required><button type="submit" class="btn primary">关注</button><div id="creatorQuickStatus" class="vid-add-status" role="status"></div></form></div><div class="vid-layout"><aside class="vid-sidebar" aria-labelledby="creatorSideHead"><div class="vid-sidebar-head" id="creatorSideHead">关注的博主 <span id="creatorSideCount" class="sub"></span><button type="button" class="vid-all-btn active" aria-pressed="true" onclick="setCreatorFilter(null)">全部</button></div><div class="vid-sidebar-filters" id="creatorSideFilters"><button type="button" class="vid-filter-btn active" aria-pressed="true" data-pf="" onclick="setPlatformFilter('')">全部</button><button type="button" class="vid-filter-btn" aria-pressed="false" data-pf="bilibili" onclick="setPlatformFilter('bilibili')">B站</button><button type="button" class="vid-filter-btn" aria-pressed="false" data-pf="youtube" onclick="setPlatformFilter('youtube')">YouTube</button></div><div class="vid-sidebar-search"><input id="creatorSearch" type="search" aria-label="搜索博主" placeholder="搜索博主…" oninput="onCreatorSearch(this.value)"></div><div class="vid-sidebar-list" id="creatorTiles"></div></aside><div class="vid-main"><div class="vid-feed-head"><h2>视频更新</h2><span class="hint" id="creatorFeedUpdated"></span><button type="button" class="btn ghost" onclick="loadCreatorVideos(true)">↻ 刷新</button></div><div class="vid-grid" id="creatorVideoList"></div></div></div></section>
+<section id="creators" class="view"><div class="workspace-pinned"><header class="workspace-view-head"><h1>视频订阅</h1><span class="ds-badge ds-loading" data-source-module="creators"></span><button type="button" class="btn ghost" id="biliFollowSyncBtn" onclick="syncBiliFollowings()">同步 B 站关注</button></header><div id="biliFollowSyncStatus" class="view-load-status" role="status"></div><form class="vid-add-row workspace-follow-form" onsubmit="event.preventDefault();quickAddCreator()"><input id="creatorQuickUrl" type="url" aria-label="博主主页或频道链接" placeholder="粘贴 B 站博主主页或 YouTube 频道链接" required><button type="submit" class="btn primary">关注</button><div id="creatorQuickStatus" class="vid-add-status" role="status"></div></form></div><div class="vid-layout"><aside class="vid-sidebar" aria-labelledby="creatorSideHead"><div class="vid-sidebar-head" id="creatorSideHead">关注的博主 <span id="creatorSideCount" class="sub"></span><button type="button" class="vid-all-btn active" aria-pressed="true" onclick="setCreatorFilter(null)">全部</button></div><div class="vid-sidebar-filters" id="creatorSideFilters"><button type="button" class="vid-filter-btn active" aria-pressed="true" data-pf="" onclick="setPlatformFilter('')">全部</button><button type="button" class="vid-filter-btn" aria-pressed="false" data-pf="bilibili" onclick="setPlatformFilter('bilibili')">B站</button><button type="button" class="vid-filter-btn" aria-pressed="false" data-pf="youtube" onclick="setPlatformFilter('youtube')">YouTube</button></div><div class="vid-sidebar-search"><input id="creatorSearch" type="search" aria-label="搜索博主" placeholder="搜索博主…" oninput="onCreatorSearch(this.value)"></div><div class="vid-sidebar-list" id="creatorTiles"></div></aside><div class="vid-main"><div class="vid-feed-head"><h2>视频更新</h2><span class="hint" id="creatorFeedUpdated"></span><button type="button" class="btn ghost" onclick="loadCreatorVideos(true)">↻ 刷新</button></div><div class="vid-grid" id="creatorVideoList"></div></div></div></section>
 <section id="notes" class="view">
-  <header class="workspace-view-head workspace-pinned"><h1>笔记</h1></header>
+  <header class="workspace-view-head workspace-pinned"><h1>笔记</h1><span class="ds-badge ds-loading" data-source-module="notes"></span></header>
   <form class="note-quick-form" id="noteQuickForm">
     <textarea id="noteQuickText" rows="2" aria-label="随手记" placeholder="随手记点什么…"></textarea>
     <input id="noteQuickImages" type="file" accept="image/*" multiple hidden>
@@ -892,7 +892,7 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
     <img alt="">
   </dialog>
 </section>
-<section id="radar" class="view"><header class="workspace-view-head workspace-pinned"><h1>鹰眼</h1></header><div class="radar-overview" id="radarOverview"><div class="radar-freshness" id="radarFreshness"></div></div><div class="radar-layout"><aside class="radar-nav" id="radarNav"></aside><div class="radar-main"><div class="vid-feed-head"><span class="hint" id="radarUpdated"></span><button type="button" class="btn ghost" id="radarRefreshBtn" onclick="refreshRadar()" title="重新读取本地已抓取的数据，不会触发外部抓取">↻ 重新加载</button></div><div id="productProfile"></div><div class="radar-toolbar"><div class="filters" id="radarFavFilters"></div></div><div class="day-cards" id="radarList"></div></div></div></section>
+<section id="radar" class="view"><header class="workspace-view-head workspace-pinned"><h1>鹰眼</h1><span class="ds-badge ds-loading" data-source-module="radar"></span></header><div class="radar-overview" id="radarOverview"><div class="radar-freshness" id="radarFreshness"></div></div><div class="radar-layout"><aside class="radar-nav" id="radarNav"></aside><div class="radar-main"><div class="vid-feed-head"><span class="hint" id="radarUpdated"></span><button type="button" class="btn ghost" id="radarRefreshBtn" onclick="refreshRadar()" title="重新读取本地已抓取的数据，不会触发外部抓取">↻ 重新加载</button></div><div id="productProfile"></div><div class="radar-toolbar"><div class="filters" id="radarFavFilters"></div></div><div class="day-cards" id="radarList"></div></div></div></section>
 
 </div></main></div>
 <div id="writeStage" class="write-stage" aria-hidden="true"><div class="write-bar"><span class="hint" id="writeStatus">自动保存</span><button class="btn shrink" onclick="collapseWrite()" title="收起">↘ 收起</button></div><div id="writePad" class="write-pad" contenteditable="true" data-placeholder="开始写点什么，也可以直接粘贴图片…" oninput="scheduleWriteSave()" onpaste="handleWritePaste(event)"></div></div>
@@ -2374,9 +2374,26 @@ function selectFollowupTab(selected){
   if(selected.id==='followupOpsTab'&&!data._unread?.updates?.ops?.length)loadImateOps();
   openUnreadView('home',selected);
   if(selected.id==='followupLivesTab'){
+    // 学堂直播要滚到当天，自身会定位，这里先回到栏顶，再由 positionLiveDay 往下定位。
+    scrollFollowupIntoView();
     positionLiveDayOnRender=true;
     renderHomeLives();
+  }else{
+    // 各栏目共用同一个页面滚动容器：从学堂直播（已滚到当天）切回 KM 好文等栏目时，
+    // 页面仍停在原来的滚动位置，看起来就像一进来就滑到了底部。切换时统一回到栏目顶部。
+    scrollFollowupIntoView();
   }
+}
+
+function scrollFollowupIntoView(){
+  const followup=document.querySelector('#home .followup');
+  if(!followup)return;
+  const nav=document.querySelector('header.top');
+  // 顶栏是 sticky 且占据文档流，吸顶后固定遮住视口顶部这一段，目标位置要扣掉它。
+  const offset=nav&&getComputedStyle(nav).position==='sticky'?nav.getBoundingClientRect().height:0;
+  const dest=Math.max(0,followup.getBoundingClientRect().top+window.scrollY-offset);
+  if(Math.abs(window.scrollY-dest)<2)return;
+  window.scrollTo({top:dest,behavior:'auto'});
 }
 
 function handleFollowupTabKey(event){
@@ -3852,6 +3869,96 @@ const pinnedLayout=new ResizeObserver(entries=>{
 pinnedLayout.observe(mainHeader);
 document.querySelectorAll('.workspace-pinned, .media-section-links, .news-directory')
   .forEach(element=>pinnedLayout.observe(element));
+/* ===== 数据来源标记组件（云端 / 本地） =====
+   单一数据源：后端 /api/data_sources 的 DATA_SOURCE_MODULES。
+   页面上任何一个 .ds-badge[data-source-module] 都会被自动渲染，
+   子模块再带 data-source-part，无需在每个 tab 重复写结构或事件。 */
+var dsCatalog=null,dsPopEl=null,dsBackdropEl=null;
+var DS_ICON={
+  cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.4 9.5 3.75 3.75 0 0 0 7 19h10.5z"/></svg>',
+  local:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7.5h.01M7 17h.01"/></svg>',
+  mixed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 13.2a3 3 0 0 0 .3-5.9A4.5 4.5 0 0 0 8.4 6.9 2.9 2.9 0 0 0 9 12.6"/><rect x="3" y="16" width="9" height="5" rx="1.5"/><rect x="14" y="16" width="7" height="5" rx="1.5"/></svg>'
+};
+var DS_LABEL={cloud:'云端',local:'本地',mixed:'混合'};
+function dsModule(key){if(!dsCatalog||!dsCatalog.modules)return null;for(var i=0;i<dsCatalog.modules.length;i++){if(dsCatalog.modules[i].key===key)return dsCatalog.modules[i]}return null}
+function dsFindPart(mod,key){if(!mod||!mod.parts)return null;for(var i=0;i<mod.parts.length;i++){if(mod.parts[i].key===key)return mod.parts[i]}return null}
+function dsCloudAlert(){if(!dsCatalog||!dsCatalog.cloud_enabled)return false;return !!(dsCatalog.cloud_breaker&&dsCatalog.cloud_breaker.open)}
+function dsRenderBadge(el){
+  var mod=dsModule(el.getAttribute('data-source-module'));
+  if(!mod){el.parentNode&&el.parentNode.removeChild(el);return}
+  var partKey=el.getAttribute('data-source-part');
+  var part=partKey?dsFindPart(mod,partKey):null;
+  var origin=(part?part.origin:mod.origin)||'local';
+  var name=part?part.label:mod.label;
+  el.className='ds-badge ds-'+origin;
+  var alert=origin!=='local'&&dsCloudAlert();
+  el.innerHTML=DS_ICON[origin]+'<span>'+DS_LABEL[origin]+'</span><span class="ds-state'+(alert?' alert':'')+'"></span>';
+  el.setAttribute('aria-label',name+' · 数据来源：'+DS_LABEL[origin]+'，点击查看明细');
+  el.setAttribute('role','button');
+  el.setAttribute('tabindex','0');
+  el.onclick=function(ev){ev.stopPropagation();dsOpenPop(el,mod,part)};
+  el.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();dsOpenPop(el,mod,part)}};
+}
+function dsPartHtml(pt){
+  var origin=pt.origin||'local';
+  return '<div class="ds-part"><div class="ds-part-ico '+origin+'">'+DS_ICON[origin]+'</div><div class="ds-part-body"><div class="ds-part-top"><span class="ds-part-name">'+esc(pt.label)+'</span><span class="ds-part-tag '+origin+'">'+DS_LABEL[origin]+'</span><span class="ds-part-owner">'+esc(pt.owner||'')+'</span></div>'+(pt.desc?'<div class="ds-part-desc">'+esc(pt.desc)+'</div>':'')+(pt.hint?'<div class="ds-part-hint"><b>排查</b><span>'+esc(pt.hint)+'</span></div>':'')+'</div></div>';
+}
+function dsClosePop(){
+  if(dsPopEl&&dsPopEl.parentNode)dsPopEl.parentNode.removeChild(dsPopEl);
+  if(dsBackdropEl&&dsBackdropEl.parentNode)dsBackdropEl.parentNode.removeChild(dsBackdropEl);
+  dsPopEl=null;dsBackdropEl=null;
+  document.removeEventListener('keydown',dsOnEsc);
+}
+function dsOnEsc(ev){if(ev.key==='Escape')dsClosePop()}
+function dsOpenPop(anchor,mod,part){
+  dsClosePop();
+  var parts=part?[part]:mod.parts;
+  var alert=dsCloudAlert();
+  var statusText;
+  if(!dsCatalog.cloud_enabled)statusText='当前未接入云端，读写全部走本地';
+  else if(alert)statusText='云端连接异常，可能正在使用本地兜底数据';
+  else statusText='云端服务已连接';
+  var html='<div class="ds-pop-head"><div><div class="ds-pop-title">'+esc(part?part.label:mod.label)+'</div><div class="ds-pop-sub">数据来源明细 · 出问题按此定位</div></div><button type="button" class="ds-pop-close" aria-label="关闭">✕</button></div>';
+  if(parts.length>1){var os={};parts.forEach(function(x){os[x.origin]=1});html+='<p class="ds-pop-note">'+(Object.keys(os).length>1?'该模块的数据由多个服务提供，按子模块区分归属。':'该模块包含多个子模块，来源相同。')+'</p>'}
+  html+=parts.map(dsPartHtml).join('');
+  html+='<div class="ds-pop-foot"><span class="ds-dot'+(alert?' alert':'')+'"></span><span>'+statusText+'</span></div>';
+  var pop=document.createElement('div');
+  pop.className='ds-pop';
+  pop.innerHTML=html;
+  var bd=document.createElement('div');
+  bd.className='ds-backdrop';
+  document.body.appendChild(bd);
+  document.body.appendChild(pop);
+  dsPopEl=pop;dsBackdropEl=bd;
+  var r=anchor.getBoundingClientRect(),pr=pop.getBoundingClientRect();
+  var left=Math.min(Math.max(10,r.left),window.innerWidth-pr.width-10);
+  var spaceBelow=window.innerHeight-r.bottom-9,spaceAbove=r.top-9;
+  var top,limit=0;
+  if(pr.height<=spaceBelow){top=r.bottom+9}
+  else if(pr.height<=spaceAbove){top=r.top-pr.height-9}
+  else if(spaceBelow>=spaceAbove){top=r.bottom+9;limit=spaceBelow}
+  else{top=10;limit=window.innerHeight-20}
+  if(limit>0){pop.classList.add('ds-scroll');pop.style.maxHeight=limit+'px'}
+  pop.style.left=left+'px';
+  pop.style.top=top+'px';
+  pop.style.setProperty('--ds-arrow',Math.max(14,Math.min(pr.width-30,r.left-left+8))+'px');
+  bd.onclick=dsClosePop;
+  pop.querySelector('.ds-pop-close').onclick=dsClosePop;
+  document.addEventListener('keydown',dsOnEsc);
+}
+async function initDataSources(){
+  var targets=document.querySelectorAll('.ds-badge[data-source-module]');
+  try{
+    var res=await fetch('/api/data_sources',{headers:{'Accept':'application/json'}});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    dsCatalog=await res.json();
+  }catch(e){
+    for(var i=0;i<targets.length;i++){targets[i].className='ds-badge ds-loading';targets[i].textContent='来源未知'}
+    return;
+  }
+  for(var j=0;j<targets.length;j++)dsRenderBadge(targets[j]);
+}
+initDataSources();
 restoreView();
 loadUnread().then(()=>{
   const active=document.querySelector('.view.active');
