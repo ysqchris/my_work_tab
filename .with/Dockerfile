@@ -22,7 +22,7 @@ COPY --from=deps /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.
 COPY --from=deps /usr/local/bin /usr/local/bin
 COPY --chown=appuser:appuser . .
 # 启动前校验所有入口模块可编译，避免依赖缺失导致 worker 启动失败
-RUN python -m py_compile app.py db.py auth.py migrate_db.py weekly_report.py && mkdir -p /app/data/files && chown -R appuser:appuser /app/data
+RUN test -s /app/index.html && test -s /app/static/ai-news.css && python -m py_compile app.py db.py auth.py migrate_db.py weekly_report.py radar_fetcher.py km_fetcher.py web_search.py hermes_runtime.py mcp_server.py && mkdir -p /app/data/files && chown -R appuser:appuser /app/data
 
 # 所有凭证（DB_* / PG* / APP_PASSWORD / WEREAD_API_KEY / AI_API_KEY 等）都由运行环境注入，不写进镜像。
 # 缺 WEREAD_API_KEY 时「书影音 → 书籍」会提示未配置，不会白屏。
@@ -31,6 +31,7 @@ ENV PORT=8000 \
     WORKTAB_DATA_DIR=/app/data \
     GUNICORN_WORKERS=1 \
     GUNICORN_THREADS=8 \
+    RADAR_AUTO_FETCH=1 \
     IMA_KNOWLEDGE_BASE_NAME="草稿箱" \
     IMA_KNOWLEDGE_BASE_ID=""
 

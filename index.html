@@ -430,95 +430,57 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 .ops-brand-txt{display:flex;flex-direction:column;gap:2px}
 .ops-brand-txt b{font-size:14px;color:var(--text);letter-spacing:-.02em}
 .ops-brand-txt em{font-size:10.5px;color:var(--worktable-muted);font-style:normal}
-.radar-nav-group{position:relative;padding-left:14px}.radar-nav-group::before{content:'';position:absolute;left:4px;top:15px;bottom:6px;width:3px;border-radius:2px;background:var(--blue)}
-.radar-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
-.ro-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .16s,box-shadow .16s,border-color .16s}
-.ro-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(26,29,33,.06);border-color:#cfd5dc}
-.ro-label{font-size:11px;color:var(--worktable-muted);font-weight:650;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
-.ro-label .ro-dot{width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,#2a2f35,#5b7cd6)}
-.ro-value{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:5px;font-variant-numeric:tabular-nums}
-.ro-foot{font-size:11px;color:var(--worktable-muted);margin-top:2px}
-.ro-card.ro-deep .ro-dot{background:linear-gradient(135deg,#9b7cd6,#5b7cd6)}
-.ro-card.ro-unread .ro-dot{background:#e8825a}
-.ro-card.ro-week .ro-dot{background:#3f9d6e}
-.radar-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.radar-toolbar .filters{margin:0}
-.radar-day-head{display:flex;align-items:center;gap:10px}
-.radar-day-badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 7px;border-radius:9px;background:linear-gradient(135deg,#2a2f35,#5b7cd6);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em}
-.radar-day-head b{font-size:16px;letter-spacing:-.02em}
-.radar-day-head .rdh-deep{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#f0ecfc;color:#6b4bb5;font-size:10.5px;font-weight:700}
-.radar-item{position:relative;overflow:hidden}
-.radar-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--prod-color,#cbd5e1)}
-.radar-item.is-deep{background:linear-gradient(100deg,#faf8ff,#fff 60%);border:1px solid #e5def8!important;margin-left:0!important;margin-right:0!important;padding-left:14px!important}
-.radar-item.is-deep::before{background:linear-gradient(180deg,#9b7cd6,#5b7cd6);width:4px}
-.radar-item:hover{box-shadow:0 4px 14px rgba(26,29,33,.05);border-color:#d6dce3}
-.radar-item .row-title{font-size:13.5px;line-height:1.45;white-space:normal;overflow:visible;text-overflow:clip}
-.radar-item .row-title a:hover{text-decoration:underline}
-.radar-item .ri-view{margin-top:7px;padding:8px 11px;border-left:2px solid #e0e5ec;background:#fafbfc;border-radius:0 8px 8px 0;font-size:12px;line-height:1.6;color:#3c4652}
-.radar-item.is-deep .ri-view{border-left-color:#a78bfa;background:#faf8ff}
-.radar-item .ri-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:700;background:var(--prod-bg,#eef2f7);color:var(--prod-fg,#4b5563)}
-.radar-item .ri-deep-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:7px;font-size:10.5px;font-weight:800;background:#ede7fb;color:#6b4bb5;letter-spacing:.03em}
-.radar-item .ri-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:5px;color:var(--worktable-muted);font-size:11.5px}
-.radar-item .ri-dot{width:4px;height:4px;border-radius:50%;background:#c1c9d2}
-.radar-nav-item .prod-dot{width:8px;height:8px;border-radius:3px;flex:0 0 auto;background:var(--prod-color,#cbd5e1)}
-.radar-nav-label{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.25}
-.radar-nav-row{position:relative;display:flex;align-items:center}
-.radar-nav-row .radar-nav-item{flex:1;min-width:0;padding-right:28px}
-.radar-nav-del{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:0;border-radius:6px;background:transparent;color:#9aa7b8;font-size:11px;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s,background .15s,color .15s}
-.radar-nav-row:hover .radar-nav-del,.radar-nav-del:focus{opacity:1}
-.radar-nav-del:hover{background:#fee2e2;color:#d0604a}
-.radar-restore-btn{display:block;width:100%;text-align:center;border:0;background:transparent;color:var(--worktable-muted);font-size:11px;padding:8px;cursor:pointer}
-.radar-restore-btn:hover{color:#3d5a8a;text-decoration:underline}
-.radar-nav-label .pause-tag{margin-left:0}
-.health-tag{font-size:10px;font-weight:650;color:var(--worktable-muted);opacity:.8}
-.health-tag.fresh{color:#3f9d6e;opacity:1}
-.health-tag.normal{color:#a9832f;opacity:.95}
-.health-tag.stale{color:#d0604a;opacity:1}
-.radar-freshness{font-size:11px;color:var(--worktable-muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
-.radar-freshness .rf-dot{width:6px;height:6px;border-radius:50%;background:#3f9d6e;box-shadow:0 0 0 3px rgba(63,157,110,.15)}
-.radar-freshness.old .rf-dot{background:#e8825a;box-shadow:0 0 0 3px rgba(232,130,90,.15)}
 @media(max-width:900px){.radar-overview{grid-template-columns:repeat(2,1fr)}}
-.ai-fab{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#1f2937,#3d5a8a);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(31,41,55,.28);z-index:9000;transition:transform .2s,box-shadow .2s}
-.ai-fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 30px rgba(31,41,55,.34)}
-.ai-fab-dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:#7fe3a6;border:2px solid #1f2937}
-.ai-panel{position:fixed;right:24px;bottom:92px;width:480px;height:min(760px,calc(100vh - 100px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(20,25,35,.18);z-index:9001;opacity:0;pointer-events:none;transform:translateY(16px) scale(.97);transform-origin:bottom right;transition:opacity .2s,transform .24s;overflow:hidden}
+.ai-fab{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:18px;background:#fff;border:1px solid #e3e8f0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(1,82,215,.22);z-index:9000;transition:transform .2s,box-shadow .2s}
+.ai-fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 30px rgba(1,82,215,.32)}
+.ai-fab img{width:34px;height:34px;display:block;flex:none;pointer-events:none}
+.ai-fab-dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:#7fe3a6;border:2px solid #fff}
+.ai-panel{position:fixed;top:0;right:0;bottom:0;width:var(--ai-w);height:100vh;display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--line);box-shadow:-1px 0 0 var(--line),-10px 0 30px rgba(20,25,35,.05);z-index:9001;opacity:0;pointer-events:none;transform:translateX(28px);transition:opacity .22s,transform .3s cubic-bezier(.22,.8,.3,1);overflow:visible}
+body.ai-open .ai-panel.open{opacity:1;pointer-events:auto;transform:translateX(0)}
+body.ai-open{--ai-w:clamp(420px,36vw,640px)}
+body.ai-open .app{padding-right:calc(var(--ai-w) + 6px)}
+.app{transition:padding-right .3s cubic-bezier(.22,.8,.3,1)}
+body.ai-open .ai-fab{opacity:0;pointer-events:none;transform:none}
+@media(max-width:1100px){body.ai-open .app{padding-right:0}body.ai-open{--ai-w:min(440px,92vw)}body.ai-open .ai-grip{display:none}}
+.ai-grip{position:absolute;top:50%;left:-14px;width:28px;height:84px;transform:translateY(-50%);border:1px solid var(--line);border-right:0;border-radius:14px 0 0 14px;background:#fff;color:var(--worktable-muted);cursor:grab;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;padding:0 0 0 2px;box-shadow:-6px 0 14px rgba(20,25,35,.10);transition:width .15s,box-shadow .15s,color .15s;touch-action:none}
+.ai-grip:hover{width:34px;color:var(--text);box-shadow:-8px 0 18px rgba(20,25,35,.16)}
+.ai-grip:active{cursor:grabbing}
+body.ai-resizing,body.ai-resizing *{cursor:col-resize!important;user-select:none!important}
+body.ai-resizing .app,body.ai-resizing .ai-panel{transition:none!important}
 .ai-panel.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-.ai-panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:linear-gradient(120deg,#1f2937,#2f3f5b 60%,#3d5a8a);color:#fff}
+.ai-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;min-height:var(--ai-top,50px);box-sizing:border-box;padding:8px 12px 8px 16px;background:rgba(247,247,248,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--text)}
 .ai-panel-title{display:flex;align-items:center;gap:10px}
-.ai-logo{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);font-size:19px}
-.ai-panel-title b{display:block;font-size:15px;letter-spacing:-.01em}
-.ai-panel-title small{display:block;font-size:10.5px;opacity:.72;margin-top:1px}
+.ai-logo{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:#fff;border:1px solid #e3e8f0;box-shadow:0 4px 10px rgba(1,82,215,.16)}
+.ai-logo img{width:24px;height:24px;display:block}
+.ai-panel-title b{display:block;font-size:14.5px;letter-spacing:-.01em}
+.ai-panel-title small{display:block;font-size:10.5px;color:var(--worktable-muted);margin-top:0}
 .ai-panel-actions{display:flex;gap:4px}
-.ai-icon-btn{width:28px;height:28px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-size:14px;line-height:1;transition:background .15s}
-.ai-icon-btn:hover{background:rgba(255,255,255,.24)}
-.ai-quick{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 4px}
-.ai-quick button{border:1px solid #dfe4ea;background:#f8fafc;color:#4b5563;border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer;transition:all .15s}
-.ai-quick button:hover{border-color:#5b7cd6;color:#3d5a8a;background:#eef3ff}
-.ai-messages{flex:1;overflow-y:auto;padding:10px 16px 14px;display:flex;flex-direction:column;gap:12px}
-.ai-welcome{text-align:center;padding:24px 10px;color:var(--text)}
-.ai-welcome-icon{width:46px;height:46px;margin:0 auto 10px;border-radius:14px;background:linear-gradient(135deg,#eef3ff,#e5ecfb);color:#3d5a8a;display:flex;align-items:center;justify-content:center;font-size:24px}
-.ai-welcome b{font-size:15px}
-.ai-welcome p{font-size:13px;line-height:1.7;color:var(--worktable-muted);margin:8px 0 0}
-.ai-msg{display:flex;gap:8px;max-width:100%}
-.ai-msg.user{flex-direction:row-reverse}
-.ai-avatar{width:28px;height:28px;border-radius:9px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-.ai-msg.assistant .ai-avatar{background:#eef3ff;color:#3d5a8a}
-.ai-msg.user .ai-avatar{background:#1f2937;color:#fff}
-.ai-bubble{padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.65;max-width:calc(100% - 40px);white-space:pre-wrap;word-break:break-word}
-.ai-msg.assistant .ai-bubble{background:#f4f6f9;border:1px solid #e9edf2;border-top-left-radius:3px}
-.ai-msg.user .ai-bubble{background:linear-gradient(135deg,#2f3f5b,#3d5a8a);color:#fff;border-top-right-radius:3px}
-.ai-typing{display:inline-flex;gap:4px;align-items:center;padding:12px}
-.ai-typing i{width:6px;height:6px;border-radius:50%;background:#9aa7b8;animation:aiBlink 1.2s infinite}
-.ai-typing i:nth-child(2){animation-delay:.2s}.ai-typing i:nth-child(3){animation-delay:.4s}
-@keyframes aiBlink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.ai-input-wrap{display:flex;gap:8px;align-items:flex-end;padding:10px 14px;border-top:1px solid var(--line)}
-.ai-input-wrap textarea{flex:1;resize:none;border:1px solid #dfe4ea;border-radius:12px;padding:10px 13px;font-size:13.5px;font-family:inherit;line-height:1.5;outline:none;max-height:100px;transition:border-color .15s}
-.ai-input-wrap textarea:focus{border-color:#5b7cd6;box-shadow:0 0 0 3px rgba(91,124,214,.1)}
-.ai-send{width:36px;height:36px;border:0;border-radius:11px;background:linear-gradient(135deg,#2f3f5b,#3d5a8a);color:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:transform .15s,opacity .15s}
-.ai-send:hover{transform:scale(1.06)}
-.ai-send:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.ai-foot{text-align:center;font-size:10px;color:var(--worktable-muted);padding:0 0 10px}
-@media(max-width:560px){.ai-panel{right:10px;left:10px;width:auto;bottom:82px}.ai-fab{right:16px;bottom:16px}}
+.ai-icon-btn{width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--worktable-muted);cursor:pointer;font-size:14px;line-height:1;transition:background .15s,color .15s}
+.ai-icon-btn:hover{background:#e9ebee;color:var(--ink)}
+.ai-imate-body{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;background:#fff}
+.ai-imate-mount{flex:1;min-height:0;height:100%;display:flex;flex-direction:column}
+/* IMate 组件的弹层（数字同事列表、模型/技能/指令下拉、对话框）不渲染在面板内部，
+   而是挂到页面根节点，组件自带的层级只有 100，低于右侧助手面板的 9001，
+   会被面板盖住（列表只在面板左侧露出一截、模型下拉完全看不到）。
+   这里统一提到面板之上、页面全局提示（9999）之下。 */
+.imate-chat-portal{z-index:9900!important}
+.ai-imate-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 22px;text-align:center;color:var(--worktable-muted);animation:aiRise .3s ease}
+.ai-imate-orb{position:relative;width:54px;height:54px;border-radius:18px;background:#fff;border:1px solid #e6ebf3;color:#3d5a8a;display:flex;align-items:center;justify-content:center;font-size:26px}
+.ai-imate-orb img{width:32px;height:32px;display:block}
+.ai-imate-orb::after{content:"";position:absolute;inset:-6px;border-radius:23px;border:2px solid rgba(91,124,214,.28);border-top-color:#3d5a8a;animation:aiSpin 1s linear infinite}
+.ai-imate-state[data-kind=error] .ai-imate-orb::after{display:none}
+.ai-imate-state[data-kind=error] .ai-imate-orb{background:linear-gradient(135deg,#fff1f0,#ffe4e0);color:#c2452d}
+.ai-imate-state b{font-size:14.5px;color:var(--text)}
+.ai-imate-state p{margin:0;font-size:12.5px;line-height:1.75;max-width:310px}
+.ai-imate-state code{font-size:11px;padding:2px 7px;border-radius:6px;background:#eef0f3;color:#6b7280}
+.ai-imate-state-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.ai-imate-btn{display:inline-block;border:0;border-radius:10px;padding:8px 16px;font-size:12.5px;font-family:inherit;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,#2f3f5b,#3d5a8a);color:#fff;transition:transform .15s,filter .15s,background .15s}
+.ai-imate-btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.ai-imate-btn.ghost{background:#eef0f3;color:#4b5563}
+.ai-imate-btn.ghost:hover{background:#e2e6ec;filter:none}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+@keyframes aiRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.ai-fab{right:16px;bottom:16px}}
 
 .vid-grid{display:flex;flex-direction:column;gap:16px}
 /* 资讯阅读版：纸面层级，栏目与文章共用排版 */
@@ -709,7 +671,7 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 @keyframes bm-remind-enter{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.bm-remind{flex-direction:column;align-items:stretch;gap:10px}.bm-remind-channel+.bm-remind-channel{border:0;padding-left:0}}
 @media(prefers-reduced-motion:reduce){.bm-remind-track,.bm-remind-popover:popover-open{transition:none;animation:none}}
-</style><link rel="stylesheet" href="/static/data-source.css?v=1"><link rel="stylesheet" href="/static/bookmarks.css?v=7"><link rel="stylesheet" href="/static/work-followup.css?v=30"><link rel="stylesheet" href="/static/workbench-views.css?v=21"><link rel="stylesheet" href="/static/ai-news.css?v=22"></head><body><div class="app"><header class="top"><div class="brand-mini" title="工作台"><div class="mark"><img src="/static/apple-touch-icon.png?v=2" alt=""></div></div><nav class="pillnav" aria-label="主导航"><button type="button" class="pill" data-view="bookmarks" onclick="showView('bookmarks',this)">书签导航</button><button type="button" class="pill" data-view="home" onclick="showView('home',this)">工作台</button><button type="button" class="pill" data-view="news" onclick="showView('news',this)">资讯</button><button type="button" class="pill" data-view="radar" onclick="showView('radar',this)">鹰眼</button><button type="button" class="pill" data-view="media" onclick="showView('media',this)">书影音</button><button type="button" class="pill" data-view="creators" onclick="showView('creators',this)">视频</button><button type="button" class="pill" data-view="notes" onclick="showView('notes',this)">笔记</button><button type="button" class="pill" data-view="knowledge" onclick="showView('knowledge',this)">知识库</button></nav><div class="top-right"><span id="topDate">周三，8 月 5 日</span> <span class="avatar">C</span></div></header><main><div class="page">
+</style><link rel="stylesheet" href="/static/data-source.css?v=1"><link rel="stylesheet" href="/static/bookmarks.css?v=7"><link rel="stylesheet" href="/static/work-followup.css?v=30"><link rel="stylesheet" href="/static/workbench-views.css?v=21"><link rel="stylesheet" href="/static/ai-news.css?v=23"><link rel="stylesheet" href="/static/radar-view.css?v=5"></head><body><div class="app"><header class="top"><div class="brand-mini" title="工作台"><div class="mark"><img src="/static/apple-touch-icon.png?v=2" alt=""></div></div><nav class="pillnav" aria-label="主导航"><button type="button" class="pill" data-view="bookmarks" onclick="showView('bookmarks',this)">书签导航</button><button type="button" class="pill" data-view="home" onclick="showView('home',this)">工作台</button><button type="button" class="pill" data-view="news" onclick="showView('news',this)">资讯</button><button type="button" class="pill" data-view="radar" onclick="showView('radar',this)">鹰眼</button><button type="button" class="pill" data-view="media" onclick="showView('media',this)">书影音</button><button type="button" class="pill" data-view="creators" onclick="showView('creators',this)">视频</button><button type="button" class="pill" data-view="notes" onclick="showView('notes',this)">笔记</button><button type="button" class="pill" data-view="knowledge" onclick="showView('knowledge',this)">知识库</button></nav><div class="top-right"><span id="topDate">周三，8 月 5 日</span> <span class="avatar">C</span></div></header><main><div class="page">
 <section id="home" class="view">
 <section class="followup" aria-labelledby="followupTitle">
 <div class="workspace-pinned">
@@ -790,14 +752,12 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
 </div>
 </header>
 <div class="news-layout">
-<nav class="news-directory" aria-label="资讯栏目">
-<div class="news-directory-groups" id="newsDirectoryGroups"></div>
-<select class="news-mobile-directory" id="newsMobileDirectory" aria-label="切换资讯栏目" onchange="selectNewsSection(this.value)"></select>
+<nav class="news-directory" aria-label="AI 新闻栏目">
+<div class="news-directory-groups" id="newsDirectoryGroups" role="tablist" aria-label="AI 新闻" aria-orientation="horizontal"></div>
 </nav>
 <div class="news-reading-pane">
 <p id="newsStatus" class="ai-news-status" role="status" hidden></p>
-<div class="ai-news-content" id="pulseGroups" aria-live="polite"></div>
-<div id="socialNews" hidden></div>
+<div class="ai-news-content" id="pulseGroups" role="tabpanel" aria-labelledby="news-tab-domestic" aria-live="polite" tabindex="0"></div>
 </div>
 </div>
 </div>
@@ -892,7 +852,41 @@ body{background:var(--bg);color:rgba(0,0,0,.9)}
     <img alt="">
   </dialog>
 </section>
-<section id="radar" class="view"><header class="workspace-view-head workspace-pinned"><h1>鹰眼</h1><span class="ds-badge ds-loading" data-source-module="radar"></span></header><div class="radar-overview" id="radarOverview"><div class="radar-freshness" id="radarFreshness"></div></div><div class="radar-layout"><aside class="radar-nav" id="radarNav"></aside><div class="radar-main"><div class="vid-feed-head"><span class="hint" id="radarUpdated"></span><button type="button" class="btn ghost" id="radarRefreshBtn" onclick="refreshRadar()" title="重新读取本地已抓取的数据，不会触发外部抓取">↻ 重新加载</button></div><div id="productProfile"></div><div class="radar-toolbar"><div class="filters" id="radarFavFilters"></div></div><div class="day-cards" id="radarList"></div></div></div></section>
+<section id="radar" class="view">
+  <header class="workspace-view-head workspace-pinned">
+    <div class="rd-head-main">
+      <span class="rd-eyebrow">Competitive Radar</span>
+      <h1>鹰眼<span class="ds-badge ds-loading" data-source-module="radar"></span></h1>
+      <p class="rd-sub" id="radarSub">内外网竞品情报 · 官网 / 开源项目 / KM / iWiki，资料只存 With 本地</p>
+    </div>
+    <div class="rd-head-actions">
+      <button type="button" class="rd-btn" id="radarRefreshBtn" onclick="refreshRadar()" title="重新读取本地采集结果"><span class="rd-btn-ico">↻</span>重新加载</button>
+      <button type="button" class="rd-btn rd-btn-primary" id="radarCheckBtn" onclick="checkRadar()" title="同步检查外部官网、发布日志、开源版本与 KM / iWiki，AI 筛选并增量入库"><span class="rd-btn-ico">◉</span>检查新动态</button>
+      <button type="button" class="rd-btn" onclick="openProduct()" title="新增需要监控的竞品"><span class="rd-btn-ico">＋</span>竞品</button>
+    </div>
+  </header>
+
+  <div class="radar-layout">
+    <aside class="radar-nav" id="radarNav"></aside>
+    <div class="radar-main">
+      <div id="productProfile"></div>
+      <section class="rd-discover is-collapsed" id="rdDiscover" aria-labelledby="rdDiscoverTitle">
+        <div class="rd-discover-head">
+          <button type="button" class="rd-discover-toggle" id="rdDiscoverToggle" onclick="toggleRadarDiscover()" aria-expanded="false" aria-controls="rdDiscoverBody" title="展开/收起新竞品推荐"><span class="rd-discover-caret">›</span></button>
+          <div class="rd-discover-icon">✦</div>
+          <div class="rd-discover-copy">
+            <h2 id="rdDiscoverTitle">新竞品推荐 <span class="rd-discover-beta">内外网双源</span><span class="rd-discover-count" id="rdDiscoverCount">0</span></h2>
+            <p>同步发现内外部 Agent 协作平台，扫描官网与开源项目，加入后持续追踪产品更新</p>
+          </div>
+          <button type="button" class="rd-btn rd-btn-primary" id="rdDiscoverBtn" onclick="runRadarDiscover(event)"><span class="rd-btn-ico">◈</span>发现新竞品</button>
+        </div>
+        <div class="rd-discover-body" id="rdDiscoverBody" hidden><div class="rd-discover-empty">还没有发现结果，点「发现新竞品」开始扫描内外部平台。</div></div>
+      </section>
+      <div class="rd-toolbar" id="radarToolbar"></div>
+      <div class="day-cards" id="radarList"></div>
+    </div>
+  </div>
+</section>
 
 </div></main></div>
 <div id="writeStage" class="write-stage" aria-hidden="true"><div class="write-bar"><span class="hint" id="writeStatus">自动保存</span><button class="btn shrink" onclick="collapseWrite()" title="收起">↘ 收起</button></div><div id="writePad" class="write-pad" contenteditable="true" data-placeholder="开始写点什么，也可以直接粘贴图片…" oninput="scheduleWriteSave()" onpaste="handleWritePaste(event)"></div></div>
@@ -902,7 +896,7 @@ const mediaHotTypes=['movie','tv','show','music','book'];
 const mediaHotResults=new Map();
 const mediaHotPending=new Set();
 let mediaHotItems=[];
-const $=id=>document.getElementById(id);let data={tasks:[],notes:[],knowledge:[],updates:[],products:[],bookmarks:[],media:[],news:[],creators:[]},radarProductId='all',radarScope='all',knowledgeKind='all',bmAddKind='memo',wereadData=null,wrShelfShown=10,wrShelfStep=30,wrNotesData=null,wrOpenNoteId=null,creatorFilterId=null,platformFilter='',creatorSearch='',creatorVideos=[],creatorVideosUpdatedAt='',creatorVideosLoaded=false;
+const $=id=>document.getElementById(id);let data={tasks:[],notes:[],knowledge:[],updates:[],products:[],bookmarks:[],media:[],news:[],creators:[]},radarProductId='all',radarScope='all',radarType='all',radarQuery='',radarSort='date',knowledgeKind='all',bmAddKind='memo',wereadData=null,wrShelfShown=10,wrShelfStep=30,wrNotesData=null,wrOpenNoteId=null,creatorFilterId=null,platformFilter='',creatorSearch='',creatorVideos=[],creatorVideosUpdatedAt='',creatorVideosLoaded=false;
 const api=async(url,method='GET',body)=>{let r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok){let t=await r.text();let msg=t;try{const j=JSON.parse(t);msg=j.error||j.message||t}catch(e){msg=/^\s*</.test(t)?(r.status===502?'服务暂时不可用（网关超时或后端未就绪），请稍后重试':('请求失败（HTTP '+r.status+'）')):t}throw Error(msg)}return r.json()};const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function formatSize(n){if(n==null)return '';if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(1)+' MB'}
 async function loadViewResource(resource,apply){
@@ -925,7 +919,7 @@ const viewLoaders={
     loadViewResource('qlearning-lives',result=>{data.qlLives=result.days||[];data.qlLivesUpdated=result.updated_at||'';renderHomeLives()}),
     loadViewResource('km-hot',result=>{data.kmHot=result.days||[];data.kmHotUpdated=result.updated_at||'';renderKmHot()})
   ],
-  news:()=>[newsPrimary === 'social' ? loadSocialNews() : renderAiPulse()],
+  news:()=>[renderAiPulse()],
   notes:()=>[loadNotes()],
   knowledge:()=>[loadViewResource('knowledge',result=>{data.knowledge=result.items||[];renderKnowledge()})],
   media:refresh=>[
@@ -935,7 +929,9 @@ const viewLoaders={
   radar:()=>[
     loadViewResource('radar_ignored',result=>{let local=radarIgnored||new Set();(result.names||[]).forEach(n=>local.add(n));radarIgnored=local;_persistRadarIgnored();renderRadar()}),
     loadViewResource('products',result=>{data.products=result.products||[];renderRadar()}),
-    loadViewResource('products_updates',result=>{data.updates=result.items||[];data.updatesUpdatedAt=result.updated_at||'';renderRadar()})
+    loadViewResource('products_updates',result=>{data.updates=result.items||[];data.updatesUpdatedAt=result.updated_at||'';renderRadar()}),
+    loadViewResource('radar/status',renderRadarCheckStatus),
+    loadViewResource('radar/discover',result=>{data.radarDiscover=result;renderRadarDiscover()})
   ],
   creators:refresh=>[loadViewResource('creators',result=>{
     data.creators=result.items||[];
@@ -1225,26 +1221,34 @@ function renderBmRemind(){
       const st=parseLiveTime(ev.startTime);
       if(!st||isNaN(st))return;
       const status=liveStatus(ev,now);
-      const dayStr=new Date(st.getTime()-st.getTimezoneOffset()*60000).toISOString().slice(0,10);
-      if(status==='live'||(status==='upcoming'&&dayStr===localDay))lives.push({...ev,_status:status,_ts:st.getTime()});
+      // 只轮播北京时间当天开始的场次，不让跨天训练营长期占据直播提醒。
+      const today=liveDayFormat.format(now);
+      if(liveDayFormat.format(st)===today){
+        lives.push({...ev,_status:status,_ts:st.getTime()});
+      }
     });
   });
+  const liveStates={
+    live:{label:'正在直播',style:'live',rank:0},
+    upcoming:{label:'待开播',style:'soon',rank:1},
+    ended:{label:'已结束',style:'ended',rank:2},
+    started:{label:'已开播（结束时间未知）',style:'started',rank:2}
+  };
   lives.sort((a,b)=>{
-    const rank=s=>s==='live'?0:1;
+    const rank=s=>liveStates[s].rank;
     if(rank(a._status)!==rank(b._status))return rank(a._status)-rank(b._status);
     return a._ts-b._ts;
   });
-  const shown=lives.slice(0,10);
+  const shown=lives;
   const first=shown[0];
-  updateBmRemindCarousel('Live',shown.map(ev=>({title:`${ev._status==='live'?'正在直播':'待开播'} · ${ev.title||'未命名'}`,href:ev.href})));
+  updateBmRemindCarousel('Live',shown.map(ev=>({title:`${liveStates[ev._status].label} · ${ev.title||'未命名'}`,href:ev.href})));
   $('bmRemindLiveDot').classList.toggle('live',first?._status==='live');
   $('bmRemindLiveCount').textContent=lives.length?`${lives.length} 场 ›`:'';
   if(!shown.length){
-    liveBox.innerHTML='<div class="bm-remind-empty">当前没有正在直播或今日待开播的课</div>';
+    liveBox.innerHTML='<div class="bm-remind-empty">今天暂无直播场次</div>';
   }else{
     liveBox.innerHTML=shown.map(ev=>{
-      const status=ev._status==='live'?'live':'soon';
-      const label=ev._status==='live'?'正在直播':'即将开始';
+      const {style:status,label}=liveStates[ev._status];
       const time=ev.startTime?String(ev.startTime).slice(11,16):'';
       return `<a class="bm-remind-item" href="${esc(ev.href||'#')}" target="_blank" rel="noopener"><span class="bm-remind-dot ${status}"></span><span class="bm-remind-item-title">${esc(ev.title||'未命名')}</span><span class="bm-remind-time">${time}</span><span class="bm-remind-status ${status}">${label}</span></a>`;
     }).join('');
@@ -1857,128 +1861,56 @@ function addBriefTaskControls(candidates,date,taskLink){
 }
 function renderHomeGreeting(){let n=new Date(),h=n.getHours();let greet=h<6?'夜深了':h<12?'早上好':h<14?'中午好':h<18?'下午好':h<22?'晚上好':'夜深了';let hh=String(n.getHours()).padStart(2,'0'),mm=String(n.getMinutes()).padStart(2,'0');let g=$('homeGreeting');if(g)g.textContent=`${greet}，${n.getFullYear()}年${n.getMonth()+1}月${n.getDate()}日 · ${WEEKDAYS[n.getDay()]} ${hh}:${mm}`}
 let aiPulseMode = 'daily';
-let newsPrimary = 'ai';
-let socialSnapshot = null;
-let socialRequest = null;
-let socialCategory = null;
-const socialCategories = [
-  ['world','国际局势'], ['finance','财经科技'], ['people','社会民生'], ['sports','体育']
-];
-
+const newsPrimary = 'ai';
 const newsDirectory = [
-  {label:'AI', sections:[['domestic','国内 AI'], ['overseas','国外 AI'], ['models','模型更新'], ['weekly','周报']]},
-  {label:'社会新闻', sections:[['social','每日要闻']]}
+  ['domestic','国内 AI'], ['overseas','国外 AI'], ['models','模型更新'], ['weekly','周报']
 ];
-$('newsDirectoryGroups').innerHTML = newsDirectory.map(({label,sections}) => `
-  <div class="news-nav-group" role="group" aria-label="${label}">
-    <div class="news-nav-label" aria-hidden="true">${label}</div>
-    ${sections.map(([key, title]) => `<button type="button" data-news-section="${key}"
-      ${key === 'domestic' ? 'aria-current="page"' : ''} onclick="selectNewsSection('${key}')">
-      ${title}${['domestic','overseas'].includes(key) ? `<span class="news-nav-count" id="news-count-${key}"></span>` : ''}
-    </button>`).join('')}
-  </div>`).join('');
-$('newsMobileDirectory').innerHTML = newsDirectory.map(({label,sections}) =>
-  `<optgroup label="${label}">${sections.map(([key,title]) =>
-    `<option value="${key}">${key === 'social' ? '社会新闻 · ' : ''}${title}</option>`).join('')}</optgroup>`).join('');
+$('newsDirectoryGroups').innerHTML = newsDirectory.map(([key, title]) => `
+  <button type="button" role="tab" id="news-tab-${key}" data-news-section="${key}"
+    aria-controls="pulseGroups" aria-selected="${key === 'domestic'}" tabindex="${key === 'domestic' ? 0 : -1}"
+    ${key === 'domestic' ? 'aria-current="page"' : ''} onclick="selectNewsSection('${key}')">
+    ${title}${['domestic','overseas'].includes(key) ? `<span class="news-nav-count" id="news-count-${key}"></span>` : ''}
+  </button>`).join('');
+$('newsDirectoryGroups').addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  const tabs = [...$('newsDirectoryGroups').querySelectorAll('[role="tab"]')];
+  const index = tabs.indexOf(document.activeElement);
+  if (index < 0) return;
+  event.preventDefault();
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
+    (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[next].focus({preventScroll:true});
+  selectNewsSection(tabs[next].dataset.newsSection);
+});
 
 function selectNewsSection(section) {
-  const oldPrimary = newsPrimary;
+  if (!newsDirectory.some(([key]) => key === section)) return;
   const oldMode = aiPulseMode;
   const regional = section === 'domestic' || section === 'overseas';
-  const isSocial = section === 'social';
-  newsPrimary = isSocial ? 'social' : 'ai';
   if (regional) activeNewsDesk = section;
-  if (!isSocial) aiPulseMode = regional ? 'daily' : section;
-  for (const button of $('newsDirectoryGroups').querySelectorAll('button')) {
-    if (button.dataset.newsSection === section) button.setAttribute('aria-current','page');
-    else button.removeAttribute('aria-current');
+  aiPulseMode = regional ? 'daily' : section;
+  const rail = $('newsDirectoryGroups');
+  for (const button of rail.querySelectorAll('button')) {
+    const selected = button.dataset.newsSection === section;
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    if (selected) {
+      button.setAttribute('aria-current','page');
+      const item = button.getBoundingClientRect(), bounds = rail.getBoundingClientRect();
+      if (item.left < bounds.left || item.right > bounds.right) {
+        rail.scrollLeft += (item.left + item.right - bounds.left - bounds.right) / 2;
+      }
+    } else button.removeAttribute('aria-current');
   }
-  $('newsMobileDirectory').value = section;
-  $('aiNewsTools').hidden = isSocial;
-  $('pulseGroups').hidden = isSocial;
-  $('socialNews').hidden = !isSocial;
+  $('pulseGroups').setAttribute('aria-labelledby', 'news-tab-' + section);
   $('pulseRefreshBtn').hidden = aiPulseMode === 'weekly';
   showNewsStatus('');
   if ($('pulseSection').getBoundingClientRect().top < 0) $('pulseSection').scrollIntoView({block:'start'});
-  if (isSocial) {
-    clearTimeout(newsPollTimer);
-    ++newsRequest;
-    newsDeskObserver?.disconnect();
-    $('pulseUpdated').textContent = '';
-    return loadSocialNews();
-  }
   if (aiPulseMode !== 'weekly' && newsReady) renderNewsReadingEdition();
   else $('pulseGroups').innerHTML = '<p class="ai-news-empty" role="status">正在加载…</p>';
-  if (regional && oldMode === 'daily' && oldPrimary === 'ai' && newsReady) return;
+  if (regional && oldMode === 'daily' && newsReady) return;
   $('pulseUpdated').textContent = '';
   return renderAiPulse({check:false});
-}
-
-async function loadSocialNews() {
-  if (!socialSnapshot) {
-    $('socialNews').innerHTML = '<p class="ai-news-empty" role="status">正在读取每日要闻…</p>';
-  }
-  try {
-    socialRequest ??= api('/api/social-news').finally(() => { socialRequest = null; });
-    socialSnapshot = await socialRequest;
-  } catch {
-    if (newsPrimary === 'social' && !socialSnapshot) {
-      $('socialNews').innerHTML = '<p class="ai-news-empty" role="status">每日要闻暂时无法读取。</p>';
-    }
-    return;
-  }
-  if (newsPrimary === 'social') renderSocialNews();
-}
-
-function selectSocialCategory(button) {
-  const category = button.dataset.category;
-  socialCategory = category || null;
-  renderSocialNews();
-  $('socialCategoryFilters').querySelector(`[data-category="${category}"]`).focus({preventScroll:true});
-}
-
-function renderSocialNews() {
-  const groups = new Map();
-  const today = newsDaysAgo(0);
-  const earliest = newsDaysAgo(2);
-  const items = socialSnapshot.items
-    .filter(item => /^\d{4}-\d{2}-\d{2}$/.test(item.date || '') &&
-      item.date >= earliest && item.date <= today &&
-      (!socialCategory || item.category === socialCategory))
-    .sort((a,b) => b.date.localeCompare(a.date));
-  for (const item of items) {
-    if (!groups.has(item.date)) groups.set(item.date, []);
-    groups.get(item.date).push(item);
-  }
-  const sections = [...groups].map(([date, entries]) => {
-    const label = `${date.slice(0,4)} 年 ${Number(date.slice(5,7))} 月 ${Number(date.slice(8,10))} 日`;
-    const boards = socialCategories.map(([category, title]) => {
-      const articles = entries.filter(item => item.category === category);
-      if (!articles.length) return '';
-      return `<section class="social-board">
-        <h4 class="social-board-heading">${esc(title)}</h4>
-        <div class="social-board-stories">${articles.map(item => `<article class="social-story">
-          <h5>${resourceLink(item.url,item.title)}</h5>
-          ${item.desc ? `<p>${esc(item.desc)}</p>` : ''}
-          <div class="social-story-meta"><span>${esc(item.source)}</span>${item.kind === 'deep' ? '<span>深度报道</span>' : ''}</div>
-        </article>`).join('')}</div>
-      </section>`;
-    }).join('');
-    return `<section class="social-day">
-      <h3 class="social-day-heading">${esc(label)}</h3>
-      <div class="social-boards">${boards}</div>
-    </section>`;
-  }).join('');
-  const updated = socialSnapshot.updated_at?.replace('T',' ').slice(0,16);
-  $('socialNews').innerHTML = `<section class="social-panel">
-    <header class="social-heading"><h2>社会新闻</h2>${updated ? `<p>更新于 ${esc(updated)}${socialSnapshot.partial ? ' · 部分来源暂未更新' : ''}</p>` : ''}</header>
-    <div class="social-filters" id="socialCategoryFilters" role="group" aria-label="要闻分类筛选">
-      ${[['','全部'],...socialCategories].map(([category,title]) => `<button type="button" data-category="${category}"
-        aria-pressed="${category === (socialCategory || '')}" aria-controls="socialNewsResults"
-        onclick="selectSocialCategory(this)">${esc(title)}</button>`).join('')}
-    </div>
-    <div id="socialNewsResults">${sections || `<p class="ai-news-empty">${socialCategory ? '最近三天该分类暂无要闻。' : '最近三天暂无要闻。'}</p>`}</div>
-  </section>`;
 }
 
 let newsItems = [], newsEdition = {}, newsReady = false;
@@ -3746,29 +3678,540 @@ function setRadarScope(v){radarScope=v;renderRadar()}
 function isUpdateUnread(u){return !u.read}
 function unreadUpdates(list){return list.filter(isUpdateUnread)}
 function unreadBadge(n){return n?`<span class="count unread">${n}</span>`:''}
-async function toggleFav(resource,id){let list=data.updates;let item=list.find(x=>x.id===id);if(!item)return;await api('/api/'+resource+'/'+id,'PUT',{favorited:!item.favorited});await load('radar')}
+async function toggleFav(resource,id){let list=data.updates;let item=list.find(x=>x.id===id);if(!item)return;let next=!item.favorited;item.favorited=next;renderRadar();try{await api('/api/'+resource+'/'+id,'PUT',{favorited:next})}catch(e){item.favorited=!next;renderRadar()}}
 async function markUpdateRead(id){let item=data.updates.find(x=>x.id===id);if(!item||item.read)return;item.read=true;renderRadar();try{await api('/api/products_updates/'+id,'PUT',{read:true})}catch(e){item.read=false;renderRadar()}}
-function renderRadarFreshness(){let el=$('radarFreshness');if(!el)return;let all=data.updates||[],latest=all.reduce((m,u)=>!m||(u.date||'')>(m.date||'')?u:m,null);if(!latest){el.textContent='暂无数据';return}let days=staleDays(latest.date);el.className='radar-freshness'+(days!=null&&days>3?' old':'');el.innerHTML='<span class="rf-dot"></span>最新动态：'+esc(latest.date)+(days!=null&&days>0?'（'+days+' 天前）':'（今天）')}
-function renderRadarOverview(){renderRadarFreshness();let el=$('radarOverview');if(!el)return;let all=data.updates||[],weekAgo=new Date(Date.now()-7*86400000).toISOString().slice(0,10),weekNew=all.filter(u=>(u.date||'')>=weekAgo).length,deep=all.filter(u=>(u.type||'')==='深度分析').length,unread=unreadUpdates(all).length,covered=new Set(all.map(u=>u.product).filter(Boolean)).size;let cards=[['情报总量',all.length,'覆盖情报条目','ro-total'],['本周新增',weekNew,'近 7 天动态','ro-week'],['未读情报',unread,'待你查阅','ro-unread'],['竞品覆盖',covered,'追踪中的产品','ro-product'],['深度分析',deep,'重点洞察','ro-deep']];el.innerHTML=cards.map(c=>`<div class="ro-card ${c[3]}"><div class="ro-label"><span class="ro-dot"></span>${c[0]}</div><div class="ro-value">${c[1]}</div><div class="ro-foot">${c[2]}</div></div>`).join('')}
+function renderRadarFreshness(){
+  const all=data.updates||[];
+  const latest=all.reduce((m,u)=>!m||(u.date||'')>(m.date||'')?u:m,null);
+  if(!latest)return '<span class="rd-status-text">暂无动态</span>';
+  const days=staleDays(latest.date);
+  const old=days!=null&&days>3;
+  return `<span class="rd-pulse"${old?' style="background:var(--radar-warn);box-shadow:0 0 0 3px var(--radar-warn-soft)"':''}></span><span>最新 <b class="rd-status-text">${esc(latest.date)}</b>${days!=null&&days>0?'（'+days+' 天前）':'（今天）'}</span>`;
+}
 let radarIgnored=new Set(JSON.parse(localStorage.getItem('radarIgnored')||'[]'));
 function _persistRadarIgnored(){try{localStorage.setItem('radarIgnored',JSON.stringify([...radarIgnored]))}catch(e){}api('/api/radar_ignored','POST',{names:[...radarIgnored]}).catch(()=>{})}
 
 async function purgeProductData(name){let aliases=new Set([name]);Object.keys(productAliases()).forEach(k=>{if(normProduct(k)===name)aliases.add(k)});try{await api('/api/products_updates/purge','POST',{names:[...aliases]})}catch(e){}data.updates=data.updates.filter(u=>!aliases.has(u.product)&&!aliases.has(normProduct(u.product)));radarIgnored.add(name);_persistRadarIgnored()}
 async function ignoreRadarProduct(name){if(!await confirmBox('彻底删除「'+name+'」？','该产品的所有动态会被清理，导航里也不会再出现。\n此操作会写回数据文件，不可撤销。','确认删除'))return;await purgeProductData(name);if(String(radarProductId).indexOf('orphan:')===0)radarProductId='all';renderRadar()}
 function restoreRadarIgnored(){let list=[...radarIgnored];if(!list.length)return alert('当前没有被忽略的产品');let name=prompt('输入要恢复的产品名（可从下面选）：\n'+list.join('\n'),list[0]);if(!name||!radarIgnored.has(name))return;radarIgnored.delete(name);_persistRadarIgnored();renderRadar()}
-function renderRadarNav(){let groups={};data.products.forEach(p=>{let t=p.type||'未分类';(groups[t]=groups[t]||[]).push(p)});let favCount=data.updates.filter(u=>u.favorited).length,unreadAll=unreadUpdates(data.updates).length;let html=`<div class="radar-nav-head"><span>竞品</span><span>${data.products.length}</span></div><button type="button" class="radar-nav-item ${radarProductId==='all'?'active':''}" aria-pressed="${radarProductId==='all'}" onclick="selectRadarProduct('all')"><span>全部动态</span>${unreadBadge(unreadAll)}</button>`;productTypes().forEach(t=>{html+=`<div class="radar-nav-group">${esc(t)}</div>`;(groups[t]||[]).sort((a,b)=>{if(!!a.paused!==!!b.paused)return a.paused?1:-1;return (a.name||'').localeCompare(b.name||'')}).forEach(p=>{let n=unreadUpdates(updatesFor(p.name)).length;html+=`<div class="radar-nav-row"><button type="button" class="radar-nav-item ${radarProductId===p.id?'active':''} ${p.paused?'is-paused':''}" aria-pressed="${radarProductId===p.id}" onclick="selectRadarProduct('${p.id}')"><span class="prod-dot" style="--prod-color:hsl(${prodColor(p.name)},52%,58%)"></span><span class="radar-nav-label">${esc(p.name)}${p.paused?' <span class="pause-tag">暂停</span>':''}<span class="health-tag ${healthLabel(p.name).cls}">${healthLabel(p.name).text}</span></span>${unreadBadge(n)}</button><button type="button" class="radar-nav-del" title="删除监控" onclick="event.stopPropagation();removeProduct('${p.id}')">✕</button></div>`})});let known=new Set(data.products.map(p=>p.name));let orphans=[...new Set(data.updates.map(u=>u.product).filter(n=>n&&!known.has(n)&&normProduct(n)===n&&!radarIgnored.has(n)))];if(orphans.length){html+='<div class="radar-nav-group">未归类</div>';orphans.forEach(name=>{let n=unreadUpdates(updatesFor(name)).length;html+=`<div class="radar-nav-row"><button type="button" class="radar-nav-item ${radarProductId==='orphan:'+name?'active':''}" onclick="selectRadarOrphan('${esc(name)}')"><span class="prod-dot" style="--prod-color:hsl(${prodColor(name)},52%,58%)"></span><span class="radar-nav-label">${esc(name)}<span class="health-tag stale">未纳入监控</span></span>${unreadBadge(n)}</button><button type="button" class="radar-nav-del" title="忽略该产品" onclick="event.stopPropagation();ignoreRadarProduct('${esc(name)}')">✕</button></div>`})}$('radarNav').innerHTML=html+(radarIgnored.size?`<button type="button" class="radar-restore-btn" onclick="restoreRadarIgnored()">↩ 恢复已忽略 (${radarIgnored.size})</button>`:'');$('radarFavFilters').innerHTML=`<button class="filter ${radarScope==='all'?'active':''}" onclick="setRadarScope('all')">全部</button><button class="filter ${radarScope==='unread'?'active':''}" onclick="setRadarScope('unread')">只看未读 <span style="opacity:.65">${unreadAll}</span></button><button class="filter ${radarScope==='fav'?'active':''}" onclick="setRadarScope('fav')">只看收藏 <span style="opacity:.65">${favCount}</span></button>`}
-function renderRadarProfile(){if(radarProductId==='all'){$('productProfile').innerHTML='';return}let p=data.products.find(x=>x.id===radarProductId);if(!p){$('productProfile').innerHTML='';radarProductId='all';return}let links=[];if(p.official_url)links.push(`<a class="link" href="${esc(p.official_url)}" target="_blank">官网</a>`);if(p.km_knowledge_url)links.push(`<a class="link" href="${esc(p.km_knowledge_url)}" target="_blank">KM</a>`);$('productProfile').innerHTML=`<div class="product-profile">${p.paused?`<div class="paused-banner">⏸ 已暂停抓取，不会再自动抓取该竞品信息</div>`:''}<div class="pp-head">${prodAvatar(p,44)}<h2>${esc(p.name)} <span class="tag">${esc(p.type||'未分类')}</span></h2></div><div class="meta">${esc(p.company||'')}${p.keywords&&p.keywords.length?' · '+p.keywords.map(esc).join(' / '):''}${links.length?' · '+links.join(' · '):''}</div>${p.note?`<div class="row-meta">${esc(p.note)}</div>`:''}<div class="actions"><button class="btn ${p.paused?'':'primary'}" onclick="toggleProductPaused('${p.id}')">${p.paused?'▶ 恢复抓取':'⏸ 暂停抓取'}</button><button class="btn" onclick="editProduct('${p.id}')">编辑竞品</button><button class="btn" onclick="removeProduct('${p.id}')">删除</button></div></div>`}
+function radarSideState(){
+  if(!window._radarNavOpen){
+    window._radarNavOpen={};
+    let groups={};data.products.forEach(p=>{let t=p.type||'未分类';(groups[t]=groups[t]||0);groups[t]++});
+    Object.keys(groups).forEach(t=>{window._radarNavOpen[t]=true});
+  }
+  return window._radarNavOpen;
+}
+function toggleRadarGroup(type,btn){
+  const state=radarSideState();
+  state[type]=!state[type];
+  const group=btn.closest('.rd-nav-group');
+  if(group){group.dataset.open=state[type]?'1':'0';btn.setAttribute('aria-expanded',String(!!state[type]))}
+}
+function renderRadarNav(){
+  const state=radarSideState();
+  const favCount=data.updates.filter(u=>u.favorited).length;
+  const unreadAll=unreadUpdates(data.updates).length;
+  const groups={};
+  data.products.forEach(p=>{const t=p.type||'未分类';(groups[t]=groups[t]||[]).push(p)});
+  const types=productTypes().map(t=>({type:t,items:(groups[t]||[]).slice().sort((a,b)=>{
+    if(!!a.paused!==!!b.paused)return a.paused?1:-1;
+    const ua=unreadUpdates(updatesFor(a.name)).length,ub=unreadUpdates(updatesFor(b.name)).length;
+    if(ua!==ub)return ub-ua;
+    return (a.name||'').localeCompare(b.name||'');
+  })}));
+
+  let html=`<div class="rd-side">
+    <div class="rd-side-head">
+      <span class="rd-side-title">竞品监控</span>
+      <span class="rd-side-count">${data.products.length}</span>
+      <button type="button" class="rd-side-add" onclick="openProduct()" title="新增竞品" aria-label="新增竞品">＋</button>
+    </div>
+    <button type="button" class="rd-nav-quick ${radarProductId==='all'&&radarScope==='all'?'is-active':''}" onclick="onRadarQuick('all')">
+      <span class="rd-quick-ico">◎</span><span>全部动态</span>${unreadAll?`<span class="rd-badge">${unreadAll}</span>`:`<span class="rd-quiet">${data.updates.length}</span>`}
+    </button>
+    <button type="button" class="rd-nav-quick ${radarProductId==='all'&&radarScope==='fav'?'is-active':''}" onclick="onRadarQuick('fav')">
+      <span class="rd-quick-ico">★</span><span>我的收藏</span>${favCount?`<span class="rd-badge" style="background:#c99a2e">${favCount}</span>`:''}
+    </button>
+    <div class="rd-side-search"><input id="radarSearch" type="search" placeholder="搜索情报标题 / 竞品…" value="${esc(radarQuery)}" oninput="onRadarSearch(this.value)" aria-label="搜索情报"></div>
+    <div class="rd-side-body">
+      ${types.length?'':'<div class="rd-side-empty">还没有追踪的竞品，点右上角 ＋ 添加</div>'}
+      ${types.map(g=>{
+        const open=state[g.type]!==false;
+        const groupUnread=g.items.reduce((n,p)=>n+unreadUpdates(updatesFor(p.name)).length,0);
+        return `<div class="rd-nav-group" data-open="${open?'1':'0'}">
+          <button type="button" class="rd-nav-group-btn" aria-expanded="${open}" onclick="toggleRadarGroup('${esc(g.type)}',this)">
+            <span class="rd-caret">▶</span>${esc(g.type)}<span class="rd-group-num">${g.items.length}${groupUnread?` · ${groupUnread} 未读`:''}</span>
+          </button>
+          <div class="rd-nav-items">${g.items.map(p=>{
+            const n=unreadUpdates(updatesFor(p.name)).length;
+            const h=healthLabel(p.name);
+            return `<button type="button" class="rd-nav-item ${radarProductId===p.id?'is-active':''} ${p.paused?'is-paused':''}" aria-pressed="${radarProductId===p.id}" onclick="selectRadarProduct('${p.id}')">
+              <span class="rd-avatar" style="background:hsl(${prodColor(p.name)},46%,52%)">${prodAvatar(p,22)}</span>
+              <span class="rd-nav-text">
+                <span class="rd-nav-name">${esc(p.name)}${p.paused?' <span class="rd-pause-tag">暂停</span>':''}</span>
+                <span class="rd-nav-meta"><span class="rd-health" data-health="${h.cls}"><i></i>${esc(h.text)}</span><span>·</span><span>${updatesFor(p.name).length} 条</span></span>
+              </span>
+              ${n?`<span class="rd-badge">${n}</span>`:''}
+              <span class="rd-nav-del" role="button" tabindex="0" title="删除该竞品" onclick="event.stopPropagation();removeProduct('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();removeProduct('${p.id}')}">✕</span>
+            </button>`;
+          }).join('')}</div>
+        </div>`;
+      }).join('')}
+      ${(()=>{
+        const known=new Set(data.products.map(p=>p.name));
+        const orphans=[...new Set(data.updates.map(u=>u.product).filter(n=>n&&!known.has(n)&&normProduct(n)===n&&!radarIgnored.has(n)))];
+        if(!orphans.length)return '';
+        return `<div class="rd-nav-group" data-open="1">
+          <button type="button" class="rd-nav-group-btn" aria-expanded="true" onclick="toggleRadarGroup('__orphan__',this)"><span class="rd-caret">▶</span>未归类<span class="rd-group-num">${orphans.length}</span></button>
+          <div class="rd-nav-items">${orphans.map(name=>{
+            const n=unreadUpdates(updatesFor(name)).length;
+            return `<button type="button" class="rd-nav-item ${radarProductId==='orphan:'+name?'is-active':''}" onclick="selectRadarOrphan('${esc(name)}')">
+              <span class="rd-avatar" style="background:hsl(${prodColor(name)},46%,52%)">${esc((name||'?').charAt(0))}</span>
+              <span class="rd-nav-text"><span class="rd-nav-name">${esc(name)}</span><span class="rd-nav-meta"><span class="rd-health" data-health="stale"><i></i>未纳入监控</span></span></span>
+              ${n?`<span class="rd-badge">${n}</span>`:''}
+              <span class="rd-nav-del" role="button" tabindex="0" title="忽略该产品" onclick="event.stopPropagation();ignoreRadarProduct('${esc(name)}')">✕</span>
+            </button>`;
+          }).join('')}</div>
+        </div>`;
+      })()}
+    </div>
+    <div class="rd-side-foot">
+      <span>${data.products.filter(p=>p.paused).length?`${data.products.filter(p=>p.paused).length} 个已暂停抓取`:'全部竞品抓取中'}</span>
+      ${radarIgnored.size?`<button type="button" onclick="restoreRadarIgnored()">恢复已忽略 ${radarIgnored.size}</button>`:''}
+    </div>
+  </div>
+  <div class="rd-status-card" id="radarStatusCard">
+    <div class="rd-status-line" id="radarStatusLine"><span class="rd-pulse"></span><span class="rd-status-text">采集状态加载中…</span></div>
+    <details id="radarStatusDetails"><summary>采集详情</summary><div class="rd-status-log" id="radarStatusLog"></div></details>
+  </div>`;
+  $('radarNav').innerHTML=html;
+}
+
+function renderRadarProfile(){
+  const el=$('productProfile');if(!el)return;
+  if(radarProductId==='all'){el.innerHTML='';return}
+  let p=data.products.find(x=>x.id===radarProductId);
+  const orphan=radarProductId.startsWith('orphan:');
+  if(!p&&!orphan){el.innerHTML='';radarProductId='all';return}
+  const name=orphan?radarProductId.slice(7):p.name;
+  const items=updatesFor(name);
+  const unread=unreadUpdates(items).length;
+  const deep=items.filter(u=>(u.type||'')==='深度分析').length;
+  const fav=items.filter(u=>u.favorited).length;
+  const h=healthLabel(name);
+  if(orphan){
+    el.innerHTML=`<div class="product-profile"><div class="rd-profile-top">
+      <span class="rd-profile-avatar" style="background:hsl(${prodColor(name)},46%,52%)">${esc((name||'?').charAt(0))}</span>
+      <div class="rd-profile-id"><div class="rd-profile-name"><h2>${esc(name)}</h2><span class="rd-chip">未纳入监控</span></div>
+      <p class="rd-profile-meta">该竞品还有历史动态，但已不在监控列表中。</p></div>
+      <div class="rd-profile-actions"><button type="button" class="rd-btn" onclick="ignoreRadarProduct('${esc(name)}')">忽略并清理</button></div>
+    </div></div>`;
+    return;
+  }
+  const links=[];
+  if(p.official_url)links.push(`<a href="${esc(p.official_url)}" target="_blank" rel="noopener">官网</a>`);
+  if(p.km_knowledge_url)links.push(`<a href="${esc(p.km_knowledge_url)}" target="_blank" rel="noopener">KM 知识库</a>`);
+  el.innerHTML=`<div class="product-profile">
+    ${p.paused?`<div class="rd-paused-banner"><span>⏸</span>已暂停抓取，不会再有新的自动采集；历史动态仍在下面。</div>`:''}
+    <div class="rd-profile-top">
+      <span class="rd-profile-avatar" style="background:hsl(${prodColor(p.name)},46%,52%)">${prodAvatar(p,46)}</span>
+      <div class="rd-profile-id">
+        <div class="rd-profile-name">
+          <h2>${esc(p.name)}</h2>
+          <span class="rd-chip">${esc(p.type||'未分类')}</span>
+          <span class="rd-chip"><span class="rd-health" data-health="${h.cls}"><i></i>${esc(h.text)}</span></span>
+        </div>
+        <p class="rd-profile-meta">${esc(p.company||'—')}${p.keywords&&p.keywords.length?' · '+p.keywords.map(esc).join(' / '):''}${links.length?' · '+links.join(' · '):''}</p>
+        ${p.note?`<p class="rd-profile-note">${esc(p.note)}</p>`:''}
+      </div>
+      <div class="rd-profile-actions">
+        <button type="button" class="rd-btn" onclick="toggleProductPaused('${p.id}')">${p.paused?'▶ 恢复抓取':'⏸ 暂停抓取'}</button>
+        <button type="button" class="rd-btn" onclick="editProduct('${p.id}')">编辑</button>
+        <button type="button" class="rd-btn" onclick="removeProduct('${p.id}')">删除</button>
+      </div>
+    </div>
+    <div class="rd-profile-stats">
+      <div class="rd-ps"><b>${items.length}</b><span>历史动态</span></div>
+      <div class="rd-ps"><b>${unread}</b><span>未读</span></div>
+      <div class="rd-ps"><b>${deep}</b><span>深度分析</span></div>
+      <div class="rd-ps"><b>${fav}</b><span>已收藏</span></div>
+      <div class="rd-ps"><b>${esc(items.length?(items[0].date||'—'):'—')}</b><span>最近更新</span></div>
+    </div>
+  </div>`;
+}
 async function toggleProductPaused(id){let p=data.products.find(x=>x.id===id);if(!p)return;await api('/api/products/'+id,'PUT',{paused:!p.paused});await load('radar')}
-async function refreshRadar(){let btn=$('radarRefreshBtn'),st=$('radarUpdated');if(!btn)return;if(btn.disabled)return;btn.disabled=true;btn.textContent='⏳ 加载中…';if(st)st.textContent='正在重新加载本地数据…';try{if(!await load('radar'))throw Error('刷新失败');if(st)st.textContent='更新于 '+fmtUpdated(data.updatesUpdatedAt);}catch(e){if(st)st.textContent='刷新失败：'+e.message;}finally{btn.disabled=false;btn.textContent='↻ 重新加载';}}
+let radarCheckPolling=false,radarStatusTimer=null;
+let radarDiscoverLoading=false;
+function toggleRadarDiscover(force){
+  const box=$('rdDiscover'),btn=$('rdDiscoverToggle');if(!box)return;
+  const open=typeof force==='boolean'?force:box.classList.contains('is-collapsed');
+  box.classList.toggle('is-collapsed',!open);
+  if(btn)btn.setAttribute('aria-expanded',String(open));
+  const body=$('rdDiscoverBody');if(body)body.hidden=!open;
+}
+function renderRadarDiscover(){
+  const box=$('rdDiscoverBody');if(!box)return;
+  const d=data.radarDiscover||{items:[],status:{}};
+  const items=Array.isArray(d.items)?d.items:[];
+  const status=d.status||{};
+  const btn=$('rdDiscoverBtn');
+  if(btn){btn.disabled=!!status.running;btn.innerHTML=status.running?'<span class="rd-btn-ico">◌</span>发现中…':'<span class="rd-btn-ico">◈</span>发现新竞品'}
+  const count=$('rdDiscoverCount');if(count)count.textContent=String(items.length);
+  const counts=status.scanned_by_source||{};
+  const detail=status.running?'正在扫描内外部平台'+(status.current?' · '+status.current:'')+(status.total?' · '+(status.done||0)+'/'+status.total:'')+'，AI 筛选后更新推荐。':(d.updated_at?'最近发现 '+fmtUpdated(d.updated_at)+(counts.external!=null?' · 外网 '+counts.external+' / 内网 '+(counts.internal||0)+' 条依据':''):'');
+  const notice=detail?'<div class="rd-discover-notice" role="status">'+esc(detail)+'</div>':'';
+  const errors=[status.error,...(Array.isArray(status.errors)?status.errors:[])].filter(Boolean);
+  const warning=errors.length?'<div class="rd-discover-notice is-warning" role="status">'+esc(errors.join('；'))+'</div>':'';
+  if(!items.length){
+    box.innerHTML=notice+warning+'<div class="rd-discover-empty">'+(status.running?'正在检索官网、开源项目与 KM / iWiki，请稍候…':(errors.length?'来源或筛选未完成，请稍后重试。':(d.updated_at?'本次没有发现符合条件的新竞品，过几天再试。':'还没有发现结果，点「发现新竞品」开始扫描内外部平台。')))+'</div>';
+    return;
+  }
+  box.innerHTML=notice+warning+'<div class="rd-discover-grid">'+items.map((x,i)=>{
+    const tracked=x.tracked||data.products.some(p=>p.name===x.name);
+    const tags=(x.highlights||[]).map(h=>'<li>'+esc(h)+'</li>').join('');
+    const external=x.source_scope==='external';
+    return '<article class="rd-disc-card" data-name="'+esc(x.name)+'">'
+      +'<div class="rd-disc-top"><div class="rd-disc-rank">'+(i+1)+'</div><div class="rd-disc-title"><b>'+esc(x.name)+'</b><span>'+esc(x.type||'待分类')+(x.company?' · '+esc(x.company):'')+'</span></div>'
+      +'<span class="rd-disc-source '+(external?'is-external':'is-internal')+'" title="'+esc(x.source||'资料')+'">'+(external?'外网':'内网')+'</span></div>'
+      +'<p class="rd-disc-reason">'+esc(x.reason||'')+'</p>'
+      +(tags?'<ul class="rd-disc-points">'+tags+'</ul>':'')
+      +'<div class="rd-disc-foot">'
+      +(x.evidence_url?'<a href="'+esc(x.evidence_url)+'" target="_blank" rel="noopener" title="'+esc((x.source||'')+' · '+(x.evidence_title||''))+'">'+esc(x.evidence_title||'查看依据')+' ↗</a>':'<span class="rd-disc-evidence">依据：'+esc(x.source||'资料')+'</span>')
+      +(tracked?'<button type="button" class="rd-disc-add is-added" disabled>✓ 已追踪</button>':'<button type="button" class="rd-disc-add" onclick="addDiscoveredProduct('+i+',this)">＋ 加入追踪</button>')
+      +'</div></article>';
+  }).join('')+'</div>';
+}
+async function runRadarDiscover(event){
+  if(event)event.stopPropagation();
+  toggleRadarDiscover(true);
+  if(radarDiscoverLoading)return;
+  radarDiscoverLoading=true;
+  const btn=$('rdDiscoverBtn');if(btn){btn.disabled=true;btn.innerHTML='<span class="rd-btn-ico">◌</span>提交中…'}
+  try{
+    await api('/api/radar/discover','POST');
+    const poll=async(n)=>{
+      try{
+        const res=await api('/api/radar/discover');
+        data.radarDiscover=res;renderRadarDiscover();
+        if(res.status&&res.status.running&&n>0){setTimeout(()=>poll(n-1),2500)}
+        else if(res.status&&res.status.running&&n<=0){data.radarDiscover={...res,status:{...(res.status||{}),error:'发现仍在后台运行，稍后重新加载即可查看结果'}};renderRadarDiscover()}
+      }catch(e){data.radarDiscover={...(data.radarDiscover||{}),status:{running:false,error:'状态读取失败：'+e.message}};renderRadarDiscover()}
+    };
+    setTimeout(()=>poll(240),1200);
+  }catch(e){alert('发现任务提交失败：'+e.message)}
+  finally{radarDiscoverLoading=false}
+}
+async function addDiscoveredProduct(index,btn){
+  const d=data.radarDiscover||{};const item=(d.items||[])[index];if(!item)return;
+  btn.disabled=true;btn.textContent='加入中…';
+  try{
+    await api('/api/products','POST',{name:item.name,company:item.company||'',type:item.type||'待分类',keywords:[item.name],note:item.reason||'',source:item.source_scope==='external'?'web':'km',official_url:item.official_url||'',repository_url:item.repository_url||''});
+    item.tracked=true;
+    await load('radar');
+  }catch(e){alert('加入追踪失败：'+e.message);btn.disabled=false;btn.textContent='＋ 加入追踪'}
+}
+function renderRadarCheckStatus(s){
+  clearTimeout(radarStatusTimer);
+  if(s.running&&!radarCheckPolling)radarStatusTimer=setTimeout(async()=>{try{const next=await api('/api/radar/status');renderRadarCheckStatus(next);if(!next.running)await load('radar')}catch(e){const el=$('radarStatusLog');if(el)el.textContent='采集状态暂不可用：'+e.message}},5000);
+  const btn=$('radarCheckBtn');
+  if(btn){
+    btn.disabled=!!s.running||s.enabled===false||radarCheckPolling;
+    btn.classList.toggle('is-busy',!!s.running||radarCheckPolling);
+    btn.innerHTML=`<span class="rd-btn-ico">${s.running?'◌':'◉'}</span>${s.running?'采集中…':'检查新动态'}`;
+  }
+  const card=$('radarStatusCard'),line=$('radarStatusLine'),log=$('radarStatusLog');
+  if(card)card.dataset.running=s.running?'1':'0';
+  const latest=(data.updates||[]).reduce((m,u)=>!m||(u.date||'')>(m.date||'')?u:m,null);
+  const days=latest?staleDays(latest.date):null;
+  if(card)card.dataset.old=(!s.running&&days!=null&&days>3)?'1':'0';
+  if(line){
+    let text;
+    if(s.running)text=`正在采集 ${s.current_product||'内外网资料'} · ${(s.products||[]).length}/${s.total||'?'} 个竞品`;
+    else if(s.enabled===false)text='自动采集已关闭，可手动检查';
+    else if(s.checked_at)text=`最近检查 ${fmtUpdated(s.checked_at)} · 新增 ${s.added||0} 条`;
+    else text='尚未检查 · 内外网双源自采';
+    line.innerHTML=`<span class="rd-pulse"></span><span class="rd-status-text">${esc(text)}</span>`;
+  }
+  if(log){
+    const problems=!!s.error||Object.values(s.platforms||{}).some(p=>p.state!=='ok')||(s.products||[]).some(p=>p.state!=='ok');
+    log.innerHTML=`<div>${esc(s.schedule||'每天 9:00 / 14:00 / 17:00（北京时间）')} · 资料只存 With 本地</div>`
+      +`<div>${renderRadarFreshness()}</div>`
+      +`${!s.running&&problems?'<div style="color:var(--radar-warn)">部分采集异常，见下方明细</div>':''}`
+      +`${s.error?`<div style="color:var(--radar-warn)">${esc(s.error)}</div>`:''}`
+      +(Object.entries(s.platforms||{}).map(([name,p])=>`<div><b>${esc(name)}</b> · <span style="color:${p.state==='ok'?'var(--radar-good)':'var(--radar-warn)'}">${esc(p.message)}</span></div>`).join(''))
+      +(s.products||[]).map(p=>`<div style="padding-top:7px;border-top:1px dashed var(--radar-edge)"><b>${esc(p.product)}</b> · 候选 ${p.candidates||0} · 通过 ${p.added||0}${p.errors&&p.errors.length?`<div style="color:var(--radar-warn);margin-top:3px">${p.errors.map(esc).join('；')}</div>`:' · 完成'}</div>`).join('');
+  }
+  const sum=document.querySelector('#radarSub');
+  if(sum&&s.checked_at)sum.innerHTML=`内外网竞品情报 · 官网 / 开源项目 / KM / iWiki · 最近检查 <b>${esc(fmtUpdated(s.checked_at))}</b>`;
+}
 function prodColor(name){let str=String(name||'未知'),h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))%360;return h}
 function prodStyle(name){let h=prodColor(name);return `--prod-color:hsl(${h},52%,58%);--prod-bg:hsl(${h},46%,94%);--prod-fg:hsl(${h},48%,38%)`}
-function updateHtml(u){let unread=isUpdateUnread(u),deep=(u.type||'')==='深度分析';return `<div class="article radar-item ${unread?'is-unread':'is-read'} ${deep?'is-deep':''}" style="${prodStyle(u.product)}" onclick="markUpdateRead('${u.id}')"><div class="article-score">${unread?'●':'○'}</div><div class="row-main"><div class="row-title">${u.url?`<a href="${esc(u.url)}" target="_blank" onclick="markUpdateRead('${u.id}')">${esc(u.title)}</a>`:esc(u.title)}</div><div class="ri-meta"><span class="ri-tag">${esc(u.product||'未知产品')}</span>${deep?'<span class="ri-deep-badge">◆ 深度</span>':'<span>'+esc(u.type||'产品动态')+'</span>'}<span class="ri-dot"></span><span>${esc(u.date||'')}</span>${unread?'<span class="ri-dot"></span><span style="color:var(--orange);font-weight:700">未读</span>':''}</div>${u.view?`<div class="ri-view">${esc(u.view)}</div>`:''}</div><div class="actions"><button class="btn fav ${u.favorited?'on':''}" onclick="event.stopPropagation();toggleFav('products_updates','${u.id}')">${u.favorited?'★ 已藏':'☆ 收藏'}</button></div></div>`}
-function renderRadarGroups(list){let byDate={},dateOrder=[];list.forEach(u=>{let d=u.date||'未知日期';if(!byDate[d]){byDate[d]=[];dateOrder.push(d)}byDate[d].push(u)});return dateOrder.map(d=>{let items=byDate[d].slice().sort((a,b)=>((b.type||'')==='深度分析')-((a.type||'')==='深度分析')||(a.product||'').localeCompare(b.product||''));let unread=unreadUpdates(items).length,deep=items.filter(x=>(x.type||'')==='深度分析').length;return `<section class="day-card"><div class="day-card-head"><div class="radar-day-head"><span class="radar-day-badge">${esc((d||'--').slice(5))}</span><b>${esc(dateLabel(d))}</b>${deep?`<span class="rdh-deep">◆ ${deep} 深度</span>`:''}</div><span style="margin-left:auto">${items.length} 条${unread?` · ${unread} 未读`:''}</span></div>${items.map(updateHtml).join('')}</section>`}).join('')}
-let radarOrphanName=null;
+function radarWeekAgo(){return new Date(Date.now()-7*86400000).toISOString().slice(0,10)}
+function rdTypeLabel(t){return t==='recent'?'近 7 天':(t==='all'?'全部':t)}
+function rdSegments(){
+  return [{key:'all',label:'全部'},{key:'unread',label:'未读'},{key:'deep',label:'深度分析'},{key:'recent',label:'近 7 天'}];
+}
+function rdSortOptions(){return [{key:'date',label:'按日期'},{key:'product',label:'按竞品'}]}
+function updateHtml(u){
+  const unread=isUpdateUnread(u),deep=(u.type||'')==='深度分析',open=radarOpenIds.has(u.id);
+  const hasDetail=!!(u.view||(u.points&&u.points.length));
+  return `<article class="radar-item ${unread?'is-unread':'is-read'}${deep?' is-deep':''}" data-id="${esc(u.id)}" style="${prodStyle(u.product)}" onclick="radarOpen('${u.id}')">
+    <span class="rd-item-mark" aria-hidden="true">${unread?'●':'○'}</span>
+    <div class="row-main">
+      <div class="row-title">${u.url?`<a href="${esc(u.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation();markUpdateRead('${u.id}')">${esc(u.title)}</a>`:esc(u.title)}</div>
+      <div class="rd-meta">
+        <span class="rd-prod-tag">${esc(normProduct(u.product||'未知产品'))}</span>
+        <span class="rd-meta-sep">·</span>
+        <span>${deep?'◆ 深度分析':esc(u.type||'产品动态')}</span>
+        <span class="rd-meta-sep">·</span>
+        <span>${esc(u.date||'日期未标注')}</span>
+        ${u.source_scope==='external'?`<span class="rd-disc-source is-external" title="${esc(u.source||'外部来源')}">外网</span>`:''}
+        ${unread?'<span class="rd-meta-sep">·</span><span style="color:var(--radar-accent);font-weight:650">未读</span>':''}
+        ${hasDetail?`<button type="button" class="rd-view-toggle" aria-expanded="${open}" onclick="event.stopPropagation();toggleRadarView('${u.id}')"><span class="rd-caret">▾</span>${open?'收起':'摘要'}</button>`:''}
+      </div>
+      ${open&&hasDetail?`${u.view?`<div class="rd-item-view">${esc(u.view)}</div>`:''}${u.points&&u.points.length?`<ul class="rd-points">${u.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}`:(u.points&&u.points.length?`<p class="rd-preview">${esc(u.points[0])}</p>`:(u.view?`<p class="rd-preview">${esc(u.view)}</p>`:''))}
+    </div>
+    <div class="actions">
+      <button type="button" class="rd-fav ${u.favorited?'is-on':''}" aria-pressed="${!!u.favorited}" title="${u.favorited?'取消收藏':'加入收藏'}" onclick="event.stopPropagation();toggleFav('products_updates','${u.id}')">${u.favorited?'★ 已藏':'☆ 收藏'}</button>
+    </div>
+  </article>`;
+}
+function renderRadarToolbar(n){
+  const el=$('radarToolbar');if(!el)return;
+  const base=radarBaseList();
+  const cnt={all:base.length,unread:unreadUpdates(base).length,deep:base.filter(u=>(u.type||'')==='深度分析').length,recent:base.filter(u=>(u.date||'')>=radarWeekAgo()).length};
+  el.innerHTML=`<div class="rd-segment" role="group" aria-label="情报类型">
+      ${rdSegments().map(s=>`<button type="button" aria-pressed="${radarType===s.key}" onclick="setRadarType('${s.key}')">${s.label}<em>${cnt[s.key]}</em></button>`).join('')}
+    </div>
+    <select class="rd-select" aria-label="排序方式" onchange="setRadarSort(this.value)">
+      ${rdSortOptions().map(o=>`<option value="${o.key}"${radarSort===o.key?' selected':''}>${o.label}</option>`).join('')}
+    </select>
+    <span class="rd-toolbar-grow"></span>
+    <span class="rd-toolbar-info">
+      ${radarScope==='fav'?'<span class="rd-chip">★ 只看收藏</span> · ':''}
+      ${radarQuery?`<span class="rd-chip">“${esc(radarQuery)}”</span> · `:''}
+      共 <b>${n}</b> 条
+      ${hasRadarFilter()?`<button type="button" class="rd-view-toggle" onclick="resetRadarFilter()">重置</button>`:''}
+    </span>`;
+}
+function radarFilterDepth(){
+  let n=0;
+  if(radarScope==='fav')n++;
+  if(radarScope==='unread')n++;
+  if(radarType!=='all')n++;
+  if(radarQuery)n++;
+  return n;
+}
+function hasRadarFilter(){return !!radarFilterDepth()}
+function radarBaseList(){
+  let list=[...data.updates];
+  if(radarProductId==='all'){if(radarOrphanName){list=updatesFor(radarOrphanName);radarOrphanName=null}}
+  else if(radarProductId.startsWith('orphan:')){const name=radarProductId.slice(7);list=data.updates.filter(u=>normProduct(u.product)===name)}
+  else{const p=data.products.find(x=>x.id===radarProductId);list=p?updatesFor(p.name):[]}
+  const seen=new Set();
+  list=list.filter(u=>{const k=u.id||(u.product+'|'+u.title+'|'+u.date);if(seen.has(k))return false;seen.add(k);return true});
+  if(radarScope==='fav')list=list.filter(u=>u.favorited);
+  else if(radarScope==='unread')list=list.filter(isUpdateUnread);
+  const q=radarQuery.trim().toLowerCase();
+  if(q)list=list.filter(u=>[u.title,u.product,u.view,u.type].some(f=>String(f||'').toLowerCase().includes(q)));
+  return list;
+}
+function radarSortedItems(list){
+  return list.slice().sort((a,b)=>
+    ((b.type||'')==='深度分析')-((a.type||'')==='深度分析')
+    ||(b.date||'').localeCompare(a.date||'')
+    ||isUpdateUnread(a)-isUpdateUnread(b)
+    ||(a.product||'').localeCompare(b.product||''));
+}
+function renderRadarDateGroups(list){
+  const byDate={},order=[];
+  radarSortedItems(list).forEach(u=>{const d=u.date||'未知日期';(byDate[d]=byDate[d]||[]);byDate[d].push(u);if(!order.includes(d))order.push(d)});
+  return order.map(d=>{
+    const items=byDate[d];
+    const unread=unreadUpdates(items).length;
+    const deep=items.filter(x=>(x.type||'')==='深度分析').length;
+    return `<section class="day-card">
+      <header class="rd-day-head">
+        <span class="rd-day-date">${esc(rdDayTitle(d))}</span>
+        <span class="rd-day-rule"></span>
+        <span class="rd-day-meta">${unread?`<span class="rd-chip">${unread} 未读</span>`:''}${deep?`<span class="rd-chip rd-chip-deep">◆ ${deep}</span>`:''}<span>${items.length} 条</span></span>
+      </header>
+      ${items.map(updateHtml).join('')}
+    </section>`;
+  }).join('');
+}
+function rdDayTitle(d){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'未知日期';
+  const dt=new Date(d+'T00:00:00');
+  if(isNaN(dt))return d;
+  const wd=['周日','周一','周二','周三','周四','周五','周六'][dt.getDay()];
+  const base=`${dt.getMonth()+1} 月 ${dt.getDate()} 日`;
+  const now=new Date();
+  const isThisYear=dt.getFullYear()===now.getFullYear();
+  return `${base} · ${wd}${isThisYear?'':` · ${dt.getFullYear()}`}`;
+}
+function renderRadarProductGroups(list){
+  const groups={};
+  radarSortedItems(list).forEach(u=>{const k=normProduct(u.product||'未知产品');(groups[k]=groups[k]||[]).push(u)});
+  return Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length||a.localeCompare(b)).map(name=>{
+    const items=groups[name];
+    const unread=unreadUpdates(items).length;
+    return `<section class="day-card">
+      <header class="rd-day-head">
+        <span class="rd-day-date"><span class="rd-prod-tag" style="${prodStyle(name)}">${esc(name)}</span></span>
+        <span class="rd-day-rule"></span>
+        <span class="rd-day-meta">${unread?`<span class="rd-chip">${unread} 未读</span>`:''}<span>${items.length} 条</span></span>
+      </header>
+      ${items.map(updateHtml).join('')}
+    </section>`;
+  }).join('');
+}
+function renderRadarEmpty(){
+  const q=radarQuery.trim();
+  let icon='◎',title='还没有鹰眼动态',text='右上角点「检查新动态」，让鹰眼去 KM / iWiki 采集一次。';
+  if(q){icon='⌕';title='没有匹配的情报';text=`没有找到包含「${q}」的动态，换个关键词试试。`}
+  else if(radarScope==='fav'){icon='★';title='还没有收藏的情报';text='在情报卡片右侧点「☆ 收藏」，重要的动态会留在这里。'}
+  else if(radarScope==='unread'){icon='✓';title='未读情报清空了';text='当前范围内所有动态都已读，可以切回「全部」继续查看。'}
+  else if(radarType==='deep'){icon='◆';title='暂无深度分析';text='深度分析来自 KM 的深度文章，采集后会自动归到这一类。'}
+  else if(radarType==='recent'){icon='◷';title='近 7 天没有新动态';text='可以把时间范围切回「全部」，或手动检查一次新动态。'}
+  else if(radarProductId!=='all'){icon='＋';title='该竞品暂无动态';text='可以在右侧展开采集详情，确认这个竞品的关键词是否命中。'}
+  return `<div class="rd-empty"><span class="rd-empty-ico">${icon}</span><b>${esc(title)}</b><span>${esc(text)}</span>${hasRadarFilter()?`<button type="button" class="rd-btn" onclick="resetRadarFilter()">清除筛选</button>`:''}</div>`;
+}
+function renderRadarList(){
+  const el=$('radarList');if(!el)return;
+  const base=radarBaseList();
+  let list=base;
+  if(radarType==='deep')list=list.filter(u=>(u.type||'')==='深度分析');
+  else if(radarType==='recent')list=list.filter(u=>(u.date||'')>=radarWeekAgo());
+  renderRadarToolbar(list.length);
+  el.innerHTML=list.length?(radarSort==='product'?renderRadarProductGroups(list):renderRadarDateGroups(list)):renderRadarEmpty();
+}
+function onRadarQuick(kind){
+  radarProductId='all';radarOrphanName=null;radarScope=kind==='fav'?'fav':'all';
+  renderRadar();
+}
+function setRadarSearchInput(v){
+  const box=$('radarSearch');
+  if(box&&box.value!==v)box.value=v;
+}
+let radarSearchTimer=null;
+function onRadarSearch(v){
+  radarQuery=v;
+  const box=$('radarSearch');
+  if(box)box.dataset.pending='1';
+  clearTimeout(radarSearchTimer);
+  radarSearchTimer=setTimeout(()=>{
+    if(box)delete box.dataset.pending;
+    const el=$('radarList');
+    const list=radarVisibleList();
+    renderRadarToolbar(list.length);
+    if(el)el.innerHTML=list.length?(radarSort==='product'?renderRadarProductGroups(list):renderRadarDateGroups(list)):renderRadarEmpty();
+  },160);
+}
+function setRadarType(v){radarType=radarType===v&&v!=='all'?'all':v;renderRadar()}
+function setRadarSort(v){radarSort=v==='product'?'product':'date';renderRadarList()}
+function resetRadarFilter(){radarScope='all';radarType='all';radarQuery='';setRadarSearchInput('');renderRadar()}
+function toggleRadarView(id){if(radarOpenIds.has(id))radarOpenIds.delete(id);else radarOpenIds.add(id);renderRadarList()}
+function radarOpen(id){
+  radarOpenIds.add(id);
+  const base=radarBaseList();
+  const item=base.find(u=>u.id===id);
+  const el=$('radarList');
+  if(item&&!item.read){
+    item.read=true;
+    renderRadarNav();renderRadarProfile();
+    const cur=el?el.querySelector(`.radar-item[data-id="${id}"]`):null;
+    if(cur)cur.insertAdjacentHTML('afterend',updateHtml(item)),cur.remove();
+    api('/api/products_updates/'+id,'PUT',{read:true}).catch(()=>{item.read=false;renderRadar()});
+  }
+  renderRadarList();
+  const node=el?el.querySelector(`.radar-item[data-id="${id}"]`):null;
+  if(node)node.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+let radarOrphanName=null,radarOpenIds=new Set();
 function selectRadarOrphan(name){radarOrphanName=name;radarProductId='orphan:'+name;renderRadar()}
-function renderRadar(){renderRadarOverview();if($('radarUpdated'))$('radarUpdated').textContent=data.updatesUpdatedAt?('更新于 '+fmtUpdated(data.updatesUpdatedAt)):'尚未抓取';if(radarProductId!=='all'&&!radarProductId.startsWith('orphan:')&&!data.products.some(p=>p.id===radarProductId))radarProductId='all';renderRadarNav();renderRadarProfile();let list;if(radarProductId==='all')list=[...data.updates].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(a.product||'').localeCompare(b.product||''));else if(radarProductId.startsWith('orphan:')){list=updatesFor(radarOrphanName);radarOrphanName=null}else{let p=data.products.find(x=>x.id===radarProductId);list=p?updatesFor(p.name):[]}
-if(radarScope==='fav')list=list.filter(u=>u.favorited);else if(radarScope==='unread')list=list.filter(isUpdateUnread);
-$('radarList').innerHTML=list.length?renderRadarGroups(list):empty(radarScope==='fav'?'还没有收藏的动态。':(radarScope==='unread'?'没有未读动态。':(radarProductId==='all'?'还没有鹰眼动态。':'该竞品暂无相关动态。')))}
+function radarVisibleList(){
+  let list=radarBaseList();
+  if(radarType==='deep')list=list.filter(u=>(u.type||'')==='深度分析');
+  else if(radarType==='recent')list=list.filter(u=>(u.date||'')>=radarWeekAgo());
+  return list;
+}
+function rdWeekday(d){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'未知日期';
+  const dt=new Date(d+'T00:00:00');
+  if(isNaN(dt))return d;
+  const wd=['周日','周一','周二','周三','周四','周五','周六'][dt.getDay()];
+  return `${dt.getMonth()+1} 月 ${dt.getDate()} 日 · ${wd}`;
+}
+function shortDate(d){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return '';
+  const now=new Date();
+  return Number(d.slice(0,4))===now.getFullYear()?Number(d.slice(5,7))+' / '+Number(d.slice(8,10)):d.slice(0,7);
+}
+function renderRadar(){
+  if(radarProductId!=='all'&&!String(radarProductId).startsWith('orphan:')&&!data.products.some(p=>p.id===radarProductId))radarProductId='all';
+  renderRadarNav();
+  renderRadarProfile();
+  renderRadarList();
+  loadRadarStatus();
+}
+let radarStatusLoading=false;
+async function loadRadarStatus(){
+  if(radarStatusLoading)return;
+  radarStatusLoading=true;
+  try{
+    const s=await api('/api/radar/status');
+    renderRadarCheckStatus(s);
+  }catch(e){
+    const line=$('radarStatusLine');
+    if(line)line.innerHTML='<span class="rd-pulse"></span><span class="rd-status-text">采集状态暂不可用</span>';
+  }finally{
+    radarStatusLoading=false;
+  }
+}
+async function checkRadar(){
+  const btn=$('radarCheckBtn');
+  if(!btn||btn.disabled||radarCheckPolling)return;
+  radarCheckPolling=true;
+  btn.disabled=true;btn.classList.add('is-busy');
+  btn.innerHTML='<span class="rd-btn-ico">◌</span>提交中…';
+  const log=$('radarStatusLog');
+  if(log)log.insertAdjacentHTML('afterbegin','<div>已提交采集任务，正在等待结果…</div>');
+  try{
+    const submitted=Date.now();
+    await api('/api/radar/check','POST',{});
+    let completed=false;
+    for(let i=0;i<600;i++){
+      await new Promise(r=>setTimeout(r,3000));
+      const s=await api('/api/radar/status');
+      renderRadarCheckStatus(s);
+      if(!s.running&&s.checked_at&&Date.parse(s.checked_at)>=submitted-1000){completed=true;await load('radar');break}
+    }
+    if(log&&!completed)log.insertAdjacentHTML('afterbegin','<div>采集仍在后台运行，稍后会自动更新。</div>');
+  }catch(e){
+    if(log)log.insertAdjacentHTML('afterbegin',`<div style="color:var(--radar-warn)">检查失败：${esc(e.message)}</div>`);
+  }finally{
+    radarCheckPolling=false;btn.classList.remove('is-busy');
+    await loadRadarStatus();
+  }
+}
+async function refreshRadar(){
+  const btn=$('radarRefreshBtn');if(!btn||btn.disabled)return;
+  const original=btn.innerHTML;
+  btn.disabled=true;btn.classList.add('is-busy');
+  btn.innerHTML='<span class="rd-btn-ico">◌</span>加载中…';
+  const sub=$('radarSub'),hint=sub?sub.innerHTML:'';
+  if(sub)sub.textContent='正在重新加载本地数据…';
+  try{
+    if(!await load('radar'))throw Error('刷新失败');
+    if(sub)sub.innerHTML=data.updatesUpdatedAt?('内外网竞品情报 · 官网 / 开源项目 / KM / iWiki · 更新于 <b>'+esc(fmtUpdated(data.updatesUpdatedAt))+'</b>'):hint;
+  }catch(e){
+    if(sub)sub.textContent='刷新失败：'+e.message;
+  }finally{
+    btn.disabled=false;btn.classList.remove('is-busy');btn.innerHTML=original;
+  }
+}
 function dateLabel(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'未知日期';let [y,m,day]=d.split('-');return `${y} 年 ${Number(m)} 月 ${Number(day)} 日`}
 function metricHtml(v,label){return `<div class="metric"><b>${v!=null?esc(v):'—'}</b><small>${label}</small></div>`}
 function openProduct(existing){let p=existing||{},types=productTypes();modal(`<h3>${existing?'编辑竞品':'新增竞品'}</h3><div class="field"><label>名称</label><input id="mName" value="${esc(p.name||'')}"></div><div class="field"><label>公司</label><input id="mCompany" value="${esc(p.company||'')}"></div><div class="field"><label>类型</label><input id="mType" list="typeList" value="${esc(p.type||'')}" placeholder="例如：协同办公"><datalist id="typeList">${types.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div><div class="field"><label>官网</label><input id="mUrl" value="${esc(p.official_url||'')}" placeholder="https://"></div><div class="field"><label>关键词（逗号分隔）</label><input id="mKeywords" value="${esc((p.keywords||[]).join(', '))}"></div><div class="field"><label>备注</label><textarea id="mNote" rows="3">${esc(p.note||'')}</textarea></div><div class="modal-actions"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveProduct(${existing?`'${p.id}'`:'null'})">${existing?'保存':'创建'}</button></div>`)}
@@ -4104,17 +4547,105 @@ function svgPath(points,x,y){if(!points||points.length<2)return '';let d='M '+x(
 function renderLineChart(series,opt){opt=opt||{};let W=600,H=210,padL=40,padR=12,padT=14,padB=26;let allX=[],allV=[];series.forEach(s=>s.points.forEach(p=>{if(allX.indexOf(p.x)<0)allX.push(p.x);if(p.y!=null)allV.push(p.y)}));allX.sort();if(!allX.length)return opsEmpty();let maxV=niceMax(allV);let x=p=>{let i=allX.indexOf(p);return padL+(allX.length<=1?0:(W-padL-padR)*i/(allX.length-1))};let y=v=>padT+(H-padT-padB)*(1-(v||0)/maxV);let grid=[0,0.25,0.5,0.75,1].map(f=>{let gy=padT+(H-padT-padB)*(1-f);return '<line class="grid-line" x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'"/><text class="axis-label" x="'+(padL-6)+'" y="'+(gy+3)+'" text-anchor="end">'+(opt.pct?Math.round(f*maxV*100)+'%':Math.round(f*maxV))+'</text>'}).join('');let labels=allX.map((dx,i)=>{if(allX.length<=8||i%Math.ceil(allX.length/8)===0){let lx=x(dx);return '<text class="axis-label" x="'+lx+'" y="'+(H-8)+'" text-anchor="middle">'+dx.slice(5)+'</text>'}return ''}).join('');let body='';series.forEach(s=>{let pts=s.points.filter(p=>p.y!=null);if(pts.length<2){body+='<circle cx="'+x(pts[0]?pts[0].x:allX[0])+'" cy="'+y(pts[0]?pts[0].y:0)+'" r="4" fill="'+s.color+'"/>';return}let d=svgPath(pts,x,y);body+='<path class="area" d="'+d+' L '+x(pts[pts.length-1].x)+' '+(H-padB)+' L '+x(pts[0].x)+' '+(H-padB)+' Z" fill="'+s.color+'" opacity="0.08"/>';body+='<path class="series-line" d="'+d+'" stroke="'+s.color+'"/>';pts.forEach(p=>{body+='<circle class="data-dot" cx="'+x(p.x)+'" cy="'+y(p.y)+'" r="3" fill="#fff" stroke="'+s.color+'" stroke-width="2"><title>'+p.x+' · '+(opt.pct?(p.y*100).toFixed(1)+'%':opsFmt(p.y))+'</title></circle>'})});return '<div class="ops-chart-body"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">'+grid+labels+body+'</svg></div>'+opsLegend(series.map(s=>({name:s.name,color:s.color})))}
 function renderDonutChart(data){let total=data.reduce((a,b)=>a+(b.value||0),0);if(total<=0)return opsEmpty();let colors=OPS_PALETTE;let R=80,cx=100,cy=100,stroke=18;let C=2*Math.PI*R;let offset=0,segs='';data.forEach((d,i)=>{let frac=(d.value||0)/total;let segLen=frac*C;let gap=data.length>1?2:0;let draw=Math.max(segLen-gap,0.5);let dasharray=draw+' '+(C-draw);segs+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+(colors[i%colors.length])+'" stroke-width="'+stroke+'" stroke-dasharray="'+dasharray+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';offset+=segLen});let legend=data.map((d,i)=>{let pct=total?((d.value||0)/total*100).toFixed(1):'0';return '<div class="ops-donut-item"><span class="dl-dot" style="background:'+(colors[i%colors.length])+'"></span><span class="dl-name" title="'+esc(d.name)+'">'+esc(d.name)+'</span><span class="dl-val">'+opsFmt(d.value)+'</span><span class="dl-pct">'+pct+'%</span></div>'}).join('');return '<div class="ops-chart-body"><div class="ops-donut-wrap"><div class="donut-svg"><svg viewBox="0 0 200 200">'+segs+'<text x="100" y="96" text-anchor="middle" style="font-size:22px;font-weight:760;fill:var(--text)">'+opsFmt(total)+'</text><text x="100" y="114" text-anchor="middle" style="font-size:10px;fill:var(--worktable-muted)">总计</text></svg></div><div class="ops-donut-legend">'+legend+'</div></div></div>'}
 function renderBarChart(data){if(!data||!data.length)return opsEmpty();let max=Math.max.apply(null,data.map(d=>d.value||0));let html=data.map((d,i)=>{let pct=d.pct!=null?d.pct:((d.value||0)/max*100);let w=Math.max((d.value||0)/max*100,2);return '<div class="ops-bar-row"><span class="ops-bar-label" title="'+esc(d.name)+'">'+esc(d.name)+'</span><div class="ops-bar-track"><div class="ops-bar-fill" style="width:'+w+'%"></div></div><span class="ops-bar-val">'+opsFmt(d.value)+'</span><span class="ops-bar-pct">'+(pct!=null?Number(pct).toFixed(1)+'%':'')+'</span></div>'}).join('');return '<div class="ops-chart-body"><div class="ops-bars">'+html+'</div></div>'}
+/* IMate 数字同事：悬浮按钮、拖拽调宽、开合由工作台维护，聊天区交给 IMate 官方聊天组件渲染。
+   组件脚本较大，首次打开面板时才加载；加载成功后常驻内存，之后开合面板无需重新加载。
+/* 不指定 clientUuid：由数字同事自己在输入框工具栏里提供切换入口（官方内置），
+   不再锁定某一位；showInlineRobotPicker 显式打开，避免以后组件默认值变化又锁死。
+   页面地址需在 *.woa.com 下，登录沿用 IMate 的登录状态（未登录时组件会自行拉起登录）。 */
+const IMATE_SDK_URL='https://assets.aicode.tencent.com/imate/chat-sdk/latest/sdk.js';
+const IMATE_SITE_URL='https://imate.woa.com/';
+/* IMate 失效封面修正。
+   IMate 组件渲染头像时用接口数据里的 coverKey 拼地址：
+   https://assets.aicode.tencent.com/imate-official/cover/{coverKey}.png
+   （coverKey 以 custom_ 开头时直接使用 coverUrl）。
+   部分数字同事的封面在 IMate 图片服务器上已经不存在（404），组件仍会照常请求，
+   结果是控制台报资源加载错误、页面出现破图。
+   这里在接口数据到达组件之前，把已确认失效的封面换成组件自带的默认头像，
+   这样失效的请求不会再发出。组件在首次打开助手面板时才加载，所以这段拦截一定先于它生效。 */
+const IMATE_COVER_PREFIX='https://assets.aicode.tencent.com/imate-official/cover/';
+const IMATE_COVER_DEFAULT=IMATE_COVER_PREFIX+'imate_employee_7.png';
+const IMATE_COVER_LOCAL='/static/bookmark-icons/imate.png';
+/* 已确认 404 的封面，填 coverKey 或完整地址都可以，不用带最后面的 .png。
+   如果之后在 IMate 里重新上传了头像，地址会变化，这里的条目就不会再命中。 */
+const IMATE_DEAD_COVERS=new Set([
+  'avatar/09/e0/09e0d0cb1d664ede9dc2be700e4cb01b',
+  'custom_03eef1b6f65942fcb94cc73eed800c07'
+]);
+function imateCoverIsDead(v){
+  if(typeof v!=='string'||!v)return false;
+  const path=v.startsWith(IMATE_COVER_PREFIX)?v.slice(IMATE_COVER_PREFIX.length):v;
+  const base=path.replace(/\.png$/i,'');
+  /* 第二条规则针对形如 xxx.png.png 的地址：封面标识本身带了图片后缀，组件再补一次后缀，必然 404 */
+  return IMATE_DEAD_COVERS.has(base)||/\.(png|jpe?g|gif|webp)$/i.test(base);
+}
+function imateFixCovers(node,depth){
+  if(!node||typeof node!=='object'||depth>12)return false;
+  if(Array.isArray(node)){let changed=false;for(const item of node){if(imateFixCovers(item,depth+1))changed=true}return changed}
+  let changed=false;
+  for(const k of Object.keys(node)){const v=node[k];if(v&&typeof v==='object'&&imateFixCovers(v,depth+1))changed=true}
+  const key=node.coverKey,url=node.coverUrl;
+  const custom=typeof key==='string'&&key.startsWith('custom_');
+  const target=custom?(typeof url==='string'&&url?url:key):key;
+  if(node.coverKey!=='imate_employee_7'&&(imateCoverIsDead(target)||(!custom&&imateCoverIsDead(url)))){
+    node.coverKey='imate_employee_7';node.coverUrl=IMATE_COVER_DEFAULT;changed=true;
+  }
+  return changed;
+}
+(function(){
+  const base=window.fetch?window.fetch.bind(window):null;
+  if(!base)return;
+  window.fetch=function(input,init){
+    const url=typeof input==='string'?input:(input&&input.url)||'';
+    return base(input,init).then(res=>{
+      try{
+        /* 只处理跨域的 JSON 接口响应，工作台自己的接口不经过这里 */
+        if(res.status!==200||url.indexOf(location.origin)===0||!(res.headers.get('content-type')||'').includes('json'))return res;
+        return res.clone().text().then(text=>{
+          if(!text.includes('coverKey'))return res;
+          let data;try{data=JSON.parse(text)}catch(e){return res}
+          if(!imateFixCovers(data,0))return res;
+          const headers=new Headers(res.headers);headers.delete('content-encoding');headers.delete('content-length');
+          return new Response(JSON.stringify(data),{status:res.status,statusText:res.statusText,headers});
+        });
+      }catch(e){return res}
+    });
+  };
+})();
+/* 空会话时的快捷提问：点击只会填入输入框，不会直接发送。配色只用组件自带的那几组样式。 */
+const IMATE_CARD_STYLES=[
+  {bgColor:'bg-[linear-gradient(135deg,rgba(22,119,255,0.05)_0%,rgba(96,165,250,0.07)_100%)] hover:bg-[linear-gradient(135deg,rgba(22,119,255,0.09)_0%,rgba(96,165,250,0.12)_100%)]',iconBgColor:'bg-[rgba(22,119,255,0.1)] text-[#1677FF]'},
+  {bgColor:'bg-[linear-gradient(135deg,rgba(16,185,129,0.05)_0%,rgba(6,182,212,0.07)_100%)] hover:bg-[linear-gradient(135deg,rgba(16,185,129,0.09)_0%,rgba(6,182,212,0.12)_100%)]',iconBgColor:'bg-[rgba(16,185,129,0.08)] text-[#10b981]'},
+  {bgColor:'bg-[linear-gradient(135deg,rgba(249,115,22,0.05)_0%,rgba(251,191,36,0.07)_100%)] hover:bg-[linear-gradient(135deg,rgba(249,115,22,0.09)_0%,rgba(251,191,36,0.12)_100%)]',iconBgColor:'bg-[rgba(249,115,22,0.08)] text-[#f97316]'},
+  {bgColor:'bg-[rgba(14,165,233,0.06)] hover:bg-[rgba(14,165,233,0.11)]',iconBgColor:'bg-[rgba(14,165,233,0.08)] text-[#0ea5e9]'}
+];
+const IMATE_ICON='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+const IMATE_QUICK=[
+  {title:'查我的待办',description:'读取工作台里未完成的待办',value:'我有哪些未完成的待办？按优先级列出来',icon:IMATE_ICON+'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'},
+  {title:'看竞品动态',description:'鹰眼正在追踪的产品进展',value:'我追踪的竞品最近有什么新动态？',icon:IMATE_ICON+'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'},
+  {title:'KM 好文',description:'今天值得读的 Agent 相关文章',value:'今天的 KM 好文有哪些？每篇用一句话说明推荐理由',icon:IMATE_ICON+'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'},
+  {title:'联网调研',description:'搜索外部资料并注明来源',value:'联网搜一下最近有哪些新的 Agent 协作平台，注明来源',icon:IMATE_ICON+'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>'}
+];
+let imateChat=null,imateTask=null;
+function initAIGrip(){const g=$('aiGrip');if(!g||g.dataset.init)return;g.dataset.init='1';let drag=0;g.addEventListener('pointerdown',e=>{drag=e.clientX;document.body.classList.add('ai-resizing');g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(!drag)return;document.body.style.setProperty('--ai-w',aiClampWidth(innerWidth-e.clientX)+'px')});const end=e=>{if(!drag)return;const moved=Math.abs(e.clientX-drag)>4;drag=0;document.body.classList.remove('ai-resizing');if(moved){g.dataset.dragged='1';setTimeout(()=>delete g.dataset.dragged,0)}};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);g.addEventListener('click',e=>{if(g.dataset.dragged){delete g.dataset.dragged;e.preventDefault();e.stopPropagation();return}toggleAIPanel()})}
+/* 面板宽度范围：最窄 360px；最宽只要求给左侧主内容区留出 360px，不再按屏幕比例封顶，
+   大屏上可以拉到很宽，方便看长回答、表格和代码。窗口变小时按新上限自动收窄，避免面板盖住整个页面。 */
+const AI_W_MIN=360,AI_MAIN_MIN=360,AI_W_CAP=1600;
+function aiClampWidth(w){const max=Math.max(AI_W_MIN,Math.min(AI_W_CAP,innerWidth-AI_MAIN_MIN));return Math.min(Math.max(w||AI_W_MIN,AI_W_MIN),max)}
+window.addEventListener('resize',()=>{const cur=parseFloat(document.body.style.getPropertyValue('--ai-w'));if(cur)document.body.style.setProperty('--ai-w',aiClampWidth(cur)+'px')});
+function toggleAIPanel(){let p=$('aiPanel');if(!p)return;let open=!p.classList.contains('open');p.classList.toggle('open',open);document.body.classList.toggle('ai-open',open);p.setAttribute('aria-hidden',String(!open));const top=document.querySelector('header.top');document.documentElement.style.setProperty('--ai-top',top?top.offsetHeight+'px':'50px');if(innerWidth<=1100)document.body.style.removeProperty('--ai-w');initAIGrip();if(open)mountImateChat()}
+function imateState(kind,title,text,detail){let m=$('aiImateMount');if(!m)return;m.innerHTML=`<div class="ai-imate-state" data-kind="${kind}" role="status" aria-live="polite"><div class="ai-imate-orb">${kind==='error'?'!':'<img src="/static/bookmark-icons/imate.png" alt="" width="40" height="40">'}</div><b>${esc(title)}</b><p>${esc(text)}</p>${detail?`<code>${esc(detail)}</code>`:''}${kind==='error'?'<div class="ai-imate-state-actions"><button type="button" class="ai-imate-btn" onclick="mountImateChat()">重试</button><a class="ai-imate-btn ghost" href="'+IMATE_SITE_URL+'" target="_blank" rel="noopener noreferrer">在 IMate 中打开</a></div>':''}</div>`}
+function loadImateSDK(){return new Promise((resolve,reject)=>{if(window.ImateChat&&typeof window.ImateChat.init==='function')return resolve();let s=document.createElement('script');s.src=IMATE_SDK_URL;s.async=true;let timer=setTimeout(()=>{s.remove();reject(new Error('加载超时'))},20000);s.onload=()=>{clearTimeout(timer);window.ImateChat&&typeof window.ImateChat.init==='function'?resolve():reject(new Error('组件缺少 init'))};s.onerror=()=>{clearTimeout(timer);s.remove();reject(new Error('脚本无法下载'))};document.head.appendChild(s)})}
+/* 首次打开时加载并挂载；多次触发只会执行一次，失败时给出重试入口 */
+function mountImateChat(){if(imateChat)return Promise.resolve();if(imateTask)return imateTask;imateTask=(async()=>{imateState('loading','正在连接数字同事…','首次打开需要加载 IMate 聊天组件，稍等片刻');try{await loadImateSDK();imateChat=await ImateChat.init({showInlineRobotPicker:true,emptyToolCards:IMATE_QUICK.map((card,i)=>Object.assign({icon:card.icon,title:card.title,description:card.description,value:card.value},IMATE_CARD_STYLES[i%IMATE_CARD_STYLES.length]))});let m=$('aiImateMount');if(m)m.innerHTML='';imateChat.show('#aiImateMount')}catch(e){imateState('error','数字同事加载失败','请确认本页是通过 *.woa.com 域名打开的，并且能正常访问 IMate。可以重试，或直接在 IMate 中打开。',e&&e.message?String(e.message):'')}finally{imateTask=null}})();return imateTask}
 /* 全局兜底：富文本正文（笔记/待办详情）里直接写入的 <img> 无法逐个加 onerror，
-   用事件委托统一处理失效图片，避免控制台反复报资源加载错误、页面留破图标。 */
-let aiMessages=[],aiBusy=false;
-const AI_QUICK=['最近有哪些竞品动态？','我有哪些待办？','查一下 KM 好文','看下 IMate 运营数据'];
-function initAIPanel(){let q=$('aiQuick');if(q)q.innerHTML=AI_QUICK.map(x=>`<button type="button" onclick="$('aiInput').value=${JSON.stringify(x)};sendAIChat()">${esc(x)}</button>`).join('')}
-function toggleAIPanel(){let p=$('aiPanel');if(!p)return;let open=!p.classList.contains('open');p.classList.toggle('open',open);p.setAttribute('aria-hidden',String(!open));if(open){initAIPanel();setTimeout(()=>$('aiInput').focus(),80)}}
-function clearAIChat(){aiMessages=[];let el=$('aiMessages');if(el)el.innerHTML='<div class="ai-welcome"><div class="ai-welcome-icon">✦</div><b>你好，我是工作台助手</b><p>我可以帮你查待办、笔记、知识库，也能查鹰眼竞品动态、KM 好文、学堂直播和运营数据。试试下面的问题 👇</p></div>';initAIPanel()}
-function aiAppend(role,content){let el=$('aiMessages');if(!el)return;let welcome=el.querySelector('.ai-welcome');if(welcome)welcome.remove();let wrap=document.createElement('div');wrap.className='ai-msg '+role;wrap.innerHTML=`<div class="ai-avatar">${role==='user'?'我':'✦'}</div><div class="ai-bubble">${esc(content)}</div>`;el.appendChild(wrap);el.scrollTop=el.scrollHeight;return wrap}
-async function sendAIChat(){if(aiBusy)return;let inp=$('aiInput');if(!inp)return;let text=inp.value.trim();if(!text)return;inp.value='';aiBusy=true;let btn=$('aiSendBtn');if(btn)btn.disabled=true;aiAppend('user',text);aiMessages.push({role:'user',content:text});let typing=document.createElement('div');typing.className='ai-msg assistant';typing.innerHTML='<div class="ai-avatar">✦</div><div class="ai-bubble"><span class="ai-typing"><i></i><i></i><i></i></span></div>';$('aiMessages').appendChild(typing);$('aiMessages').scrollTop=$('aiMessages').scrollHeight;try{let res=await api('/api/ai/chat','POST',{messages:aiMessages});typing.remove();let reply=res&&res.reply?res.reply:(res&&res.error?'抱歉，'+res.error:'（无回复）');aiAppend('assistant',reply);aiMessages.push({role:'assistant',content:reply});if(aiMessages.length>24)aiMessages=aiMessages.slice(-24)}catch(e){typing.remove();aiAppend('assistant','调用失败：'+e.message)}finally{aiBusy=false;if(btn)btn.disabled=false}}
-document.addEventListener('error',function(e){let img=e.target;if(!img||img.tagName!=='IMG'||img.dataset.brokenHandled)return;img.dataset.brokenHandled='1';if(img.closest('.note-detail,.task-note,#mContent,.kb-doc')){img.style.display='none';let tip=document.createElement('span');tip.textContent='🖼️ 图片已失效';tip.style.cssText='display:inline-block;padding:4px 10px;border-radius:6px;background:rgba(150,150,150,.15);color:#999;font-size:12px;';img.insertAdjacentElement('afterend',tip)}},true);
+   用事件委托统一处理失效图片，避免控制台反复报资源加载错误、页面留破图标。
+   IMate 聊天面板及其弹层（数字同事列表等画在页面最外层）里的头像/封面地址由 IMate
+   组件根据接口数据拼出来，图片在 IMate 图片服务器上可能已不存在（404）。
+   已知失效的封面已在接口数据层面提前换成默认头像（见 imateFixCovers）；
+   这里是第二道兜底：万一仍有 IMate 封面加载失败，就换成 IMate 本地图标。
+   这类图片不按“只处理一次”处理：组件之后若把地址改回去也能再次兜底。 */
+document.addEventListener('error',function(e){let img=e.target;if(!img||img.tagName!=='IMG')return;if(img.closest('#aiImateMount')||(img.getAttribute('src')||'').indexOf(IMATE_COVER_PREFIX)===0){const fb=IMATE_COVER_LOCAL;if(img.getAttribute('src')!==fb)img.src=fb;return}if(img.dataset.brokenHandled)return;img.dataset.brokenHandled='1';if(img.closest('.note-detail,.task-note,#mContent,.kb-doc')){img.style.display='none';let tip=document.createElement('span');tip.textContent='🖼️ 图片已失效';tip.style.cssText='display:inline-block;padding:4px 10px;border-radius:6px;background:rgba(150,150,150,.15);color:#999;font-size:12px;';img.insertAdjacentElement('afterend',tip)}},true);
 </script>
-<div id="aiFab" class="ai-fab" title="AI 助手" onclick="toggleAIPanel()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5v1a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z"/><path d="M12 13v3a4 4 0 0 0 8 0v-1"/><path d="M4 15v1a4 4 0 0 0 8 0v-3"/></svg><span class="ai-fab-dot"></span></div>
-<div id="aiPanel" class="ai-panel" aria-hidden="true"><div class="ai-panel-head"><div class="ai-panel-title"><span class="ai-logo">✦</span><div><b>工作台助手</b><small>查内外数据 · 操作控制台</small></div></div><div class="ai-panel-actions"><button type="button" class="ai-icon-btn" onclick="clearAIChat()" title="清空对话">↺</button><button type="button" class="ai-icon-btn" onclick="toggleAIPanel()" title="收起">✕</button></div></div><div class="ai-quick" id="aiQuick"></div><div class="ai-messages" id="aiMessages"><div class="ai-welcome"><div class="ai-welcome-icon">✦</div><b>你好，我是工作台助手</b><p>我可以帮你查待办、笔记、知识库，也能查鹰眼竞品动态、KM 好文、学堂直播和运营数据。试试下面的问题 👇</p></div></div><div class="ai-input-wrap"><textarea id="aiInput" rows="1" placeholder="问我任何事，例如：最近有哪些竞品动态？" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIChat()}"></textarea><button type="button" class="ai-send" id="aiSendBtn" onclick="sendAIChat()">➤</button></div><div class="ai-foot">由混元驱动 · 数据来自你的工作台</div></div>
+<div id="aiFab" class="ai-fab" title="IMate 数字同事" onclick="toggleAIPanel()"><img src="/static/bookmark-icons/imate.png" alt="IMate" width="42" height="42"><span class="ai-fab-dot"></span></div>
+<div id="aiPanel" class="ai-panel" aria-hidden="true"><button type="button" class="ai-grip" id="aiGrip" title="收起数字同事（可拖动调整宽度）" aria-label="收起数字同事">❮</button><div class="ai-panel-head"><div class="ai-panel-title"><span class="ai-logo"><img src="/static/bookmark-icons/imate.png" alt="IMate" width="27" height="27"></span><div><b>数字同事</b><small>IMate · 在输入框工具栏可切换</small></div></div><div class="ai-panel-actions"><button type="button" class="ai-icon-btn" onclick="mountImateChat()" title="数字同事没反应时，点此重新连接" aria-label="重新连接数字同事">↻</button><button type="button" class="ai-icon-btn" onclick="toggleAIPanel()" title="收起" aria-label="收起">✕</button></div></div><div class="ai-imate-body"><div class="ai-imate-mount" id="aiImateMount"></div></div></div>
 </body></html>

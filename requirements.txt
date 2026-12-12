@@ -3,4 +3,6 @@ gunicorn==23.0.0
 PyMySQL==1.1.1
 DBUtils==3.1.0
 psycopg2-binary==2.9.10
+# 工作台助手的执行引擎（需要 Python 3.11–3.13）
+hermes-agent==0.19.0; python_version < "3.14"
 
